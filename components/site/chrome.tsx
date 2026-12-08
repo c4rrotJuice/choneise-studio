@@ -1,42 +1,12 @@
 import { Logo } from "@/components/Logo";
 import { Container } from "@/components/layout/Container";
-import { ThemeToggle } from "./theme-toggle";
+import { SiteNavClient } from "./site-nav";
 import styles from "./chrome.module.css";
 
-const links = [
-  { label: "Work", href: "/projects" },
-  { label: "Products", href: "/experiments" },
-  { label: "Services", href: "/#services" },
-  { label: "About", href: "/about" },
-] as const;
+type SiteNavProps = { active?: string; overlay?: boolean };
 
-type SiteNavProps = { active?: string };
-
-export function SiteNav({ active }: SiteNavProps) {
-  return (
-    <header className={styles.header}>
-      <Container>
-        <nav className={styles.nav} aria-label="Primary">
-          <Logo as="a" href="/" tone="muted" className={styles.wordmark}>choneise<span>®</span></Logo>
-          <div className={styles.navLinks}>
-            {links.map((link) => <a className={active === link.href ? styles.navLinkActive : styles.navLink} href={link.href} aria-current={active === link.href ? "page" : undefined} key={link.href}>{link.label}</a>)}
-          </div>
-          <div className={styles.navActions}>
-            <ThemeToggle />
-            <a className={styles.navCta} href="mailto:hello@choneise.com?subject=Project%20enquiry">Start a project <span aria-hidden="true">↗</span></a>
-          </div>
-          <details className={styles.mobileMenu}>
-            <summary aria-label="Open navigation menu"><span /><span /></summary>
-            <div className={styles.mobilePanel}>
-              {links.map((link) => <a href={link.href} key={link.href}>{link.label}<span aria-hidden="true">↗</span></a>)}
-              <a href="mailto:hello@choneise.com?subject=Project%20enquiry">Start a project<span aria-hidden="true">↗</span></a>
-              <div className={styles.mobileTheme}><ThemeToggle /></div>
-            </div>
-          </details>
-        </nav>
-      </Container>
-    </header>
-  );
+export function SiteNav(props: SiteNavProps) {
+  return <SiteNavClient {...props} />;
 }
 
 export function SiteFooter() {

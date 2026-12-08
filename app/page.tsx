@@ -18,7 +18,7 @@ export default async function Home() {
   return (
     <main className={styles.page}>
       <div className={styles.heroShell}>
-        <SiteNav active="/" />
+        <SiteNav active="/" overlay />
         <section className={styles.hero} aria-labelledby="hero-title">
           <figure className={styles.heroArtwork}>
             <picture>
@@ -29,7 +29,7 @@ export default async function Home() {
             <figcaption><span>Studio note / 001</span><span>Useful by design.</span></figcaption>
             <span className={styles.artworkIndex} aria-hidden="true">CS—01</span>
           </figure>
-          <Container className={styles.heroInner}>
+          <Container size="lg" className={styles.heroInner}>
             <div className={styles.heroCopy}>
               <p className={styles.eyebrow}><span /> Independent software & product studio</p>
               <h1 id="hero-title">Build things <em>worth existing.</em></h1>

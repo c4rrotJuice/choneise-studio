@@ -1,20 +1,20 @@
 .page { background: var(--studio-color-bg); color: var(--studio-color-text); min-block-size: 100vh; overflow: clip; }
 .heroShell { background: var(--studio-color-bg); border-block-end: 1px solid var(--studio-color-border); position: relative; }
-.hero { align-items: stretch; display: grid; min-block-size: min(49rem, calc(100svh - 4.8rem)); overflow: hidden; position: relative; }
-.heroInner { align-items: center; display: grid; min-block-size: inherit; position: relative; z-index: 1; }
-.heroCopy { max-inline-size: 39rem; position: relative; z-index: 1; }
-.eyebrow,.kicker { color: var(--studio-color-accent); font: 500 .7rem/1.3 var(--studio-font-mono); letter-spacing: .12em; margin: 0 0 1.5rem; text-transform: uppercase; }
+.hero { align-items: stretch; display: grid; min-block-size: 100svh; overflow: hidden; position: relative; }
+.heroInner { align-items: center; display: grid; min-block-size: inherit; padding-block: clamp(7.5rem,14vh,10rem) 5rem; position: relative; z-index: 1; }
+.heroCopy { max-inline-size: 44rem; padding-inline-start: clamp(0rem,2vw,2rem); position: relative; z-index: 1; }
+.eyebrow,.kicker { color: var(--studio-color-accent); font: 500 .7rem/1.3 var(--studio-font-mono); letter-spacing: .12em; margin: 0 0 2rem; text-transform: uppercase; }
 .eyebrow { align-items: center; display: flex; gap: .75rem; }
 .eyebrow span { background: var(--studio-color-accent); block-size: .45rem; border-radius: 50%; inline-size: .45rem; }
-.hero h1 { font: 400 clamp(3.65rem, 7.4vw, 7.2rem)/.9 var(--studio-font-display); letter-spacing: -.045em; margin: 0; max-inline-size: 8ch; }
+.hero h1 { font: 400 clamp(4rem, 7.6vw, 7.4rem)/.94 var(--studio-font-display); letter-spacing: -.04em; margin: 0; max-inline-size: 11ch; }
 .hero h1 em,.servicesIntro h2 em,.sectionHeading h2 em,.philosophyHead h2 em,.aboutSection h2 em,.contactCta h2 em { color: var(--studio-color-accent); font-weight: 400; }
-.intro { color: var(--studio-color-text-muted); font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.7; margin: 1.8rem 0 0; max-inline-size: 34rem; }
-.heroActions { align-items: center; display: flex; flex-wrap: wrap; gap: 1.5rem; margin-block-start: 2rem; }
+.intro { color: var(--studio-color-text-muted); font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.75; margin: 2rem 0 0; max-inline-size: 36rem; }
+.heroActions { align-items: center; display: flex; flex-wrap: wrap; gap: 1.75rem; margin-block-start: 2.25rem; }
 .buttonPrimary { align-items: center; background: var(--studio-color-accent); border: 1px solid var(--studio-color-accent); color: #171b19; display: inline-flex; font-size: .88rem; font-weight: 600; gap: 1.25rem; justify-content: space-between; min-block-size: 3.2rem; padding: .75rem 1.1rem; text-decoration: none; transition: background .18s ease, transform .18s ease; }
 .buttonPrimary:hover { background: var(--studio-color-accent-strong); transform: translateY(-2px); }
 .buttonText,.arrowLink { align-items: center; color: var(--studio-color-text); display: inline-flex; font-size: .88rem; gap: 1rem; text-decoration: none; }
 .buttonText:hover,.arrowLink:hover { color: var(--studio-color-accent); }
-.heroNote { align-items: center; color: var(--studio-color-text-subtle); display: flex; font: .67rem var(--studio-font-mono); gap: .7rem; letter-spacing: .04em; margin-block-start: 3.5rem; text-transform: uppercase; }
+.heroNote { align-items: center; color: var(--studio-color-text-subtle); display: flex; font: .67rem var(--studio-font-mono); gap: .8rem; letter-spacing: .06em; margin-block-start: 3rem; text-transform: uppercase; }
 .noteRule { background: var(--studio-color-border-strong); block-size: 1px; inline-size: 2.4rem; }
 .heroArtwork { inset: 0; margin: 0; position: absolute; z-index: 0; }
 .heroArtwork::after { background: linear-gradient(90deg, rgba(23,27,25,.97) 0%, rgba(23,27,25,.88) 27%, rgba(23,27,25,.52) 54%, rgba(23,27,25,.06) 100%), linear-gradient(0deg, rgba(23,27,25,.72) 0%, transparent 38%); content: ""; inset: 0; pointer-events: none; position: absolute; }
@@ -91,18 +91,19 @@
 .contactCta > p:not(.kicker) { color: var(--studio-color-text-muted); line-height: 1.7; margin: 1.4rem 0 1.8rem; max-inline-size: 32rem; }
 .contactMark { color: color-mix(in srgb, var(--studio-color-accent) 10%, transparent); font: 400 clamp(10rem,28vw,28rem)/.8 var(--studio-font-display); inset-block-end: -1rem; inset-inline-end: 1rem; position: absolute; }
 @media (max-width: 54rem) {
- .hero { min-block-size: min(47rem, calc(100svh - 4.3rem)); }
- .heroInner { padding-block: 4rem; }
- .heroCopy { max-inline-size: 42rem; }
+ .hero { min-block-size: 100svh; }
+ .heroInner { padding-block: 8rem 5rem; }
+ .heroCopy { max-inline-size: 42rem; padding-inline-start: 0; }
  .servicesLayout,.philosophyLayout { grid-template-columns: 1fr; }
  .servicesIntro { max-inline-size: 40rem; }
  .aboutSection { grid-template-columns: 1fr; }
 }
 @media (max-width: 38rem) {
- .hero { min-block-size: min(48rem, calc(100svh - 4.3rem)); }
- .heroInner { padding-block: 3rem; }
- .hero h1 { font-size: clamp(3.5rem,17vw,5rem); }
- .heroArtwork img { object-position: 59% center; }
+ .hero { min-block-size: 100svh; }
+ .heroInner { padding-block: 7.5rem 4.5rem; }
+ .heroCopy { max-inline-size: 34rem; }
+ .hero h1 { font-size: clamp(3.5rem,16vw,5.2rem); max-inline-size: 10ch; }
+ .heroArtwork img { object-position: 68% center; }
  .heroArtwork::after { background: linear-gradient(90deg, rgba(23,27,25,.93), rgba(23,27,25,.58) 78%), linear-gradient(0deg, rgba(23,27,25,.75), transparent 48%); }
  .heroIndex { bottom: 1rem; inset-inline-end: 1rem; }
  .heroBase :global(div) { flex-wrap: wrap; gap: .7rem 1.5rem; }
