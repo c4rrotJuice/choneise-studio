@@ -5,15 +5,15 @@ import { siteConfig } from "../metadata";
 export const metadata: Metadata = {
   title: "Studio Products",
   description: "Public products and projects from Choneise Studio.",
-  alternates: { canonical: "/products" },
+  alternates: { canonical: "/studio" },
   openGraph: {
     title: `Studio Products | ${siteConfig.name}`,
     description: "Public products and projects from Choneise Studio.",
-    url: "/products",
+    url: "/studio",
     images: [siteConfig.ogImage],
   },
 };
 
 export default function StudioPage() {
-  return <PublicProductsPage active="/products" />;
+  return <PublicProductsPage active="/studio" />;
 }

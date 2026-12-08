@@ -1,7 +1,7 @@
 import type { ProjectCardProps } from "@/components/project/project-card";
 
 export const navLinks = [
-  { label: "Studio", href: "/" },
+  { label: "Studio", href: "/studio" },
   { label: "Work", href: "/work" },
   { label: "Products", href: "/products" },
   { label: "About", href: "/about" },
@@ -89,7 +89,7 @@ export const footerColumns = [
   {
     title: "Projects",
     links: [
-      { label: "Public Products", href: "/products" },
+      { label: "Public Products", href: "/studio" },
       { label: "Current Builds", href: "/#current-builds" },
     ],
   },

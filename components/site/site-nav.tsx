@@ -8,6 +8,7 @@ import styles from "./chrome.module.css";
 
 const links = [
   { label: "Work", href: "/work" },
+  { label: "Studio", href: "/studio" },
   { label: "Products", href: "/products" },
   { label: "Services", href: "/#services" },
   { label: "About", href: "/about" },

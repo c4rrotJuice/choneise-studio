@@ -401,7 +401,8 @@ const SITE_NAV = (active: string) => `
 <nav class="siteNav" aria-label="Primary">
   <a class="siteLogo" href="/">choneise</a>
   <div class="navLinks">
-    <a class="navLink${active === "/" ? " navLinkActive" : ""}" href="/">Studio</a>
+    <a class="navLink${active === "/" ? " navLinkActive" : ""}" href="/">Home</a>
+    <a class="navLink${active === "/studio" ? " navLinkActive" : ""}" href="/studio">Studio</a>
     <a class="navLink${active === "/products" ? " navLinkActive" : ""}" href="/products">Products</a>
     <a class="navLink${active === "/about" ? " navLinkActive" : ""}" href="/about">About</a>
   </div>
@@ -422,7 +423,7 @@ const SITE_FOOTER = `
       </div>
       <div class="footerColumn">
         <h2 class="footerHeading">Products</h2>
-        <ul class="footerLinks"><li><a href="/products">Public products</a></li><li><a href="/#current-builds">Current Builds</a></li></ul>
+        <ul class="footerLinks"><li><a href="/studio">Public products</a></li><li><a href="/#current-builds">Current Builds</a></li></ul>
       </div>
       <div class="footerColumn">
         <h2 class="footerHeading">Tools</h2>
@@ -441,7 +442,7 @@ const SITE_FOOTER = `
   <div class="footerBottom">
     <p>&copy; ${new Date().getFullYear()} Choneise Studio</p>
     <div class="socialLinks">
-      <a href="/products">Products</a>
+      <a href="/studio">Studio</a>
       <a href="mailto:hello@choneise.com">Email</a>
     </div>
   </div>
@@ -522,7 +523,7 @@ function detailHtml(project: ProjectRow, screenshots: AssetRow[]): string {
 <style>${STUDIO_CSS}</style>
 </head>
 <body>
-${SITE_NAV("/products")}
+${SITE_NAV("/studio")}
 <main>
   <div class="pageShell">
     <div class="pageContainer">
@@ -561,7 +562,7 @@ function notFoundHtml(slug: string): string {
 <style>${STUDIO_CSS}</style>
 </head>
 <body>
-${SITE_NAV("/products")}
+${SITE_NAV("/studio")}
 <main>
   <div class="pageShell">
     <div class="pageContainer">
@@ -569,7 +570,7 @@ ${SITE_NAV("/products")}
         <p class="pageKicker">Project</p>
         <h1 class="pageTitle">Not Found</h1>
         <p class="pageCopy">The project you're looking for doesn't exist or hasn't been published yet.</p>
-        <p class="pageCopy pageSpacer"><a href="/products" class="pageBack">← Back to products</a></p>
+        <p class="pageCopy pageSpacer"><a href="/studio" class="pageBack">← Back to products</a></p>
       </header>
     </div>
   </div>

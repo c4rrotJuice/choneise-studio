@@ -19,7 +19,7 @@ export function SiteFooter() {
             <p>Independent software & product studio.<br />Build things worth existing.</p>
           </div>
           <nav className={styles.footerColumns} aria-label="Footer">
-            <div><h2>Explore</h2><a href="/work">Work</a><a href="/products">Products</a><a href="/#services">Services</a></div>
+            <div><h2>Explore</h2><a href="/work">Work</a><a href="/studio">Studio</a><a href="/products">Products</a><a href="/#services">Services</a></div>
             <div><h2>Studio</h2><a href="/about">About</a><a href="mailto:hello@choneise.com">Contact</a></div>
             <div><h2>Start a conversation</h2><a href="mailto:hello@choneise.com">hello@choneise.com ↗</a></div>
           </nav>

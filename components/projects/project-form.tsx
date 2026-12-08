@@ -670,7 +670,7 @@ export function ProjectForm({ project, onSaved }: ProjectFormProps) {
           {isPublic
             ? "This project is visible on"
             : "Make this project visible on"}{" "}
-          <code>/products</code>.
+          <code>/studio</code>.
         </p>
 
         {isPublic && !hasScreenshots && (

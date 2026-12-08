@@ -50,7 +50,7 @@ export default async function Home() {
         <section id="work" className={styles.workSection} aria-labelledby="work-title">
           <div className={styles.sectionHeading}>
             <div><p className={styles.kicker}>Selected work / 01</p><h2 id="work-title">A few things<br />we&apos;ve been making.</h2></div>
-            <a className={styles.arrowLink} href="/products">Explore all products <span aria-hidden="true">↗</span></a>
+            <a className={styles.arrowLink} href="/studio">Explore all products <span aria-hidden="true">↗</span></a>
           </div>
           <div className={styles.projectGrid}>
             {projects.map((project, index) => (
@@ -78,7 +78,7 @@ export default async function Home() {
       <Container>
         <section id="products" className={styles.productsSection} aria-labelledby="products-title">
           <div className={styles.sectionHeading}><div><p className={styles.kicker}>Independently built / 03</p><h2 id="products-title">Building things<br /><em>of our own.</em></h2></div><p className={styles.sectionAside}>A studio is more than its client work. We make and maintain our own products, and use experiments to find what deserves to grow.</p></div>
-          <div className={styles.productStrip}><div className={styles.productGlyph} aria-hidden="true"><span>✳</span></div><div><p className={styles.projectKind}>Studio products & experiments</p><h3>Small tools. Real purpose.</h3><p>Explore the independent products and early-stage concepts taking shape in the studio.</p></div><a className={styles.arrowLink} href="/products">Discover our products <span aria-hidden="true">↗</span></a></div>
+          <div className={styles.productStrip}><div className={styles.productGlyph} aria-hidden="true"><span>✳</span></div><div><p className={styles.projectKind}>Studio products & experiments</p><h3>Small tools. Real purpose.</h3><p>Explore the independent products and early-stage concepts taking shape in the studio.</p></div><a className={styles.arrowLink} href="/studio">Discover our products <span aria-hidden="true">↗</span></a></div>
         </section>
       </Container>
 

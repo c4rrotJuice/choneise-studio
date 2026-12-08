@@ -3,7 +3,7 @@ import { siteConfig } from "./metadata"
 
 export const dynamic = "force-static"
 
-const routes = ["", "/products", "/about"] as const
+const routes = ["", "/studio", "/about"] as const
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({

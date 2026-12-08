@@ -482,7 +482,8 @@ const SITE_NAV = (active: string) => `
 <nav class="siteNav" aria-label="Primary">
   <a class="siteLogo" href="/">choneise</a>
   <div class="navLinks">
-    <a class="navLink${active === "/" ? " navLinkActive" : ""}" href="/">Studio</a>
+    <a class="navLink${active === "/" ? " navLinkActive" : ""}" href="/">Home</a>
+    <a class="navLink${active === "/studio" ? " navLinkActive" : ""}" href="/studio">Studio</a>
     <a class="navLink${active === "/products" ? " navLinkActive" : ""}" href="/products">Products</a>
     <a class="navLink${active === "/about" ? " navLinkActive" : ""}" href="/about">About</a>
   </div>
@@ -511,7 +512,7 @@ const SITE_FOOTER = `
       <div class="footerColumn">
         <h2 class="footerHeading">Products</h2>
         <ul class="footerLinks">
-          <li><a href="/products">Public products</a></li>
+          <li><a href="/studio">Public products</a></li>
           <li><a href="/#current-builds">Current Builds</a></li>
         </ul>
       </div>
@@ -540,7 +541,7 @@ const SITE_FOOTER = `
   <div class="footerBottom">
     <p>&copy; ${new Date().getFullYear()} Choneise Studio</p>
     <div class="socialLinks">
-      <a href="/products">Products</a>
+      <a href="/studio">Studio</a>
       <a href="mailto:hello@choneise.com">Email</a>
     </div>
   </div>
@@ -550,7 +551,7 @@ const SITE_FOOTER = `
 // Page renderer
 // ---------------------------------------------------------------------------
 
-function pageHtml(projects: ProjectRow[], routePath: "/studio" | "/products"): string {
+function pageHtml(projects: ProjectRow[]): string {
   const statusMap: Record<string, string> = {
     published: "Live",
     Live: "Live",
@@ -673,13 +674,13 @@ function pageHtml(projects: ProjectRow[], routePath: "/studio" | "/products"): s
 <meta property="og:title" content="Products | Choneise Studio">
 <meta property="og:description" content="Public tools and product systems by Choneise Studio.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://choneise.com${routePath}">
+<meta property="og:url" content="https://choneise.com/studio">
 <meta property="og:image" content="https://choneise.com/og.png">
-<link rel="canonical" href="https://choneise.com${routePath}">
+<link rel="canonical" href="https://choneise.com/studio">
 <style>${STUDIO_CSS}</style>
 </head>
 <body>
-${SITE_NAV(routePath === "/studio" ? "/products" : routePath)}
+${SITE_NAV("/studio")}
 <main>
   <div class="pageShell">
     <div class="pageContainer">
@@ -717,12 +718,10 @@ export async function onRequestGet(context: {
   request: Request;
   env: Env;
 }): Promise<Response> {
-  const { env, request } = context;
-  const requestPath = new URL(request.url).pathname.replace(/\/+$/, "") || "/studio";
-  const routePath = requestPath === "/products" ? "/products" : "/studio";
+  const { env } = context;
 
   if (!env.SUPABASE_SERVICE_ROLE_KEY || !env.NEXT_PUBLIC_SUPABASE_URL) {
-    return new Response(pageHtml([], routePath), {
+    return new Response(pageHtml([]), {
       headers: { "Content-Type": "text/html; charset=utf-8" },
     });
   }
@@ -738,15 +737,15 @@ export async function onRequestGet(context: {
       .order("created_at", { ascending: false });
 
     if (error)
-      return new Response(pageHtml([], routePath), {
+      return new Response(pageHtml([]), {
         headers: { "Content-Type": "text/html; charset=utf-8" },
       });
 
-    return new Response(pageHtml((data ?? []) as ProjectRow[], routePath), {
+    return new Response(pageHtml((data ?? []) as ProjectRow[]), {
       headers: { "Content-Type": "text/html; charset=utf-8" },
     });
   } catch {
-    return new Response(pageHtml([], routePath), {
+    return new Response(pageHtml([]), {
       headers: { "Content-Type": "text/html; charset=utf-8" },
     });
   }
