@@ -2,8 +2,6 @@
 
 .editor {
     animation: console-card-rise 420ms var(--studio-ease-enter) both;
-    container-name: project-editor;
-    container-type: inline-size;
 }
 
 .editorToolbar {
@@ -773,20 +771,5 @@
 
     .techRow {
         grid-template-columns: 1fr;
-    }
-}
-
-@container project-editor (max-width: 72rem) {
-    .splitEditor {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .splitEditorPreview {
-        position: static;
-    }
-
-    .previewCard {
-        max-block-size: none;
-        overflow: visible;
     }
 }
