@@ -2,6 +2,8 @@
 
 .editor {
     animation: console-card-rise 420ms var(--studio-ease-enter) both;
+    container-name: project-editor;
+    container-type: inline-size;
 }
 
 .editorToolbar {
@@ -488,7 +490,7 @@
 .splitEditor {
     display: grid;
     gap: var(--studio-space-6);
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.3fr) minmax(20rem, 0.9fr);
 }
 
 .splitEditorForm {
@@ -508,6 +510,7 @@
     block-size: fit-content;
     max-block-size: calc(100vh - 6rem);
     overflow-y: auto;
+    min-inline-size: 0;
 }
 
 .previewPlaceholder {
@@ -756,14 +759,6 @@
 /* ── Responsive ────────────────────────────────────────────────────── */
 
 @media (max-width: 58rem) {
-    .splitEditor {
-        grid-template-columns: 1fr;
-    }
-
-    .splitEditorPreview {
-        position: static;
-    }
-
     .listItemBody {
         flex-direction: column;
     }
@@ -778,5 +773,20 @@
 
     .techRow {
         grid-template-columns: 1fr;
+    }
+}
+
+@container project-editor (max-width: 72rem) {
+    .splitEditor {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .splitEditorPreview {
+        position: static;
+    }
+
+    .previewCard {
+        max-block-size: none;
+        overflow: visible;
     }
 }

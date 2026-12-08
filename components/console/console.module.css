@@ -1,8 +1,12 @@
 /* ── Shell layout ── */
 .shell {
   display: grid;
-  grid-template-columns: 15rem 1fr;
+  grid-template-columns: 15rem minmax(0, 1fr);
   min-block-size: 100vh;
+}
+
+.content {
+  min-inline-size: 0;
 }
 
 /* ── Sidebar ── */
@@ -119,6 +123,7 @@
 /* ── Main content area ── */
 .main {
   background: var(--studio-color-bg);
+  min-inline-size: 0;
   padding: var(--studio-space-8);
 }
 

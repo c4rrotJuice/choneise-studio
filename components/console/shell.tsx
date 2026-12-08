@@ -11,7 +11,7 @@ export function ConsoleShell({ children }: ConsoleShellProps) {
   return (
     <div className={styles.shell}>
       <ConsoleSidebar />
-      <div>
+      <div className={styles.content}>
         <ConsoleTopbar />
         <main className={styles.main}>{children}</main>
       </div>
