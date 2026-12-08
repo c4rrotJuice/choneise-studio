@@ -12,6 +12,7 @@
 html {
   background: var(--studio-color-bg);
   color: var(--studio-color-text);
+  scroll-behavior: smooth;
 }
 
 body {
@@ -21,8 +22,19 @@ body {
   margin: 0;
   min-block-size: 100vh;
   text-rendering: optimizeLegibility;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 a {
   color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--studio-color-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
 }

@@ -29,9 +29,10 @@ export default function AboutPage() {
             <p className={styles.kicker}>About</p>
             <h1 className={styles.title}>An independent studio for useful web products.</h1>
             <p className={styles.copy}>
-              Choneise is a small digital workshop for building practical software, product
-              systems, and focused experiments. The studio stays deliberately small so each product
-              can be designed, shipped, and maintained with care.
+              Choneise is an independent, founder-led studio building practical software, digital
+              products and focused experiments. The studio stays deliberately small, bringing in
+              trusted collaborators when a project needs them so the work stays thoughtful and
+              accountable from first conversation through maintenance.
             </p>
           </header>
         </Container>

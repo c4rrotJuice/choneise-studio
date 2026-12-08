@@ -6,6 +6,12 @@ import styles from "../content-pages.module.css"
 
 const experiments = [
   {
+    id: "writior",
+    status: "Building · Independent product",
+    title: "Writior",
+    copy: "A focused writing tool for drafts, notes, and long-form thinking. An early-stage Choneise product concept, currently in development.",
+  },
+  {
     id: "multilingual-explorer",
     status: "Active Experiment",
     title: "Multilingual Explorer",

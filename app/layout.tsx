@@ -11,6 +11,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try { const theme = localStorage.getItem("choneise-theme"); if (theme === "light") document.documentElement.dataset.theme = "light"; } catch {}`,
+          }}
+        />
+      </head>
       <body suppressHydrationWarning>
         <script
           type="application/ld+json"

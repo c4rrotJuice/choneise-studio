@@ -1,36 +1,42 @@
-import { Logo } from "@/components/Logo"
-import { Container } from "@/components/layout/Container"
-import { Button } from "@/components/ui/Button"
-import { footerColumns, navLinks } from "@/app/site-data"
-import styles from "./chrome.module.css"
+import { Logo } from "@/components/Logo";
+import { Container } from "@/components/layout/Container";
+import { ThemeToggle } from "./theme-toggle";
+import styles from "./chrome.module.css";
 
-type SiteNavProps = {
-  active: "/" | "/projects" | "/experiments" | "/about"
-}
+const links = [
+  { label: "Work", href: "/projects" },
+  { label: "Products", href: "/experiments" },
+  { label: "Services", href: "/#services" },
+  { label: "About", href: "/about" },
+] as const;
+
+type SiteNavProps = { active?: string };
 
 export function SiteNav({ active }: SiteNavProps) {
   return (
-    <Container>
-      <nav className={styles.nav} aria-label="Primary">
-        <Logo as="a" href="/" tone="muted" />
-        <div className={styles.navLinks}>
-          {navLinks.map((link) => (
-            <a
-              className={`${styles.navLink} ${active === link.href ? styles.navLinkActive : ""}`}
-              href={link.href}
-              aria-current={active === link.href ? "page" : undefined}
-              key={link.href}
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
-        <Button as="a" href="/login" className={styles.navCta}>
-          Enter Studio
-        </Button>
-      </nav>
-    </Container>
-  )
+    <header className={styles.header}>
+      <Container>
+        <nav className={styles.nav} aria-label="Primary">
+          <Logo as="a" href="/" tone="muted" className={styles.wordmark}>choneise<span>®</span></Logo>
+          <div className={styles.navLinks}>
+            {links.map((link) => <a className={active === link.href ? styles.navLinkActive : styles.navLink} href={link.href} aria-current={active === link.href ? "page" : undefined} key={link.href}>{link.label}</a>)}
+          </div>
+          <div className={styles.navActions}>
+            <ThemeToggle />
+            <a className={styles.navCta} href="mailto:hello@choneise.com?subject=Project%20enquiry">Start a project <span aria-hidden="true">↗</span></a>
+          </div>
+          <details className={styles.mobileMenu}>
+            <summary aria-label="Open navigation menu"><span /><span /></summary>
+            <div className={styles.mobilePanel}>
+              {links.map((link) => <a href={link.href} key={link.href}>{link.label}<span aria-hidden="true">↗</span></a>)}
+              <a href="mailto:hello@choneise.com?subject=Project%20enquiry">Start a project<span aria-hidden="true">↗</span></a>
+              <div className={styles.mobileTheme}><ThemeToggle /></div>
+            </div>
+          </details>
+        </nav>
+      </Container>
+    </header>
+  );
 }
 
 export function SiteFooter() {
@@ -39,34 +45,17 @@ export function SiteFooter() {
       <Container>
         <div className={styles.footerGrid}>
           <div className={styles.footerManifesto}>
-            <Logo as="a" href="/" tone="muted" />
-            <p>Building useful things on the web.</p>
+            <Logo as="a" href="/" tone="muted" className={styles.wordmark}>choneise<span>®</span></Logo>
+            <p>Independent software & product studio.<br />Build things worth existing.</p>
           </div>
           <nav className={styles.footerColumns} aria-label="Footer">
-            {footerColumns.map((column) => (
-              <div className={styles.footerColumn} key={column.title}>
-                <h2 className={styles.footerHeading}>{column.title}</h2>
-                <ul className={styles.footerLinks}>
-                  {column.links.map((link) => (
-                    <li key={link.label}>
-                      <a href={link.href}>{link.label}</a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            <div><h2>Explore</h2><a href="/projects">Work</a><a href="/experiments">Products</a><a href="/#services">Services</a></div>
+            <div><h2>Studio</h2><a href="/about">About</a><a href="mailto:hello@choneise.com">Contact</a></div>
+            <div><h2>Start a conversation</h2><a href="mailto:hello@choneise.com">hello@choneise.com ↗</a></div>
           </nav>
         </div>
-        <div className={styles.footerBottom}>
-          <p>© 2026 Choneise Studio</p>
-          <div className={styles.socialLinks}>
-            <a href="/projects">Projects</a>
-            <a href="/experiments">Experiments</a>
-            <a href="mailto:hello@choneise.com">Email</a>
-          </div>
-        </div>
+        <div className={styles.footerBottom}><p>© {new Date().getFullYear()} Choneise Studio</p><p>Made with purpose in Uganda.</p></div>
       </Container>
     </footer>
-  )
+  );
 }
-

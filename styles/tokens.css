@@ -1,41 +1,64 @@
 :root {
   color-scheme: dark;
-
-  /* Color primitives extracted from the legacy style guide. */
-  --studio-color-charcoal-950: #0d0f12;
-  --studio-color-charcoal-900: #111417;
-  --studio-color-charcoal-850: #14171b;
-  --studio-color-slate-800: #1a1e23;
-  --studio-color-stone-700: #2b3138;
-  --studio-color-stone-500: #6f716d;
-  --studio-color-stone-300: #aaa69a;
-  --studio-color-off-white: #f5f5f3;
-  --studio-color-sage-500: #7d8b7c;
-  --studio-color-sage-300: #a9b8aa;
-  --studio-color-amber-500: #d4a75a;
-  --studio-color-amber-300: #e4c88d;
-
-  /* Semantic colors. */
-  --studio-color-bg: var(--studio-color-charcoal-950);
-  --studio-color-bg-subtle: var(--studio-color-charcoal-900);
-  --studio-color-bg-panel: var(--studio-color-charcoal-850);
-  --studio-color-bg-elevated: var(--studio-color-slate-800);
-  --studio-color-text: var(--studio-color-off-white);
-  --studio-color-text-muted: var(--studio-color-stone-300);
-  --studio-color-text-subtle: var(--studio-color-stone-500);
-  --studio-color-border: rgba(245, 245, 243, 0.14);
-  --studio-color-border-strong: rgba(245, 245, 243, 0.24);
-  --studio-color-accent: var(--studio-color-sage-500);
-  --studio-color-accent-contrast: var(--studio-color-off-white);
-  --studio-color-accent-warm: var(--studio-color-amber-500);
-  --studio-color-focus: var(--studio-color-amber-300);
-  --studio-color-surface-scrim: rgba(13, 15, 18, 0.72);
-
-  /* Spacing scale for editorial rhythm and structured grids. */
+  --studio-color-bg: #171b19;
+  --studio-color-bg-subtle: #252d28;
+  --studio-color-bg-panel: #202622;
+  --studio-color-bg-elevated: #303a33;
+  --studio-color-text: #e7e3d8;
+  --studio-color-text-muted: #b8b8ac;
+  --studio-color-text-subtle: #8b9085;
+  --studio-color-accent: #b87352;
+  --studio-color-accent-strong: #cf8a66;
+  --studio-color-accent-contrast: #171b19;
+  --studio-color-accent-warm: #b87352;
+  --studio-color-sage: #929c7f;
+  --studio-color-border: rgba(231, 227, 216, .14);
+  --studio-color-border-strong: rgba(231, 227, 216, .3);
+  --studio-color-focus: #cf8a66;
+  --studio-color-surface-scrim: rgba(23, 27, 25, .8);
+  --studio-color-charcoal-950: #171b19;
+  --studio-color-charcoal-900: #252d28;
+  --studio-color-charcoal-850: #202622;
+  --studio-color-slate-800: #303a33;
+  --studio-color-stone-700: #3b423b;
+  --studio-color-stone-500: #8b9085;
+  --studio-color-stone-300: #b8b8ac;
+  --studio-color-off-white: #e7e3d8;
+  --studio-color-sage-500: #929c7f;
+  --studio-color-sage-300: #aeb79e;
+  --studio-color-amber-500: #b87352;
+  --studio-color-amber-300: #cf8a66;
+  --studio-font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --studio-font-sans: "Manrope", "Avenir Next", system-ui, sans-serif;
+  --studio-font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  --studio-font-weight-regular: 400;
+  --studio-font-weight-medium: 500;
+  --studio-font-weight-semibold: 600;
+  --studio-leading-tight: .96;
+  --studio-leading-heading: 1.08;
+  --studio-leading-body: 1.55;
+  --studio-tracking-tight: -.02em;
+  --studio-tracking-label: .12em;
+  --studio-text-2xs: .6875rem;
+  --studio-text-xs: .75rem;
+  --studio-text-sm: .875rem;
+  --studio-text-md: 1rem;
+  --studio-text-lg: 1.125rem;
+  --studio-text-xl: 1.375rem;
+  --studio-text-2xl: 1.75rem;
+  --studio-text-3xl: 2.5rem;
+  --studio-text-4xl: 3.75rem;
+  --studio-text-display: 5.5rem;
+  --studio-layer-base: 0;
+  --studio-layer-content: 10;
+  --studio-layer-nav: 20;
+  --studio-layer-overlay: 40;
+  --studio-layer-modal: 50;
+  --studio-layer-toast: 60;
   --studio-space-0: 0;
-  --studio-space-1: 0.25rem;
-  --studio-space-2: 0.5rem;
-  --studio-space-3: 0.75rem;
+  --studio-space-1: .25rem;
+  --studio-space-2: .5rem;
+  --studio-space-3: .75rem;
   --studio-space-4: 1rem;
   --studio-space-5: 1.25rem;
   --studio-space-6: 1.5rem;
@@ -47,45 +70,12 @@
   --studio-space-24: 6rem;
   --studio-space-32: 8rem;
   --studio-space-40: 10rem;
-
-  /* Radius scale: softened edges without a rounded startup aesthetic. */
   --studio-radius-none: 0;
-  --studio-radius-1: 0.125rem;
-  --studio-radius-2: 0.25rem;
-  --studio-radius-3: 0.375rem;
-  --studio-radius-4: 0.5rem;
+  --studio-radius-1: .125rem;
+  --studio-radius-2: .25rem;
+  --studio-radius-3: .375rem;
+  --studio-radius-4: .5rem;
   --studio-radius-pill: 999rem;
-
-  /* Typography scale tuned for Space Grotesk-like proportions. */
-  --studio-font-sans: "Space Grotesk", "Inter", "Avenir Next", system-ui, sans-serif;
-  --studio-font-weight-regular: 400;
-  --studio-font-weight-medium: 500;
-  --studio-font-weight-semibold: 600;
-  --studio-leading-tight: 0.96;
-  --studio-leading-heading: 1.08;
-  --studio-leading-body: 1.55;
-  --studio-tracking-tight: 0;
-  --studio-tracking-label: 0.16em;
-  --studio-text-2xs: 0.6875rem;
-  --studio-text-xs: 0.75rem;
-  --studio-text-sm: 0.875rem;
-  --studio-text-md: 1rem;
-  --studio-text-lg: 1.125rem;
-  --studio-text-xl: 1.375rem;
-  --studio-text-2xl: 1.75rem;
-  --studio-text-3xl: 2.5rem;
-  --studio-text-4xl: 3.75rem;
-  --studio-text-display: 5.5rem;
-
-  /* Layer system. */
-  --studio-layer-base: 0;
-  --studio-layer-content: 10;
-  --studio-layer-nav: 20;
-  --studio-layer-overlay: 40;
-  --studio-layer-modal: 50;
-  --studio-layer-toast: 60;
-
-  /* Container widths. */
   --studio-container-xs: 36rem;
   --studio-container-sm: 48rem;
   --studio-container-md: 64rem;
@@ -93,21 +83,49 @@
   --studio-container-xl: 90rem;
   --studio-container-readable: 42rem;
   --studio-container-page: min(100% - 3rem, var(--studio-container-xl));
-
-  /* Borders and strokes. */
   --studio-border-width-hairline: 1px;
   --studio-border-width-regular: 1px;
   --studio-border-width-strong: 2px;
   --studio-outline-width: 1px;
-  --studio-outline-offset: 0.1875rem;
-
-  /* Durations and easing. */
+  --studio-outline-offset: .1875rem;
   --studio-duration-instant: 80ms;
   --studio-duration-fast: 160ms;
   --studio-duration-base: 240ms;
   --studio-duration-slow: 420ms;
   --studio-duration-reveal: 700ms;
-  --studio-ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --studio-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
-  --studio-ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+  --studio-ease-standard: cubic-bezier(.2, 0, 0, 1);
+  --studio-ease-enter: cubic-bezier(.16, 1, .3, 1);
+  --studio-ease-exit: cubic-bezier(.7, 0, .84, 0);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --studio-color-bg: #e9e6dc;
+  --studio-color-bg-subtle: #f4f1e9;
+  --studio-color-bg-panel: #ddd9ce;
+  --studio-color-bg-elevated: #d2d0c5;
+  --studio-color-text: #252923;
+  --studio-color-text-muted: #62675d;
+  --studio-color-text-subtle: #777b70;
+  --studio-color-accent: #a65f43;
+  --studio-color-accent-strong: #bd7657;
+  --studio-color-accent-contrast: #fffaf1;
+  --studio-color-accent-warm: #a65f43;
+  --studio-color-sage: #69765f;
+  --studio-color-border: rgba(37, 41, 35, .16);
+  --studio-color-border-strong: rgba(37, 41, 35, .3);
+  --studio-color-focus: #8c4b34;
+  --studio-color-surface-scrim: rgba(233, 230, 220, .82);
+  --studio-color-charcoal-950: #e9e6dc;
+  --studio-color-charcoal-900: #f4f1e9;
+  --studio-color-charcoal-850: #ddd9ce;
+  --studio-color-slate-800: #d2d0c5;
+  --studio-color-stone-700: #c7c5ba;
+  --studio-color-stone-500: #777b70;
+  --studio-color-stone-300: #62675d;
+  --studio-color-off-white: #252923;
+  --studio-color-sage-500: #69765f;
+  --studio-color-sage-300: #69765f;
+  --studio-color-amber-500: #a65f43;
+  --studio-color-amber-300: #8c4b34;
 }
