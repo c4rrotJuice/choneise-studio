@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import type { ProjectCardProps } from "@/components/project/project-card";
+import type { PortfolioCategory } from "@/lib/api/projects";
 
 /**
  * Public project cards link to the matching detail route under /studio.
@@ -56,6 +57,7 @@ export type PublishedProject = {
   description: string | null;
   status: string;
   kind: string | null;
+  portfolio_category: PortfolioCategory;
   version: string | null;
   summary: string | null;
   hosting_stack: Record<string, unknown> | null;
@@ -63,20 +65,24 @@ export type PublishedProject = {
 };
 
 /**
- * Fetch public projects for the /products listing.
- * Only returns projects where the `public` boolean column is true.
+ * Fetch public projects for one portfolio section.
+ * Visibility is controlled by `public`; ownership/audience is controlled by
+ * `portfolio_category` so `kind` can continue describing the project format.
  * Returns an empty array on error (caller should handle empty state).
  */
-export async function getPublishedProjects(): Promise<PublishedProject[]> {
+export async function getPublishedProjects(
+  portfolioCategory: PortfolioCategory,
+): Promise<PublishedProject[]> {
   try {
     const supabase = await createClient();
 
     const { data, error } = await supabase
       .from("projects")
       .select(
-        "slug, title, description, status, kind, version, summary, hosting_stack, tech_stack",
+        "slug, title, description, status, kind, portfolio_category, version, summary, hosting_stack, tech_stack",
       )
       .eq("public", true)
+      .eq("portfolio_category", portfolioCategory)
       .order("created_at", { ascending: false });
 
     if (error || !data) {

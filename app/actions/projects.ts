@@ -7,6 +7,7 @@ import type { Database, Json, TablesUpdate } from "@/supabase/types/database";
 
 type ProjectRow = Database["public"]["Tables"]["projects"]["Row"];
 type ProjectUpdate = TablesUpdate<"projects">;
+type PortfolioCategory = "client" | "in_house" | "other";
 
 type ActionResult<T = void> =
   { ok: true; data: T } | { ok: false; error: string };
@@ -68,6 +69,8 @@ export async function createProjectRecord(payload: {
   description?: string | null;
   status?: string;
   kind?: string | null;
+  portfolio_category?: PortfolioCategory;
+  public?: boolean | null;
   version?: string | null;
   hosting_stack?: Json | null;
   tech_stack?: Json | null;
@@ -86,6 +89,8 @@ export async function createProjectRecord(payload: {
         description: payload.description ?? null,
         status: payload.status ?? "draft",
         kind: payload.kind ?? null,
+        portfolio_category: payload.portfolio_category ?? "other",
+        public: payload.public ?? false,
         version: payload.version ?? null,
         hosting_stack: (payload.hosting_stack ?? null) as Json,
         tech_stack: (payload.tech_stack ?? null) as Json,
@@ -117,6 +122,8 @@ export async function updateProjectRecord(
     description?: string | null;
     status?: string;
     kind?: string | null;
+    portfolio_category?: PortfolioCategory;
+    public?: boolean | null;
     version?: string | null;
     hosting_stack?: Json | null;
     tech_stack?: Json | null;
@@ -135,6 +142,9 @@ export async function updateProjectRecord(
       updatePayload.description = payload.description;
     if (payload.status !== undefined) updatePayload.status = payload.status;
     if (payload.kind !== undefined) updatePayload.kind = payload.kind;
+    if (payload.portfolio_category !== undefined)
+      updatePayload.portfolio_category = payload.portfolio_category;
+    if (payload.public !== undefined) updatePayload.public = payload.public;
     if (payload.version !== undefined) updatePayload.version = payload.version;
     if (payload.hosting_stack !== undefined)
       updatePayload.hosting_stack = payload.hosting_stack as Json;

@@ -148,6 +148,7 @@ export type Database = {
           hosting_stack: Json | null;
           id: string;
           kind: string | null;
+          portfolio_category: string;
           public: boolean | null;
           slug: string;
           status: string;
@@ -165,6 +166,7 @@ export type Database = {
           hosting_stack?: Json | null;
           id?: string;
           kind?: string | null;
+          portfolio_category?: string;
           public?: boolean | null;
           slug: string;
           status?: string;
@@ -182,6 +184,7 @@ export type Database = {
           hosting_stack?: Json | null;
           id?: string;
           kind?: string | null;
+          portfolio_category?: string;
           public?: boolean | null;
           slug?: string;
           status?: string;

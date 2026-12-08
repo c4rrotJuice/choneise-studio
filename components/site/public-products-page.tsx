@@ -1,10 +1,31 @@
 import { Container } from "@/components/layout/Container";
 import { SiteFooter, SiteNav } from "@/components/site/chrome";
+import type { PortfolioCategory } from "@/lib/api/projects";
 import { getPublishedProjects } from "@/lib/content/projects-server";
 import styles from "@/app/content-pages.module.css";
 
-export async function PublicProductsPage({ active }: { active: string }) {
-  const projects = await getPublishedProjects();
+type PublicProjectListingProps = {
+  active: string;
+  category: PortfolioCategory;
+  kicker: string;
+  title: string;
+  description: string;
+  sectionTitle: string;
+  emptyTitle: string;
+  emptyCopy: string;
+};
+
+export async function PublicProjectListing({
+  active,
+  category,
+  kicker,
+  title,
+  description,
+  sectionTitle,
+  emptyTitle,
+  emptyCopy,
+}: PublicProjectListingProps) {
+  const projects = await getPublishedProjects(category);
 
   return (
     <main className={styles.page}>
@@ -12,9 +33,9 @@ export async function PublicProductsPage({ active }: { active: string }) {
         <SiteNav active={active} />
         <Container>
           <header className={styles.hero}>
-            <p className={styles.kicker}>Studio products</p>
-            <h1 className={styles.title}>Useful things, made with care.</h1>
-            <p className={styles.copy}>Public products and projects built at Choneise Studio.</p>
+            <p className={styles.kicker}>{kicker}</p>
+            <h1 className={styles.title}>{title}</h1>
+            <p className={styles.copy}>{description}</p>
           </header>
         </Container>
       </div>
@@ -23,7 +44,7 @@ export async function PublicProductsPage({ active }: { active: string }) {
         <section className={styles.section} aria-labelledby="studio-projects-title">
           <div className={styles.sectionHeader}>
             <p className={styles.kicker}>Published</p>
-            <h2 id="studio-projects-title" className={styles.sectionTitle}>Products and projects</h2>
+            <h2 id="studio-projects-title" className={styles.sectionTitle}>{sectionTitle}</h2>
           </div>
           {projects.length ? (
             <div className={styles.grid}>
@@ -40,8 +61,8 @@ export async function PublicProductsPage({ active }: { active: string }) {
             </div>
           ) : (
             <div className={styles.emptyState}>
-              <p className={styles.emptyTitle}>No public projects yet</p>
-              <p className={styles.emptyCopy}>Published studio products and projects will appear here.</p>
+              <p className={styles.emptyTitle}>{emptyTitle}</p>
+              <p className={styles.emptyCopy}>{emptyCopy}</p>
             </div>
           )}
         </section>

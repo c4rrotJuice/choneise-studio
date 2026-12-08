@@ -1,5 +1,7 @@
 // ── Types ───────────────────────────────────────────────────────────────────
 
+export type PortfolioCategory = "client" | "in_house" | "other";
+
 export type ProjectRow = {
   id: string;
   slug: string;
@@ -9,6 +11,7 @@ export type ProjectRow = {
   description: string | null;
   status: string;
   kind: string | null;
+  portfolio_category: PortfolioCategory;
   version: string | null;
   hosting_stack: Record<string, unknown> | null;
   tech_stack: unknown[] | null;
@@ -75,6 +78,7 @@ export async function createProject(payload: {
   description?: string;
   status?: string;
   kind?: string;
+  portfolio_category?: PortfolioCategory;
   version?: string;
   hosting_stack?: Record<string, unknown> | null;
   tech_stack?: unknown[] | null;
@@ -96,6 +100,7 @@ export async function updateProject(payload: {
   description?: string;
   status?: string;
   kind?: string;
+  portfolio_category?: PortfolioCategory;
   version?: string;
   hosting_stack?: Record<string, unknown> | null;
   tech_stack?: unknown[] | null;

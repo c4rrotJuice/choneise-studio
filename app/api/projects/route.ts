@@ -45,6 +45,7 @@ const projectStatuses = [
   "Experiment",
   "Dormant",
 ] as const
+const portfolioCategories = ["client", "in_house", "other"] as const
 
 const createProjectSchema = z.object({
   title: z
@@ -72,9 +73,11 @@ const createProjectSchema = z.object({
     .or(z.literal("")),
   status: z.enum(projectStatuses).optional().default("draft"),
   kind: z.string().max(100).optional().or(z.literal("")),
+  portfolio_category: z.enum(portfolioCategories).optional().default("other"),
   version: z.string().max(50).optional().or(z.literal("")),
   hosting_stack: z.record(z.string(), z.unknown()).nullable().optional(),
   tech_stack: z.array(z.unknown()).nullable().optional(),
+  public: z.boolean().optional().default(false),
   updates_future_plans: z.string().nullable().optional().or(z.literal("")),
 })
 
@@ -107,9 +110,11 @@ const updateProjectSchema = z.object({
     .or(z.literal("")),
   status: z.enum(projectStatuses).optional(),
   kind: z.string().max(100).optional().or(z.literal("")),
+  portfolio_category: z.enum(portfolioCategories).optional(),
   version: z.string().max(50).optional().or(z.literal("")),
   hosting_stack: z.record(z.string(), z.unknown()).nullable().optional(),
   tech_stack: z.array(z.unknown()).nullable().optional(),
+  public: z.boolean().nullable().optional(),
   updates_future_plans: z.string().nullable().optional().or(z.literal("")),
 })
 
@@ -193,9 +198,11 @@ export async function POST(request: NextRequest) {
     description,
     status,
     kind,
+    portfolio_category,
     version,
     hosting_stack,
     tech_stack,
+    public: isPublic,
     updates_future_plans,
   } = parsed.data
 
@@ -211,9 +218,11 @@ export async function POST(request: NextRequest) {
       description: description || null,
       status,
       kind: kind || null,
+      portfolio_category,
       version: version || null,
       hosting_stack: (hosting_stack as Json) ?? null,
       tech_stack: (tech_stack as Json) ?? null,
+      public: isPublic,
       updates_future_plans: updates_future_plans || null,
     })
     .select("*")
@@ -267,12 +276,15 @@ export async function PUT(request: NextRequest) {
   if (fields.status !== undefined) payload.status = fields.status
   if (fields.kind !== undefined)
     payload.kind = fields.kind === "" ? null : fields.kind
+  if (fields.portfolio_category !== undefined)
+    payload.portfolio_category = fields.portfolio_category
   if (fields.version !== undefined)
     payload.version = fields.version === "" ? null : fields.version
   if (fields.hosting_stack !== undefined)
     payload.hosting_stack = fields.hosting_stack as Json
   if (fields.tech_stack !== undefined)
     payload.tech_stack = fields.tech_stack as Json
+  if (fields.public !== undefined) payload.public = fields.public
   if (fields.updates_future_plans !== undefined)
     payload.updates_future_plans =
       fields.updates_future_plans === "" ? null : fields.updates_future_plans

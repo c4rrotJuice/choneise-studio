@@ -46,6 +46,9 @@ export function ProjectForm({ project, onSaved }: ProjectFormProps) {
   const [description, setDescription] = useState(project?.description ?? "");
   const [status, setStatus] = useState(project?.status ?? "draft");
   const [kind, setKind] = useState(project?.kind ?? "");
+  const [portfolioCategory, setPortfolioCategory] = useState(
+    project?.portfolio_category ?? "other",
+  );
   const [version, setVersion] = useState(project?.version ?? "");
   const [isPublic, setIsPublic] = useState(project?.public ?? false);
   const [slugManuallySet, setSlugManuallySet] = useState(Boolean(project));
@@ -233,10 +236,11 @@ export function ProjectForm({ project, onSaved }: ProjectFormProps) {
       description: description || undefined,
       status,
       kind: kind || undefined,
+      portfolio_category: portfolioCategory,
       version: version || undefined,
       hosting_stack: hostingStackToObject(),
       tech_stack: techStackToArray(),
-      public: isPublic || undefined,
+      public: isPublic,
       updates_future_plans: updatesFuturePlans || undefined,
     };
   }, [
@@ -247,6 +251,7 @@ export function ProjectForm({ project, onSaved }: ProjectFormProps) {
     description,
     status,
     kind,
+    portfolioCategory,
     version,
     hostingStack,
     techStack,
@@ -287,6 +292,12 @@ export function ProjectForm({ project, onSaved }: ProjectFormProps) {
   // ── Validation helpers ──
   const hasScreenshots = screenshots.length >= 2;
   const canPublish = isPublic && hasScreenshots;
+  const listingRoute =
+    portfolioCategory === "client"
+      ? "/work"
+      : portfolioCategory === "in_house"
+        ? "/products"
+        : "/studio";
 
   return (
     <form onSubmit={handleSubmit} className={styles.form} noValidate>
@@ -443,6 +454,27 @@ export function ProjectForm({ project, onSaved }: ProjectFormProps) {
             )}
           </label>
         </div>
+
+        <label className={styles.field}>
+          <span className={styles.fieldLabel}>Portfolio category</span>
+          <select
+            className={styles.select}
+            name="portfolio_category"
+            value={portfolioCategory}
+            onChange={(e) => setPortfolioCategory(e.target.value as typeof portfolioCategory)}
+          >
+            <option value="client">Client project</option>
+            <option value="in_house">In-house product</option>
+            <option value="other">Other studio project</option>
+          </select>
+          <span className={styles.formSectionHint}>
+            Public client projects appear on /work, in-house products on /products,
+            and other public projects on /studio.
+          </span>
+          {fieldErrors.portfolio_category && (
+            <span className={styles.fieldError}>{fieldErrors.portfolio_category[0]}</span>
+          )}
+        </label>
       </fieldset>
 
       {/* ══════════════════════════════════════════════════════════════════
@@ -670,7 +702,7 @@ export function ProjectForm({ project, onSaved }: ProjectFormProps) {
           {isPublic
             ? "This project is visible on"
             : "Make this project visible on"}{" "}
-          <code>/studio</code>.
+          <code>{listingRoute}</code>.
         </p>
 
         {isPublic && !hasScreenshots && (

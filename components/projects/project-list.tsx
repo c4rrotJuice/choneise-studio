@@ -34,6 +34,12 @@ const statusTone: Record<string, "draft" | "live" | "build" | "experimental"> =
     Dormant: "draft",
   };
 
+const portfolioLabel = {
+  client: "Client",
+  in_house: "In-house",
+  other: "Other",
+} as const;
+
 export function ProjectList({ projects, onEdit, onDeleted }: ProjectListProps) {
   const [confirmId, setConfirmId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -95,6 +101,9 @@ export function ProjectList({ projects, onEdit, onDeleted }: ProjectListProps) {
 
                 {/* ── Rich metadata chips ── */}
                 <div className={styles.listItemChips}>
+                  <span className={styles.listItemChip} data-kind>
+                    {portfolioLabel[project.portfolio_category]}
+                  </span>
                   {project.kind && (
                     <span className={styles.listItemChip} data-kind>
                       {project.kind}

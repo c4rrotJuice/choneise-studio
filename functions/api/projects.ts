@@ -24,6 +24,7 @@ const projectStatuses = [
   "Experiment",
   "Dormant",
 ] as const;
+const portfolioCategories = ["client", "in_house", "other"] as const;
 
 const createProjectSchema = z.object({
   title: z
@@ -51,10 +52,11 @@ const createProjectSchema = z.object({
     .or(z.literal("")),
   status: z.enum(projectStatuses).optional().default("draft"),
   kind: z.string().max(100).optional().or(z.literal("")),
+  portfolio_category: z.enum(portfolioCategories).optional().default("other"),
   version: z.string().max(50).optional().or(z.literal("")),
   hosting_stack: z.record(z.string(), z.unknown()).nullable().optional(),
   tech_stack: z.array(z.unknown()).nullable().optional(),
-  public: z.boolean().nullable().optional(),
+  public: z.boolean().optional().default(false),
   updates_future_plans: z.string().nullable().optional().or(z.literal("")),
 });
 
@@ -87,6 +89,7 @@ const updateProjectSchema = z.object({
     .or(z.literal("")),
   status: z.enum(projectStatuses).optional(),
   kind: z.string().max(100).optional().or(z.literal("")),
+  portfolio_category: z.enum(portfolioCategories).optional(),
   version: z.string().max(50).optional().or(z.literal("")),
   hosting_stack: z.record(z.string(), z.unknown()).nullable().optional(),
   tech_stack: z.array(z.unknown()).nullable().optional(),
@@ -218,6 +221,7 @@ export async function onRequestPost(context: {
     description,
     status,
     kind,
+    portfolio_category,
     version,
     hosting_stack,
     tech_stack,
@@ -236,10 +240,11 @@ export async function onRequestPost(context: {
       description: description || null,
       status,
       kind: kind || null,
+      portfolio_category,
       version: version || null,
       hosting_stack: (hosting_stack as Json) ?? null,
       tech_stack: (tech_stack as Json) ?? null,
-      public: isPublic ?? null,
+      public: isPublic,
       updates_future_plans: updates_future_plans || null,
     })
     .select("*")
@@ -299,6 +304,8 @@ export async function onRequestPut(context: {
   if (fields.status !== undefined) payload.status = fields.status;
   if (fields.kind !== undefined)
     payload.kind = fields.kind === "" ? null : fields.kind;
+  if (fields.portfolio_category !== undefined)
+    payload.portfolio_category = fields.portfolio_category;
   if (fields.version !== undefined)
     payload.version = fields.version === "" ? null : fields.version;
   if (fields.hosting_stack !== undefined)
