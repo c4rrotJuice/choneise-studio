@@ -19,8 +19,17 @@ export default async function Home() {
     <main className={styles.page}>
       <div className={styles.heroShell}>
         <SiteNav active="/" />
-        <Container>
-          <section className={styles.hero} aria-labelledby="hero-title">
+        <section className={styles.hero} aria-labelledby="hero-title">
+          <figure className={styles.heroArtwork}>
+            <picture>
+              <source srcSet="/images/hero-img-sample.avif" type="image/avif" />
+              <source srcSet="/images/hero-img-sample.webp" type="image/webp" />
+              <img src="/images/hero-img-sample.jpg" alt="A dark software dashboard on a slate and oxidized copper surface" fetchPriority="high" />
+            </picture>
+            <figcaption><span>Studio note / 001</span><span>Useful by design.</span></figcaption>
+            <span className={styles.artworkIndex} aria-hidden="true">CS—01</span>
+          </figure>
+          <Container className={styles.heroInner}>
             <div className={styles.heroCopy}>
               <p className={styles.eyebrow}><span /> Independent software & product studio</p>
               <h1 id="hero-title">Build things <em>worth existing.</em></h1>
@@ -31,18 +40,9 @@ export default async function Home() {
               </div>
               <p className={styles.heroNote}><span>Based in Uganda</span><span className={styles.noteRule} /> Working everywhere</p>
             </div>
-            <figure className={styles.heroArtwork}>
-              <picture>
-                <source srcSet="/images/hero-img-sample.avif" type="image/avif" />
-                <source srcSet="/images/hero-img-sample.webp" type="image/webp" />
-                <img src="/images/hero-img-sample.jpg" alt="A dark software dashboard on a slate and oxidized copper surface" fetchPriority="high" />
-              </picture>
-              <figcaption><span>Studio note / 001</span><span>Useful by design.</span></figcaption>
-              <span className={styles.artworkIndex} aria-hidden="true">CS—01</span>
-            </figure>
             <span className={styles.heroIndex} aria-hidden="true">01 / 04</span>
-          </section>
-        </Container>
+          </Container>
+        </section>
         <div className={styles.heroBase}><Container><span>Independent by nature</span><span>Thoughtful by design</span><span>Built for the long term</span></Container></div>
       </div>
 
