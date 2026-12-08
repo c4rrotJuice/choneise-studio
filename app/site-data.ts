@@ -1,9 +1,10 @@
 import type { ProjectCardProps } from "@/components/project/project-card";
 
 export const navLinks = [
-  { label: "Studio", href: "/studio" },
   { label: "Work", href: "/work" },
   { label: "Products", href: "/products" },
+  { label: "Services", href: "/#services" },
+  { label: "Studio", href: "/studio" },
   { label: "About", href: "/about" },
 ] as const;
 

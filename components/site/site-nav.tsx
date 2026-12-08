@@ -8,9 +8,9 @@ import styles from "./chrome.module.css";
 
 const links = [
   { label: "Work", href: "/work" },
-  { label: "Studio", href: "/studio" },
   { label: "Products", href: "/products" },
   { label: "Services", href: "/#services" },
+  { label: "Studio", href: "/studio" },
   { label: "About", href: "/about" },
 ] as const;
 
