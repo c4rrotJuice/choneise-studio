@@ -52,7 +52,7 @@ export default async function Home() {
             <div><p className={styles.kicker}>Selected work / 01</p><h2 id="work-title">A few things<br />we&apos;ve been making.</h2></div>
             <a className={styles.arrowLink} href="/studio">Explore all products <span aria-hidden="true">↗</span></a>
           </div>
-          <div className={styles.projectGrid}>
+          <div className={styles.projectGrid} data-count={projects.length}>
             {projects.map((project, index) => (
               <a className={`${styles.project} ${index === 0 ? styles.projectLarge : ""}`} href={project.href ?? "/products"} key={project.title}>
                 <span className={`${styles.projectVisual} ${styles[`visual${index % 4}`]}`} aria-hidden="true">
