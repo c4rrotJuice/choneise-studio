@@ -7,8 +7,8 @@ import { ThemeToggle } from "./theme-toggle";
 import styles from "./chrome.module.css";
 
 const links = [
-  { label: "Work", href: "/projects" },
-  { label: "Products", href: "/experiments" },
+  { label: "Work", href: "/work" },
+  { label: "Products", href: "/products" },
   { label: "Services", href: "/#services" },
   { label: "About", href: "/about" },
 ] as const;

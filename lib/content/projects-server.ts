@@ -2,14 +2,10 @@ import { createClient } from "@/lib/supabase/server";
 import type { ProjectCardProps } from "@/components/project/project-card";
 
 /**
- * Derive the anchor href from a project's kind and slug.
- * Experiments link to /experiments, everything else to /projects.
+ * Public project cards link to the matching detail route under /studio.
  */
-function projectHref(kind: string | null, slug: string): string {
-  if (kind === "Experiment") {
-    return `/experiments#${slug}`;
-  }
-  return `/projects#${slug}`;
+function projectHref(slug: string): string {
+  return `/studio/${slug}`;
 }
 
 /**
@@ -24,6 +20,7 @@ export async function getFeaturedProjects(): Promise<ProjectCardProps[]> {
     const { data, error } = await supabase
       .from("projects")
       .select("slug, title, description, status, kind, version")
+      .eq("public", true)
       .in("status", ["Live", "Building", "Experiment", "Dormant"])
       .order("created_at", { ascending: false });
 
@@ -37,7 +34,7 @@ export async function getFeaturedProjects(): Promise<ProjectCardProps[]> {
 
     return data.map((row) => ({
       description: row.description ?? "",
-      href: projectHref(row.kind, row.slug),
+      href: projectHref(row.slug),
       kind: row.kind ?? "",
       status: row.status as ProjectCardProps["status"],
       title: row.title,
@@ -50,7 +47,7 @@ export async function getFeaturedProjects(): Promise<ProjectCardProps[]> {
 }
 
 // ---------------------------------------------------------------------------
-// Published projects (for /projects discovery page)
+// Published projects (for /products listing)
 // ---------------------------------------------------------------------------
 
 export type PublishedProject = {
@@ -66,7 +63,7 @@ export type PublishedProject = {
 };
 
 /**
- * Fetch public projects for the /projects discovery page.
+ * Fetch public projects for the /products listing.
  * Only returns projects where the `public` boolean column is true.
  * Returns an empty array on error (caller should handle empty state).
  */

@@ -29,7 +29,7 @@ export function ProjectCard({
   description,
   deployedUrl,
   hostingStack,
-  href = "/projects",
+  href = "/products",
   kind,
   status,
   techStack,

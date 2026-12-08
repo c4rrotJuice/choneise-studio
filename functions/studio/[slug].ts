@@ -402,8 +402,7 @@ const SITE_NAV = (active: string) => `
   <a class="siteLogo" href="/">choneise</a>
   <div class="navLinks">
     <a class="navLink${active === "/" ? " navLinkActive" : ""}" href="/">Studio</a>
-    <a class="navLink${active === "/projects" ? " navLinkActive" : ""}" href="/projects">Projects</a>
-    <a class="navLink${active === "/experiments" ? " navLinkActive" : ""}" href="/experiments">Experiments</a>
+    <a class="navLink${active === "/products" ? " navLinkActive" : ""}" href="/products">Products</a>
     <a class="navLink${active === "/about" ? " navLinkActive" : ""}" href="/about">About</a>
   </div>
   <a class="navCta" href="/login">Enter Studio</a>
@@ -422,16 +421,16 @@ const SITE_FOOTER = `
         <ul class="footerLinks"><li><a href="/">Home</a></li><li><a href="/about">About</a></li></ul>
       </div>
       <div class="footerColumn">
-        <h2 class="footerHeading">Projects</h2>
-        <ul class="footerLinks"><li><a href="/projects">Featured Work</a></li><li><a href="/#current-builds">Current Builds</a></li></ul>
+        <h2 class="footerHeading">Products</h2>
+        <ul class="footerLinks"><li><a href="/products">Public products</a></li><li><a href="/#current-builds">Current Builds</a></li></ul>
       </div>
       <div class="footerColumn">
         <h2 class="footerHeading">Tools</h2>
-        <ul class="footerLinks"><li><a href="/projects/grade-converter">Grade Converter</a></li><li><a href="/projects/fee-calculator">Fee Calculator</a></li></ul>
+        <ul class="footerLinks"><li><a href="/studio/grade-converter">Grade Converter</a></li><li><a href="/studio/fee-calculator">Fee Calculator</a></li></ul>
       </div>
       <div class="footerColumn">
-        <h2 class="footerHeading">Experiments</h2>
-        <ul class="footerLinks"><li><a href="/experiments#multilingual-explorer">Explorer</a></li><li><a href="/experiments#quiet-journal">Journal</a></li></ul>
+        <h2 class="footerHeading">About</h2>
+        <ul class="footerLinks"><li><a href="/about">The studio</a></li></ul>
       </div>
       <div class="footerColumn">
         <h2 class="footerHeading">Notes</h2>
@@ -442,8 +441,7 @@ const SITE_FOOTER = `
   <div class="footerBottom">
     <p>&copy; ${new Date().getFullYear()} Choneise Studio</p>
     <div class="socialLinks">
-      <a href="/projects">Projects</a>
-      <a href="/experiments">Experiments</a>
+      <a href="/products">Products</a>
       <a href="mailto:hello@choneise.com">Email</a>
     </div>
   </div>
@@ -518,13 +516,13 @@ function detailHtml(project: ProjectRow, screenshots: AssetRow[]): string {
 <meta property="og:title" content="${project.title} | Choneise Studio">
 <meta property="og:description" content="${description}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://choneise.com/projects/${project.slug}">
+<meta property="og:url" content="https://choneise.com/studio/${project.slug}">
 <meta property="og:image" content="https://choneise.com/og.png">
-<link rel="canonical" href="https://choneise.com/projects/${project.slug}">
+<link rel="canonical" href="https://choneise.com/studio/${project.slug}">
 <style>${STUDIO_CSS}</style>
 </head>
 <body>
-${SITE_NAV("/projects")}
+${SITE_NAV("/products")}
 <main>
   <div class="pageShell">
     <div class="pageContainer">
@@ -563,7 +561,7 @@ function notFoundHtml(slug: string): string {
 <style>${STUDIO_CSS}</style>
 </head>
 <body>
-${SITE_NAV("/projects")}
+${SITE_NAV("/products")}
 <main>
   <div class="pageShell">
     <div class="pageContainer">
@@ -571,7 +569,7 @@ ${SITE_NAV("/projects")}
         <p class="pageKicker">Project</p>
         <h1 class="pageTitle">Not Found</h1>
         <p class="pageCopy">The project you're looking for doesn't exist or hasn't been published yet.</p>
-        <p class="pageCopy pageSpacer"><a href="/projects" class="pageBack">← Back to projects</a></p>
+        <p class="pageCopy pageSpacer"><a href="/products" class="pageBack">← Back to products</a></p>
       </header>
     </div>
   </div>

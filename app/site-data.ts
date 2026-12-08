@@ -2,8 +2,8 @@ import type { ProjectCardProps } from "@/components/project/project-card";
 
 export const navLinks = [
   { label: "Studio", href: "/" },
-  { label: "Projects", href: "/projects" },
-  { label: "Experiments", href: "/experiments" },
+  { label: "Work", href: "/work" },
+  { label: "Products", href: "/products" },
   { label: "About", href: "/about" },
 ] as const;
 
@@ -11,7 +11,7 @@ export const featuredProjects: readonly ProjectCardProps[] = [
   {
     description:
       "Convert grades across different systems. Simple, accurate, useful.",
-    href: "/projects#grade-converter",
+    href: "/studio/grade-converter",
     kind: "Tool",
     status: "Live",
     title: "Grade Converter",
@@ -19,7 +19,7 @@ export const featuredProjects: readonly ProjectCardProps[] = [
   },
   {
     description: "A personal dev portfolio and playground for web experiments.",
-    href: "/projects#runete-dev",
+    href: "/studio/runete-dev",
     kind: "Tool",
     status: "Building",
     title: "runete.dev",
@@ -28,7 +28,7 @@ export const featuredProjects: readonly ProjectCardProps[] = [
   {
     description:
       "A focused writing tool for drafts, notes, and long-form thinking.",
-    href: "/experiments#writior",
+    href: "/studio/writior",
     kind: "Experiment",
     status: "Building",
     title: "Writior",
@@ -37,7 +37,7 @@ export const featuredProjects: readonly ProjectCardProps[] = [
   {
     description:
       "A minimal writing space for quiet notes, drafts, and public thinking.",
-    href: "/experiments#quiet-journal",
+    href: "/studio/quiet-journal",
     kind: "Experiment",
     status: "Dormant",
     title: "Quiet Journal",
@@ -89,22 +89,22 @@ export const footerColumns = [
   {
     title: "Projects",
     links: [
-      { label: "Featured Work", href: "/projects" },
+      { label: "Public Products", href: "/products" },
       { label: "Current Builds", href: "/#current-builds" },
     ],
   },
   {
     title: "Tools",
     links: [
-      { label: "Grade Converter", href: "/projects#grade-converter" },
-      { label: "Fee Calculator", href: "/projects#fee-calculator" },
+      { label: "Grade Converter", href: "/studio/grade-converter" },
+      { label: "Fee Calculator", href: "/studio/fee-calculator" },
     ],
   },
   {
-    title: "Experiments",
+    title: "Products",
     links: [
-      { label: "Explorer", href: "/experiments#multilingual-explorer" },
-      { label: "Journal", href: "/experiments#quiet-journal" },
+      { label: "Explorer", href: "/studio/multilingual-explorer" },
+      { label: "Journal", href: "/studio/quiet-journal" },
     ],
   },
   {
