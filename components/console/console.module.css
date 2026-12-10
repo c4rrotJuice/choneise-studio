@@ -2,11 +2,17 @@
 .shell {
   display: grid;
   grid-template-columns: 15rem minmax(0, 1fr);
-  min-block-size: 100vh;
+  block-size: 100vh;
+  block-size: 100dvh;
+  overflow: hidden;
 }
 
 .content {
+  display: flex;
+  flex-direction: column;
   min-inline-size: 0;
+  min-block-size: 0;
+  overflow: hidden;
 }
 
 /* ── Sidebar ── */
@@ -15,20 +21,28 @@
   border-inline-end: var(--studio-border-width-hairline) solid rgba(245, 245, 243, 0.08);
   display: flex;
   flex-direction: column;
+  min-block-size: 0;
+  overflow: hidden;
   padding: var(--studio-space-6);
-  position: sticky;
-  block-size: 100vh;
-  inset-block-start: 0;
+  block-size: 100%;
+}
+
+.sidebar > nav {
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
 }
 
 .sidebarBrand {
+  flex: 0 0 auto;
   margin-block-end: var(--studio-space-8);
 }
 
 .sidebarNav {
   display: flex;
   flex-direction: column;
-  flex: 1;
   gap: var(--studio-space-1);
   list-style: none;
   margin: 0;
@@ -67,6 +81,7 @@
 
 .sidebarFooter {
   border-block-start: var(--studio-border-width-hairline) solid rgba(245, 245, 243, 0.08);
+  flex: 0 0 auto;
   margin-block-start: auto;
   padding-block-start: var(--studio-space-5);
 }
@@ -84,11 +99,11 @@
   background: var(--studio-color-bg);
   border-block-end: var(--studio-border-width-hairline) solid rgba(245, 245, 243, 0.08);
   display: flex;
+  flex: 0 0 auto;
   gap: var(--studio-space-4);
   justify-content: space-between;
   padding: var(--studio-space-4) var(--studio-space-6);
-  position: sticky;
-  inset-block-start: 0;
+  position: relative;
   z-index: var(--studio-layer-nav);
 }
 
@@ -123,7 +138,11 @@
 /* ── Main content area ── */
 .main {
   background: var(--studio-color-bg);
+  flex: 1;
   min-inline-size: 0;
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
   padding: var(--studio-space-8);
 }
 
