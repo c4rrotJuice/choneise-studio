@@ -6,7 +6,7 @@ const pageLabels: Record<string, string> = {
   "/console": "Dashboard",
   "/console/clients": "Clients",
   "/console/projects": "Projects",
-  "/console/client-projects": "Client Projects",
+  "/console/client-projects": "Projects",
   "/console/tasks": "Tasks",
   "/console/timesheets": "Timesheets",
   "/console/proposals": "Proposals",

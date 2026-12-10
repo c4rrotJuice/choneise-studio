@@ -1,6 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useMemo, useState } from "react"
+import Link from "next/link"
 import { Card } from "@/components/ui/Card"
 import { Button } from "@/components/ui/Button"
 import { useBusinessWorkspace } from "@/components/business/shared/use-business-workspace"
@@ -69,7 +70,7 @@ export function BusinessDashboard() {
 
   const cards = useMemo(() => [
     { label: "Active clients", value: summary.clients, href: "/console/clients" },
-    { label: "Client projects", value: summary.projects, href: "/console/client-projects" },
+    { label: "Client projects", value: summary.projects, href: "/console/projects?view=client" },
     { label: "Open tasks", value: summary.openTasks, href: "/console/tasks" },
     { label: "Proposals awaiting action", value: summary.proposals, href: "/console/proposals" },
     { label: "Unpaid invoices", value: summary.invoices, href: "/console/invoices" },
@@ -84,7 +85,7 @@ export function BusinessDashboard() {
           <Card key={card.label} padding="editorial" className={styles.dashboardCard}>
             <p className={styles.dashboardCardLabel}>{card.label}</p>
             <p className={styles.dashboardCardValue}>{workspaceLoading || loading ? "…" : card.value}</p>
-            <Button as="a" href={card.href} variant="quiet" size="standard">Open</Button>
+          <Button as={Link} href={card.href} variant="quiet" size="standard">Open</Button>
           </Card>
         ))}
       </div>

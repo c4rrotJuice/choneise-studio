@@ -1,11 +1,11 @@
 import type { Metadata } from "next"
-import { BusinessProjectsWorkspace } from "@/components/business/projects/business-projects-workspace"
+import { ClientProjectsRedirect } from "@/components/console/client-projects-redirect"
 
 export const metadata: Metadata = {
-  title: "Business Projects — Studio Console",
+  title: "Projects — Studio Console",
   robots: { index: false, follow: false },
 }
 
 export default function BusinessProjectsPage() {
-  return <BusinessProjectsWorkspace />
+  return <ClientProjectsRedirect />
 }

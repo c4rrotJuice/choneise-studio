@@ -2,7 +2,6 @@ export const consoleNavLinks = [
   { label: "Dashboard", href: "/console" },
   { label: "Clients", href: "/console/clients" },
   { label: "Projects", href: "/console/projects" },
-  { label: "Client Projects", href: "/console/client-projects" },
   { label: "Tasks", href: "/console/tasks" },
   { label: "Timesheets", href: "/console/timesheets" },
   { label: "Proposals", href: "/console/proposals" },

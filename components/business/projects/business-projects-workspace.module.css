@@ -2,8 +2,8 @@
 .header, .headerActions, .projectTopline, .projectFooter, .progressLabel, .sectionTitle, .formActions { align-items: center; display: flex; gap: var(--studio-space-3); }
 .header, .projectTopline, .projectFooter, .progressLabel, .sectionTitle { justify-content: space-between; }
 .header { align-items: start; }
-.header h1, .header p, .sectionTitle h2, .sectionTitle h3, .projectCard h2, .emptyState h2 { margin: 0; }
-.header h1 { color: var(--studio-color-text); font-size: var(--studio-text-2xl); font-weight: var(--studio-font-weight-regular); }
+.header h2, .header p, .sectionTitle h2, .sectionTitle h3, .projectCard h2, .emptyState h2 { margin: 0; }
+.header h2 { color: var(--studio-color-text); font-size: var(--studio-text-xl); font-weight: var(--studio-font-weight-medium); }
 .header p, .sectionTitle p { color: var(--studio-color-text-muted); font-size: var(--studio-text-sm); line-height: var(--studio-leading-body); margin-block: var(--studio-space-2) 0; max-inline-size: 48rem; }
 .headerActions { flex-wrap: wrap; justify-content: flex-end; }
 .eyebrow { color: var(--studio-color-text-subtle); font-size: var(--studio-text-2xs); letter-spacing: var(--studio-tracking-label); margin: 0 0 var(--studio-space-2); text-transform: uppercase; }

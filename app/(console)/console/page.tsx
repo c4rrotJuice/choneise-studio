@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { Card } from "@/components/ui/Card"
 import { Button } from "@/components/ui/Button"
 import styles from "@/components/console/console.module.css"
@@ -49,10 +50,10 @@ export default function ConsolePage() {
       </section>
 
       <div className={styles.quickActions}>
-        <Button as="a" href="/console/projects" variant="secondary" size="standard">
+        <Button as={Link} href="/console/projects" variant="secondary" size="standard">
           View Projects
         </Button>
-        <Button as="a" href="/console/assets" variant="quiet" size="standard">
+        <Button as={Link} href="/console/assets" variant="quiet" size="standard">
           Browse Assets
         </Button>
       </div>

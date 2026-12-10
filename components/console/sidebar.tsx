@@ -1,6 +1,7 @@
 "use client"
 
 import { usePathname } from "next/navigation"
+import Link from "next/link"
 import { Logo } from "@/components/Logo"
 import { consoleNavLinks } from "./nav"
 import styles from "./console.module.css"
@@ -23,13 +24,13 @@ export function ConsoleSidebar() {
         <ul className={styles.sidebarNav}>
           {consoleNavLinks.map((link) => (
             <li key={link.href}>
-              <a
+              <Link
                 className={`${styles.sidebarLink} ${isActive(link.href) ? styles.sidebarLinkActive : ""}`}
                 href={link.href}
                 aria-current={isActive(link.href) ? "page" : undefined}
               >
                 {link.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

@@ -296,12 +296,12 @@ export function BusinessProjectsWorkspace() {
   if (workspaceLoading) return <p className={styles.empty}>Opening business workspace…</p>
 
   return (
-    <main className={styles.page}>
+    <section className={styles.page} aria-label="Client projects workspace">
       <header className={styles.header}>
         <div>
           <p className={styles.eyebrow}>Client delivery</p>
-          <h1>Business projects</h1>
-          <p>Track client engagements, delivery milestones and project progress. Portfolio projects remain in the Projects section.</p>
+          <h2>Client projects</h2>
+          <p>Track client engagements, delivery milestones, task progress and client portal feedback.</p>
         </div>
         <div className={styles.headerActions}>
           {workspaces.length > 1 && (
@@ -389,7 +389,7 @@ export function BusinessProjectsWorkspace() {
           })}
         </section>
       )}
-    </main>
+    </section>
   )
 }
 
