@@ -1,0 +1,14 @@
+.editor { border: var(--studio-border-width-hairline) solid var(--studio-color-border-strong); border-radius: var(--studio-radius-3); overflow: hidden; }
+.toolbar { align-items: center; background: var(--studio-color-surface); border-block-end: var(--studio-border-width-hairline) solid var(--studio-color-border); display: flex; flex-wrap: wrap; gap: var(--studio-space-1); padding: var(--studio-space-2); }
+.toolbar button { background: transparent; border: var(--studio-border-width-hairline) solid transparent; border-radius: var(--studio-radius-2); color: var(--studio-color-text-muted); cursor: pointer; font: inherit; font-size: var(--studio-text-xs); min-block-size: 2rem; min-inline-size: 2rem; padding: var(--studio-space-1) var(--studio-space-2); }
+.toolbar button:hover, .toolbar button[aria-pressed="true"] { background: var(--studio-color-bg); border-color: var(--studio-color-border); color: var(--studio-color-text); }
+.toolbar button:disabled { cursor: not-allowed; opacity: .4; }
+.toolbar button:focus-visible { outline: var(--studio-outline-width) solid var(--studio-color-focus); outline-offset: var(--studio-outline-offset); }
+.separator { background: var(--studio-color-border); block-size: 1.25rem; inline-size: 1px; margin-inline: var(--studio-space-1); }
+.surface { color: var(--studio-color-text); font-size: var(--studio-text-sm); line-height: 1.7; min-block-size: 14rem; outline: 0; padding: var(--studio-space-4); }
+.surface :global(p) { margin: 0 0 var(--studio-space-3); }
+.surface :global(h2), .surface :global(h3) { color: var(--studio-color-text); line-height: 1.3; margin: var(--studio-space-4) 0 var(--studio-space-2); }
+.surface :global(ul), .surface :global(ol) { padding-inline-start: var(--studio-space-6); }
+.surface :global(blockquote) { border-inline-start: 2px solid var(--studio-color-sage); color: var(--studio-color-text-muted); margin-inline: 0; padding-inline-start: var(--studio-space-4); }
+.surface :global(.is-empty:first-child::before) { color: var(--studio-color-text-subtle); content: attr(data-placeholder); float: inline-start; height: 0; pointer-events: none; }
+.loading { border: var(--studio-border-width-hairline) solid var(--studio-color-border); border-radius: var(--studio-radius-3); color: var(--studio-color-text-subtle); min-block-size: 14rem; padding: var(--studio-space-4); }

@@ -1,0 +1,33 @@
+.page { display: grid; gap: var(--studio-space-5); min-inline-size: 0; }
+.header, .headerActions, .sectionHeading, .actions, .noteTop { align-items: center; display: flex; gap: var(--studio-space-3); justify-content: space-between; }
+.header { align-items: start; }
+.header h1, .header p, .sectionHeading h2, .empty h2 { margin: 0; }
+.header h1 { color: var(--studio-color-text); font-size: var(--studio-text-2xl); font-weight: var(--studio-font-weight-regular); }
+.header p, .sectionHeading p { color: var(--studio-color-text-muted); font-size: var(--studio-text-sm); line-height: var(--studio-leading-body); margin-block-start: var(--studio-space-2); max-inline-size: 48rem; }
+.headerActions, .actions { flex-wrap: wrap; }
+.eyebrow { color: var(--studio-color-text-subtle); font-size: var(--studio-text-2xs); letter-spacing: var(--studio-tracking-label); margin: 0 0 var(--studio-space-2); text-transform: uppercase; }
+.workspaceSelect, .field { color: var(--studio-color-text-muted); display: grid; font-size: var(--studio-text-sm); gap: var(--studio-space-2); }
+.workspaceSelect select, .field :is(input, textarea, select) { background: var(--studio-color-bg); border: var(--studio-border-width-hairline) solid var(--studio-color-border-strong); border-radius: var(--studio-radius-3); color: var(--studio-color-text); font: inherit; inline-size: 100%; min-inline-size: 0; padding: var(--studio-space-3) var(--studio-space-4); }
+.field textarea { resize: vertical; }
+.field :is(input, textarea, select):focus-visible { outline: var(--studio-outline-width) solid var(--studio-color-focus); outline-offset: var(--studio-outline-offset); }
+.error, .notice { border: var(--studio-border-width-hairline) solid var(--studio-color-border); border-radius: var(--studio-radius-3); margin: 0; padding: var(--studio-space-3) var(--studio-space-4); }
+.error { border-color: #a55b52; color: #e7b0a9; }
+.notice { border-color: var(--studio-color-sage); color: var(--studio-color-sage-300); }
+.filters { max-inline-size: 18rem; }
+.form { display: grid; gap: var(--studio-space-4); }
+.form h2 { color: var(--studio-color-text); font-size: var(--studio-text-lg); font-weight: var(--studio-font-weight-medium); margin: 0; }
+.formGrid { display: grid; gap: var(--studio-space-4); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fullWidth { grid-column: 1 / -1; }
+.sectionHeading { align-items: start; }
+.sectionHeading p { margin-block-start: var(--studio-space-1); }
+.noteList { display: grid; gap: var(--studio-space-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); list-style: none; margin: 0; padding: 0; }
+.noteCard { display: grid; gap: var(--studio-space-3); min-block-size: 14rem; }
+.noteTop { align-items: start; }
+.context { color: var(--studio-color-text-subtle); font-size: var(--studio-text-2xs); letter-spacing: var(--studio-tracking-label); text-transform: uppercase; }
+.noteTop h2 { color: var(--studio-color-text); font-size: var(--studio-text-base); font-weight: var(--studio-font-weight-medium); margin: var(--studio-space-1) 0 0; overflow-wrap: anywhere; }
+.pin { color: var(--studio-color-sage-300); font-size: var(--studio-text-2xs); text-transform: uppercase; }
+.body { color: var(--studio-color-text-muted); font-size: var(--studio-text-sm); line-height: var(--studio-leading-body); margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.noteCard footer { align-items: center; border-block-start: var(--studio-border-width-hairline) solid var(--studio-color-border); color: var(--studio-color-text-subtle); display: flex; flex-wrap: wrap; font-size: var(--studio-text-2xs); gap: var(--studio-space-3); justify-content: space-between; margin-block-start: auto; padding-block-start: var(--studio-space-3); }
+.empty { color: var(--studio-color-text-subtle); font-size: var(--studio-text-sm); }
+.empty h2 { color: var(--studio-color-text); font-size: var(--studio-text-lg); }
+@media (max-width: 48rem) { .header { flex-direction: column; } .headerActions { justify-content: start; } .formGrid { grid-template-columns: 1fr; } .fullWidth { grid-column: auto; } .noteCard footer { align-items: start; flex-direction: column; } }

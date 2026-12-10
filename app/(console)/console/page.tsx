@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Card } from "@/components/ui/Card"
 import { Button } from "@/components/ui/Button"
 import styles from "@/components/console/console.module.css"
+import { BusinessDashboard } from "@/components/business/dashboard/business-dashboard"
 
 export const metadata: Metadata = {
   title: "Studio Console",
@@ -26,6 +27,8 @@ export default function ConsolePage() {
           of the studio&rsquo;s internal state.
         </p>
       </header>
+
+      <BusinessDashboard />
 
       <div className={styles.dashboardGrid}>
         {overviewCards.map((card) => (

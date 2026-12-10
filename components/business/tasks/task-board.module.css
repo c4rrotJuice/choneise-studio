@@ -1,0 +1,50 @@
+.page { display: grid; gap: var(--studio-space-5); min-inline-size: 0; }
+.header { align-items: start; display: flex; gap: var(--studio-space-4); justify-content: space-between; }
+.header h1, .header p, .createForm h2 { margin: 0; }
+.header h1 { color: var(--studio-color-text); font-size: var(--studio-text-2xl); font-weight: var(--studio-font-weight-regular); }
+.header p { color: var(--studio-color-text-muted); font-size: var(--studio-text-sm); line-height: var(--studio-leading-body); margin-block-start: var(--studio-space-2); max-inline-size: 48rem; }
+.eyebrow { color: var(--studio-color-text-subtle); font-size: var(--studio-text-2xs); letter-spacing: var(--studio-tracking-label); margin: 0 0 var(--studio-space-2); text-transform: uppercase; }
+.workspaceSelect, .field { color: var(--studio-color-text-muted); display: grid; font-size: var(--studio-text-sm); gap: var(--studio-space-2); }
+.workspaceSelect select, .field :is(input, textarea, select), .statusControl select { background: var(--studio-color-bg); border: var(--studio-border-width-hairline) solid var(--studio-color-border-strong); border-radius: var(--studio-radius-3); color: var(--studio-color-text); font: inherit; min-inline-size: 0; padding: var(--studio-space-2) var(--studio-space-3); }
+.field :is(input, textarea, select) { inline-size: 100%; padding: var(--studio-space-3) var(--studio-space-4); }
+.field textarea { resize: vertical; }
+.workspaceSelect select:focus-visible, .field :is(input, textarea, select):focus-visible, .statusControl select:focus-visible { outline: var(--studio-outline-width) solid var(--studio-color-focus); outline-offset: var(--studio-outline-offset); }
+.createCard { min-inline-size: 0; }
+.createForm { display: grid; gap: var(--studio-space-4); }
+.createForm h2 { color: var(--studio-color-text); font-size: var(--studio-text-lg); font-weight: var(--studio-font-weight-medium); }
+.formGrid { display: grid; gap: var(--studio-space-4); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fullWidth { grid-column: 1 / -1; }
+.error, .notice { border: var(--studio-border-width-hairline) solid var(--studio-color-border); border-radius: var(--studio-radius-3); margin: 0; padding: var(--studio-space-3) var(--studio-space-4); }
+.error { border-color: #a55b52; color: #e7b0a9; }
+.notice { border-color: var(--studio-color-sage); color: var(--studio-color-sage-300); }
+.board { align-items: start; display: grid; gap: var(--studio-space-3); grid-template-columns: repeat(4, minmax(15rem, 1fr)); overflow-x: auto; padding-block-end: var(--studio-space-2); }
+.column { background: color-mix(in srgb, var(--studio-color-surface) 72%, transparent); border: var(--studio-border-width-hairline) solid var(--studio-color-border); border-radius: var(--studio-radius-4); min-block-size: 17rem; min-inline-size: 0; padding: var(--studio-space-3); transition: border-color .15s ease, background .15s ease; }
+.dropTarget { border-color: var(--studio-color-sage); }
+.columnHeader { align-items: center; display: flex; gap: var(--studio-space-2); justify-content: space-between; padding: var(--studio-space-1) var(--studio-space-1) var(--studio-space-3); }
+.columnHeader h2 { color: var(--studio-color-text); font-size: var(--studio-text-sm); font-weight: var(--studio-font-weight-medium); margin: 0; }
+.columnHeader span { align-items: center; background: var(--studio-color-bg); border-radius: var(--studio-radius-pill); color: var(--studio-color-text-subtle); display: inline-flex; font-size: var(--studio-text-2xs); justify-content: center; min-inline-size: 1.5rem; padding: var(--studio-space-1) var(--studio-space-2); }
+.columnEmpty { color: var(--studio-color-text-subtle); font-size: var(--studio-text-xs); margin: var(--studio-space-3) var(--studio-space-1); }
+.taskList { display: grid; gap: var(--studio-space-2); list-style: none; margin: 0; min-block-size: 12rem; padding: 0; }
+.taskCard { cursor: grab; min-inline-size: 0; }
+.taskCard:active { cursor: grabbing; }
+.taskTop, .taskFooter { align-items: center; display: flex; gap: var(--studio-space-2); justify-content: space-between; }
+.priority { border-radius: var(--studio-radius-pill); font-size: var(--studio-text-2xs); letter-spacing: var(--studio-tracking-label); padding: var(--studio-space-1) var(--studio-space-2); text-transform: uppercase; }
+.priority_low { color: var(--studio-color-text-subtle); }
+.priority_normal { color: var(--studio-color-text-muted); }
+.priority_high { color: var(--studio-color-sage-300); }
+.priority_urgent { color: #e7b0a9; }
+.deleteButton { background: transparent; border: 0; color: var(--studio-color-text-subtle); cursor: pointer; font: inherit; font-size: var(--studio-text-2xs); padding: var(--studio-space-1); }
+.deleteButton:hover { color: #e7b0a9; }
+.deleteButton:focus-visible { outline: var(--studio-outline-width) solid var(--studio-color-focus); outline-offset: var(--studio-outline-offset); }
+.taskCard h3 { color: var(--studio-color-text); font-size: var(--studio-text-sm); font-weight: var(--studio-font-weight-medium); line-height: var(--studio-leading-body); margin: var(--studio-space-3) 0 0; overflow-wrap: anywhere; }
+.taskDescription, .taskMeta { color: var(--studio-color-text-muted); font-size: var(--studio-text-xs); line-height: var(--studio-leading-body); margin: var(--studio-space-2) 0 0; white-space: pre-wrap; }
+.taskMeta { color: var(--studio-color-text-subtle); }
+.taskFooter { border-block-start: var(--studio-border-width-hairline) solid var(--studio-color-border); color: var(--studio-color-text-subtle); font-size: var(--studio-text-2xs); margin-block-start: var(--studio-space-3); padding-block-start: var(--studio-space-2); }
+.statusControl select { font-size: var(--studio-text-2xs); max-inline-size: 7.5rem; padding: var(--studio-space-1) var(--studio-space-2); }
+.visuallyHidden { clip: rect(0, 0, 0, 0); clip-path: inset(50%); block-size: 1px; overflow: hidden; position: absolute; white-space: nowrap; inline-size: 1px; }
+.empty { color: var(--studio-color-text-muted); }
+@media (max-width: 52rem) {
+  .header { flex-direction: column; }
+  .formGrid { grid-template-columns: 1fr; }
+  .fullWidth { grid-column: auto; }
+}

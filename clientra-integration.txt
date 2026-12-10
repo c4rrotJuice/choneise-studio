@@ -1,0 +1,307 @@
+# Integrate Clientra Business Management into Choneise Studio
+
+## Objective
+
+Integrate the complete business-management functionality of Clientra into the existing Choneise Studio application.
+
+**Upstream repository:** https://github.com/redmonkin/core-client-hub
+
+Clientra is an open-source freelancer and agency management platform. Its functionality is highly suited to Choneise Studio.
+
+This is an integration and adaptation project, NOT a new application deployment.
+
+## 1. Non-negotiable architectural constraints
+
+The existing Choneise Studio application remains the source of truth.
+
+- Preserve the existing Next.js application.
+- Preserve the existing Cloudflare deployment configuration.
+- Preserve the existing protected `/console` route structure.
+- Preserve existing authentication and authorization.
+- Preserve the existing Supabase project and database.
+- Preserve existing Supabase Storage configuration.
+- Preserve existing public website functionality.
+- Do not introduce a second application deployment.
+- Do not introduce a separate authentication system.
+- Do not create a second Supabase project.
+- Do not migrate the application to Vite or React Router.
+- Do not introduce Docker or a permanently running Node.js server.
+- Do not replace existing infrastructure with Clientra's infrastructure.
+
+Clientra must become an integrated feature set within the existing application.
+
+## 2. Repository investigation
+
+Before implementation, inspect both codebases thoroughly.
+
+For Choneise Studio, identify:
+- Next.js version and routing architecture.
+- Existing console layout and navigation.
+- Authentication and authorization implementation.
+- Supabase client configuration.
+- Existing database schema and migrations.
+- Existing storage buckets and upload workflows.
+- Existing project and portfolio management functionality.
+- Existing UI components and design system.
+- Cloudflare build and deployment configuration.
+- Existing email and notification infrastructure.
+
+For Clientra, inspect:
+- All application routes and pages.
+- All business-domain components.
+- Hooks and data-access utilities.
+- Supabase migrations and database relationships.
+- Row-level security policies.
+- Supabase Edge Functions.
+- Storage buckets and policies.
+- PDF and DOCX generation.
+- Proposal and contract editors.
+- Client portal functionality.
+- Notification and email workflows.
+- Scheduled jobs.
+- Workspace and team management.
+- Third-party dependencies.
+
+Do not rely exclusively on the README. Inspect the actual implementation.
+
+Produce a feature inventory mapping every Clientra feature to its corresponding implementation files, database objects, functions and dependencies.
+
+## 3. Feature parity requirement
+
+The objective is to integrate ALL Clientra business functionality, not produce a simplified CRM.
+
+Preserve the functionality and workflows of:
+
+1. Client management and contact histories.
+2. Client projects and project records.
+3. Tasks, milestones and project progress.
+4. Proposals and reusable proposal templates.
+5. Contracts and electronic signatures.
+6. Invoicing and recurring invoices.
+7. Expenses and recurring expenses.
+8. Payments and client account ledgers.
+9. Timesheets and time tracking.
+10. Client notes and documents.
+11. Client-facing portal.
+12. Team management and permissions.
+13. Notifications and email alerts.
+14. Client approvals, comments and change requests.
+15. Portfolio-related lead capture where applicable.
+
+Retain original functionality wherever possible. Adapt implementation details only where required by the existing architecture.
+
+## 4. Integration architecture
+
+Integrate all management functionality into the existing `/console` application.
+
+Suggested navigation:
+
+/console
+  /dashboard
+  /clients
+  /projects
+  /tasks
+  /proposals
+  /contracts
+  /invoices
+  /expenses
+  /payments
+  /timesheets
+  /documents
+  /notifications
+  /team
+  /settings
+
+Adapt routes to the existing Next.js routing conventions.
+
+Reuse:
+- Existing authentication.
+- Existing Supabase client.
+- Existing layout and navigation.
+- Existing UI primitives where appropriate.
+- Existing shared utilities.
+- Existing design tokens.
+
+Extract Clientra feature components, hooks and business logic into properly organised modules.
+
+Do not retain unnecessary Vite, React Router or standalone application scaffolding.
+
+Do not duplicate dependencies already available in the existing application.
+
+the project(choneise) already has some capabilities that handle projects and assets on the /console route. they should be retained. integrating clientra shouldnt conflict these capabilities, add them into clientra where possible or leave them as standalone if they cant be consolidated
+
+## 5. Database integration
+
+This is one shared Supabase database.
+
+Clientra's schema must be carefully adapted to coexist with the existing schema.
+
+Requirements:
+
+- Audit all existing table names and relationships before creating migrations.
+- Identify naming conflicts.
+- Preserve existing Choneise data.
+- Reuse existing entities when their responsibilities overlap.
+- Add missing Clientra-specific entities through new, reversible migrations.
+- Preserve foreign-key relationships.
+- Implement appropriate RLS policies.
+- Preserve workspace ownership and authorization boundaries.
+- Prevent cross-client and cross-workspace data access.
+- Preserve existing storage buckets and access policies.
+- Generate updated database types.
+
+Do not blindly apply Clientra's original migrations to the existing database.
+
+Do not use service-role credentials in browser code.
+
+All privileged operations must remain server-side or inside Supabase Edge Functions.
+
+## 6. Currency localisation: UGX and USD
+
+Adapt the entire financial system to support both:
+
+- UGX — Ugandan Shilling.
+- USD — United States Dollar.
+
+The application must support selecting a currency for individual proposals, contracts, invoices and expenses.
+
+Requirements:
+
+- UGX as the default business currency.
+- USD as an alternative currency.
+- Currency-aware formatting throughout the interface.
+- Currency-aware PDF and DOCX exports.
+- Currency-aware invoice totals, subtotals, taxes and balances.
+- Currency-aware recurring invoices and expenses.
+- Currency-aware client ledgers and financial reports.
+- Currency selection in relevant business settings.
+
+Important monetary rules:
+
+- UGX has zero decimal places.
+- USD has two decimal places.
+- Never assume every currency uses two decimal places.
+- Store amounts accurately using appropriate numeric/database representations.
+- Avoid floating-point arithmetic for financial calculations.
+- Every financial document must retain its own currency.
+- Do not silently convert existing amounts.
+- Do not combine UGX and USD balances into misleading totals.
+- Do not automatically convert between currencies.
+- If exchange-rate conversion is introduced later, preserve the original amount, exchange rate, conversion date and resulting amount.
+
+Inspect every hardcoded ₹ symbol, INR assumption and en-IN locale reference in Clientra.
+
+Do not merely replace the rupee symbol with UGX. Implement proper multi-currency handling throughout the financial domain.
+
+## 7. UI and design integration
+
+The integrated features must feel native to Choneise Studio.
+
+Do not reproduce Clientra's standalone landing page or application branding.
+
+Use the existing Choneise design system, layouts, typography, colour tokens, navigation and interaction patterns.
+
+Preserve useful Clientra feature-specific interactions, especially:
+- Rich-text proposal editing.
+- Contract signing.
+- Invoice creation.
+- Kanban/task workflows.
+- Client portal interactions.
+- Document generation.
+
+Avoid unnecessary redesigns.
+
+## 8. Hosting and infrastructure
+
+All frontend functionality must run within the existing Next.js application and existing Cloudflare deployment.
+
+Supabase Edge Functions may be used for server-side operations where appropriate.
+
+Do not introduce:
+- Separate frontend hosting.
+- A second Cloudflare Pages project.
+- Docker-based application hosting.
+- A persistent Node.js server.
+- A separate database.
+- Unnecessary Redis infrastructure.
+
+Inspect any Clientra functionality that depends on scheduled jobs, email services or external APIs. Adapt these to the existing infrastructure where possible.
+
+Do not silently remove features because they require adaptation.
+
+## 9. Licensing
+
+Clientra uses AGPL-3.0. but since this is not for comercial resale on a network, but for a personal use, we have permission to rebuild and reuse as we need
+
+## 10. Implementation strategy
+
+Work in phases.
+
+### Phase A — Audit
+Produce:
+- Existing Choneise architecture map.
+- Complete Clientra feature inventory.
+- Existing versus required database entities.
+- Component and dependency reuse map.
+- Hosting compatibility assessment.
+- Currency adaptation plan.
+- Licensing assessment.
+- Integration roadmap.
+
+Do not modify application code during this phase.
+
+### Phase B — Foundation
+Implement:
+- Database integration and migrations.
+- Shared data-access utilities.
+- Currency utilities and formatting.
+- Authentication and authorization integration.
+- Common feature infrastructure.
+
+### Phase C — Business modules
+Integrate all Clientra functionality, preserving feature parity.
+
+Work in coherent modules rather than making enormous, difficult-to-review changes.
+
+### Phase D — External workflows
+Integrate:
+- Email notifications.
+- Scheduled reminders.
+- Recurring invoices and expenses.
+- Client portal access.
+- PDF and DOCX generation.
+- Contract signing and proposal approvals.
+
+### Phase E — Verification
+Run:
+- TypeScript checks.
+- Linting.
+- Production builds.
+- Database migration checks.
+- RLS and authorization tests.
+- Financial calculation tests.
+- UGX/USD formatting tests.
+- Client portal security tests.
+- Cloudflare deployment compatibility checks.
+
+Verify that all existing Choneise functionality remains operational.
+
+## 11. Execution discipline
+
+Do not:
+- Rewrite existing functionality unnecessarily.
+- Replace working implementations with incomplete alternatives.
+- Create mock functionality in place of real integrations.
+- Leave partially implemented features disguised as complete.
+- Introduce placeholder buttons or dead navigation.
+- Ignore database security.
+- Break existing public website functionality.
+- Make unrequested architectural changes.
+
+Maintain a clear implementation checklist.
+
+Document decisions, dependencies, migrations, unresolved issues and completed features.
+
+The final result should be a unified Choneise Studio application that retains its existing public-facing website management capabilities while gaining the full business-management functionality of Clientra.
+
+**The existing Choneise Studio architecture remains authoritative. Clientra supplies the functionality, not the infrastructure.**

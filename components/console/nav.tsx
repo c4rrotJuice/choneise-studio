@@ -1,5 +1,18 @@
 export const consoleNavLinks = [
   { label: "Dashboard", href: "/console" },
+  { label: "Clients", href: "/console/clients" },
   { label: "Projects", href: "/console/projects" },
+  { label: "Client Projects", href: "/console/client-projects" },
+  { label: "Tasks", href: "/console/tasks" },
+  { label: "Timesheets", href: "/console/timesheets" },
+  { label: "Proposals", href: "/console/proposals" },
+  { label: "Contracts", href: "/console/contracts" },
+  { label: "Invoices", href: "/console/invoices" },
+  { label: "Expenses", href: "/console/expenses" },
+  { label: "Payments", href: "/console/payments" },
+  { label: "Team", href: "/console/team" },
+  { label: "Notes", href: "/console/notes" },
+  { label: "Documents", href: "/console/documents" },
+  { label: "Notifications", href: "/console/notifications" },
   { label: "Assets", href: "/console/assets" },
 ] as const

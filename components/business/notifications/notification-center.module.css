@@ -1,0 +1,36 @@
+.page { display: grid; gap: var(--studio-space-5); min-inline-size: 0; }
+.header, .headerActions, .toolbar, .titleRow, .actions { align-items: center; display: flex; gap: var(--studio-space-3); justify-content: space-between; }
+.header { align-items: start; }
+.header h1, .header p, .titleRow h2 { margin: 0; }
+.header h1 { color: var(--studio-color-text); font-size: var(--studio-text-2xl); font-weight: var(--studio-font-weight-regular); }
+.header p { color: var(--studio-color-text-muted); font-size: var(--studio-text-sm); line-height: var(--studio-leading-body); margin-block-start: var(--studio-space-2); max-inline-size: 48rem; }
+.headerActions { flex-wrap: wrap; }
+.emailSettings { align-items: center; display: flex; flex-wrap: wrap; gap: var(--studio-space-4); justify-content: space-between; }
+.emailSettings h2 { color: var(--studio-color-text); font-size: var(--studio-text-base); font-weight: var(--studio-font-weight-medium); margin: 0; }
+.emailSettings p { color: var(--studio-color-text-muted); font-size: var(--studio-text-xs); line-height: var(--studio-leading-body); margin: var(--studio-space-1) 0 0; max-inline-size: 48rem; }
+.emailSettings label { align-items: center; color: var(--studio-color-text); display: flex; font-size: var(--studio-text-sm); gap: var(--studio-space-2); }
+.emailSettings input { accent-color: var(--studio-color-sage); block-size: 1rem; inline-size: 1rem; }
+.workspaceSelect { color: var(--studio-color-text-muted); display: grid; font-size: var(--studio-text-sm); gap: var(--studio-space-2); }
+.workspaceSelect select { background: var(--studio-color-bg); border: var(--studio-border-width-hairline) solid var(--studio-color-border-strong); border-radius: var(--studio-radius-3); color: var(--studio-color-text); font: inherit; min-inline-size: 0; padding: var(--studio-space-3) var(--studio-space-4); }
+.error, .notice { border: var(--studio-border-width-hairline) solid var(--studio-color-border); border-radius: var(--studio-radius-3); margin: 0; padding: var(--studio-space-3) var(--studio-space-4); }
+.error { border-color: #a55b52; color: #e7b0a9; }
+.notice { border-color: var(--studio-color-sage); color: var(--studio-color-sage-300); }
+.filters { display: flex; gap: var(--studio-space-2); }
+.filters button { background: transparent; border: 0; border-block-end: 2px solid transparent; color: var(--studio-color-text-muted); cursor: pointer; font: inherit; padding: var(--studio-space-3) var(--studio-space-2); }
+.filters button[aria-pressed="true"] { border-color: var(--studio-color-sage); color: var(--studio-color-text); }
+.filters button:focus-visible { outline: var(--studio-outline-width) solid var(--studio-color-focus); }
+.list { display: grid; gap: var(--studio-space-3); list-style: none; margin: 0; padding: 0; }
+.notification { align-items: start; display: flex; gap: var(--studio-space-4); justify-content: space-between; }
+.content { display: grid; gap: var(--studio-space-2); min-inline-size: 0; width: 100%; }
+.titleRow { align-items: start; }
+.titleRow h2 { color: var(--studio-color-text); font-size: var(--studio-text-base); font-weight: var(--studio-font-weight-medium); }
+.titleRow time { color: var(--studio-color-text-subtle); flex: 0 0 auto; font-size: var(--studio-text-2xs); }
+.content p { color: var(--studio-color-text-muted); font-size: var(--studio-text-sm); line-height: var(--studio-leading-body); margin: 0; }
+.actions { justify-content: start; flex-wrap: wrap; }
+.actions a { color: var(--studio-color-sage-300); font-size: var(--studio-text-xs); text-transform: capitalize; }
+.dot { background: var(--studio-color-sage); border-radius: 50%; block-size: .5rem; flex: 0 0 .5rem; margin-block-start: .3rem; }
+.read .dot { background: transparent; }
+.unread :global(article) { border-inline-start: 2px solid var(--studio-color-sage); }
+.empty { color: var(--studio-color-text-subtle); font-size: var(--studio-text-sm); }
+.empty h2 { color: var(--studio-color-text); font-size: var(--studio-text-lg); margin: 0; }
+@media (max-width: 48rem) { .header { flex-direction: column; } .headerActions { justify-content: start; } .titleRow { align-items: start; flex-direction: column; } }
