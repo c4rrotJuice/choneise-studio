@@ -204,6 +204,14 @@
   justify-content: flex-end;
 }
 
+.leadsSection { display: grid; gap: 1rem; margin-block: 2rem; }
+.leadHeading { display: flex; justify-content: space-between; gap: 1rem; }
+.leadHeading > div { display: grid; gap: .3rem; }
+.leadHeading span, .leadHeading time { color: var(--studio-color-text-muted); font-size: .86rem; }
+.leadMessage { white-space: pre-wrap; line-height: 1.55; margin-block: .8rem; }
+.leadStatus { display: inline-flex; align-items: center; gap: .5rem; color: var(--studio-color-text-muted); font-size: .85rem; }
+.leadStatus select { border: 1px solid var(--studio-color-border); border-radius: .3rem; background: var(--studio-color-bg-panel); color: var(--studio-color-text); padding: .4rem; }
+
 .status {
   border: var(--studio-border-width-hairline) solid var(--studio-color-border);
   border-radius: var(--studio-radius-pill);

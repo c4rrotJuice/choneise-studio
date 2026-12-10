@@ -212,6 +212,60 @@ export type Database = {
           },
         ]
       }
+      business_public_leads: {
+        Row: {
+          company: string
+          converted_client_id: string | null
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          message: string
+          status: string
+          updated_at: string
+          workspace_id: string
+        }
+        Insert: {
+          company?: string
+          converted_client_id?: string | null
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          message: string
+          status?: string
+          updated_at?: string
+          workspace_id: string
+        }
+        Update: {
+          company?: string
+          converted_client_id?: string | null
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          message?: string
+          status?: string
+          updated_at?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "business_public_leads_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "business_workspaces"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "business_public_leads_workspace_id_converted_client_id_fkey"
+            columns: ["workspace_id", "converted_client_id"]
+            isOneToOne: false
+            referencedRelation: "business_clients"
+            referencedColumns: ["workspace_id", "id"]
+          },
+        ]
+      }
       business_contract_portal_tokens: {
         Row: {
           contract_id: string
@@ -2474,6 +2528,21 @@ export type Database = {
           _workspace_id: string
         }
         Returns: string
+      }
+      business_convert_public_lead: {
+        Args: { _lead_id: string }
+        Returns: string
+      }
+      business_submit_public_lead: {
+        Args: {
+          _company: string
+          _email: string
+          _full_name: string
+          _ip_digest: string
+          _message: string
+          _website: string
+        }
+        Returns: boolean
       }
       business_discard_document_upload: {
         Args: { _document_id: string }

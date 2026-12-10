@@ -8,6 +8,7 @@ import { Card } from "@/components/ui/Card"
 import { useBusinessWorkspace } from "@/components/business/shared/use-business-workspace"
 import { downloadDocx, downloadPdf, type ExportLine } from "@/components/business/documents/export"
 import { createPortalToken } from "@/lib/business/portal-token"
+import { sendBusinessEmail } from "@/lib/business/email"
 import { addMoney, formatMoney, isBusinessCurrency, moneyFromDecimal, moneyToDecimal, multiplyMoneyByQuantity, percentageOfMoney, type BusinessCurrency, type Money } from "@/lib/finance/currency"
 import type { Database, Json } from "@/supabase/types/database"
 import styles from "./invoice-workspace.module.css"
@@ -52,6 +53,7 @@ export function InvoiceWorkspace() {
   const [saving, setSaving] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
   const [shareUrl, setShareUrl] = useState<string | null>(null)
+  const [shareToken, setShareToken] = useState<string | null>(null)
 
   const load = useCallback(async (id: string): Promise<Invoice[]> => {
     const [financialResult, invoiceResult, clientResult, projectResult, contractResult, recurringResult, totalResult, settingResult] = await Promise.all([
@@ -280,6 +282,7 @@ export function InvoiceWorkspace() {
     setSaving(true)
     setError(null)
     setShareUrl(null)
+    setShareToken(null)
     try {
       const { raw, hash } = await createPortalToken()
       const { error: tokenError } = await supabase.from("business_invoice_portal_tokens").insert({
@@ -291,6 +294,7 @@ export function InvoiceWorkspace() {
       if (tokenError) throw tokenError
       const url = `${window.location.origin}/portal?invoice=${encodeURIComponent(raw)}`
       setShareUrl(url)
+      setShareToken(raw)
       try { await navigator.clipboard.writeText(url) } catch { /* Keep the link available for copying. */ }
       setNotice("Secure invoice link created. It expires in 90 days.")
     } catch (cause) {
@@ -356,7 +360,7 @@ export function InvoiceWorkspace() {
           <h3>Items</h3><ul className={styles.itemList}>{items.map((item) => <li key={item.id}><div><strong>{item.description}</strong><span>{item.quantity} × {formatMoney(moneyFromDecimal(item.unit_price, item.currency))} · tax {item.tax_rate}%</span></div><strong>{formatMoney(moneyFromDecimal(item.line_total, item.currency))}</strong></li>)}</ul>
           {selectedTotal && <dl className={styles.totals}><div><dt>Subtotal</dt><dd>{formatMoney(moneyFromDecimal(selectedTotal.subtotal, selectedTotal.currency))}</dd></div><div><dt>Tax</dt><dd>{formatMoney(moneyFromDecimal(selectedTotal.tax_total, selectedTotal.currency))}</dd></div><div><dt>Total</dt><dd>{formatMoney(moneyFromDecimal(selectedTotal.total_amount, selectedTotal.currency))}</dd></div><div><dt>Paid</dt><dd>{formatMoney(moneyFromDecimal(selectedTotal.amount_paid, selectedTotal.currency))}</dd></div><div className={styles.balance}><dt>Balance</dt><dd>{formatMoney(moneyFromDecimal(selectedTotal.balance, selectedTotal.currency))}</dd></div></dl>}
           <div className={styles.actions}>{selected.status === "draft" && <Button variant="primary" disabled={saving || items.length === 0} onClick={() => void setInvoiceStatus(selected, "sent")}>Mark as sent</Button>}{selected.status === "sent" && <Button variant="primary" disabled={saving} onClick={() => setShowPaymentForm((value) => !value)}>Record payment</Button>}{selected.status !== "draft" && selected.status !== "void" && <Button disabled={saving} onClick={() => void makeInvoicePortalLink(selected)}>Create client link</Button>}<Button onClick={() => downloadPdf(`Invoice ${selected.invoice_number}`, invoiceContent(selected, items, selectedTotal), exportLines)}>Export PDF</Button><Button onClick={() => void downloadDocx(`Invoice ${selected.invoice_number}`, invoiceContent(selected, items, selectedTotal), exportLines)}>Export DOCX</Button></div>
-          {shareUrl && <label className={styles.field}>Client invoice link<input readOnly value={shareUrl} onFocus={(event) => event.currentTarget.select()} /></label>}
+          {shareUrl && <><label className={styles.field}>Client invoice link<input readOnly value={shareUrl} onFocus={(event) => event.currentTarget.select()} /></label><Button disabled={saving} onClick={() => void sendBusinessEmail("invoice", selected.id, shareToken!).then((recipient) => setNotice(`Invoice link emailed to ${recipient}.`)).catch((cause: unknown) => setError(cause instanceof Error ? cause.message : "Could not email the invoice link."))}>Email client</Button></>}
           {showPaymentForm && <form className={styles.paymentForm} onSubmit={recordPayment}><h3>Record payment</h3><div className={styles.formGrid}><label className={styles.field}>Amount<input required inputMode="decimal" value={paymentForm.amount} onChange={(event) => setPaymentForm({ ...paymentForm, amount: event.target.value })} /></label><label className={styles.field}>Date<input type="date" value={paymentForm.payment_date} onChange={(event) => setPaymentForm({ ...paymentForm, payment_date: event.target.value })} /></label><label className={styles.field}>Method<select value={paymentForm.payment_method} onChange={(event) => setPaymentForm({ ...paymentForm, payment_method: event.target.value })}><option value="cash">Cash</option><option value="bank_transfer">Bank transfer</option><option value="mobile_money">Mobile money</option><option value="card">Card</option><option value="cheque">Cheque</option><option value="other">Other</option></select></label><label className={styles.field}>Tax deducted<input inputMode="decimal" value={paymentForm.tax_deducted_amount} onChange={(event) => setPaymentForm({ ...paymentForm, tax_deducted_amount: event.target.value })} /></label><label className={styles.field}>Bank charges<input inputMode="decimal" value={paymentForm.bank_charges} onChange={(event) => setPaymentForm({ ...paymentForm, bank_charges: event.target.value })} /></label><label className={styles.field}>Reference<input value={paymentForm.reference_number} onChange={(event) => setPaymentForm({ ...paymentForm, reference_number: event.target.value })} /></label><label className={`${styles.field} ${styles.fullWidth}`}>Notes<textarea rows={2} value={paymentForm.notes} onChange={(event) => setPaymentForm({ ...paymentForm, notes: event.target.value })} /></label></div><div className={styles.formActions}><Button variant="primary" type="submit" disabled={saving}>{saving ? "Saving…" : "Record payment"}</Button><Button onClick={() => setShowPaymentForm(false)}>Cancel</Button></div></form>}
           <h3>Payment history</h3>{payments.length ? <ul className={styles.itemList}>{payments.map((payment) => <li key={payment.id}><div><strong>{payment.payment_date} · {label(payment.payment_method)}</strong><span>{payment.reference_number || payment.notes || "Payment recorded"}</span></div><strong>{formatMoney(moneyFromDecimal(payment.amount, businessCurrency(selected.currency)))}</strong></li>)}</ul> : <p className={styles.muted}>No payments recorded.</p>}
         </Card>}</section>

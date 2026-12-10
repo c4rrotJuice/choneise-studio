@@ -18,6 +18,7 @@ import type { Database } from "@/supabase/types/database"
 import styles from "./client-workspace.module.css"
 
 type ClientRow = Database["public"]["Tables"]["business_clients"]["Row"]
+type LeadRow = Database["public"]["Tables"]["business_public_leads"]["Row"]
 type ContactRow = Database["public"]["Tables"]["business_client_contacts"]["Row"]
 type InteractionRow = Database["public"]["Tables"]["business_client_interactions"]["Row"]
 type InteractionKind = "call" | "email" | "meeting" | "note" | "other"
@@ -82,6 +83,7 @@ export function ClientWorkspace() {
   const supabase = useMemo(() => createAuthClient(), [])
   const [workspaceId, setWorkspaceId] = useState<string | null>(null)
   const [clients, setClients] = useState<ClientRow[]>([])
+  const [leads, setLeads] = useState<LeadRow[]>([])
   const [selectedClient, setSelectedClient] = useState<ClientRow | null>(null)
   const [contacts, setContacts] = useState<ContactRow[]>([])
   const [interactions, setInteractions] = useState<InteractionRow[]>([])
@@ -108,6 +110,14 @@ export function ClientWorkspace() {
 
     if (loadError) throw loadError
     setClients(data ?? [])
+    return data ?? []
+  }, [supabase])
+
+  const loadLeads = useCallback(async (id: string) => {
+    const { data, error: loadError } = await supabase.from("business_public_leads")
+      .select("*").eq("workspace_id", id).order("created_at", { ascending: false })
+    if (loadError) throw loadError
+    setLeads(data ?? [])
     return data ?? []
   }, [supabase])
 
@@ -168,13 +178,13 @@ export function ClientWorkspace() {
 
       if (!resolvedWorkspaceId) throw new Error("Could not open a business workspace.")
       setWorkspaceId(resolvedWorkspaceId)
-      await loadClients(resolvedWorkspaceId)
+      await Promise.all([loadClients(resolvedWorkspaceId), loadLeads(resolvedWorkspaceId)])
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Could not load clients.")
     } finally {
       setLoading(false)
     }
-  }, [loadClients, supabase])
+  }, [loadClients, loadLeads, supabase])
 
   useEffect(() => {
     void initialize()
@@ -299,6 +309,37 @@ export function ClientWorkspace() {
     } finally {
       setSaving(false)
     }
+  }
+
+  async function setLeadStatus(lead: LeadRow, status: LeadRow["status"]) {
+    if (!workspaceId || status === "converted") return
+    setSaving(true)
+    setError(null)
+    try {
+      const { error: updateError } = await supabase.from("business_public_leads")
+        .update({ status }).eq("workspace_id", workspaceId).eq("id", lead.id)
+      if (updateError) throw updateError
+      await loadLeads(workspaceId)
+      setNotice("Lead status updated.")
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Could not update this lead.")
+    } finally { setSaving(false) }
+  }
+
+  async function convertLead(lead: LeadRow) {
+    if (!workspaceId) return
+    setSaving(true)
+    setError(null)
+    try {
+      const { data: clientId, error: convertError } = await supabase.rpc("business_convert_public_lead", { _lead_id: lead.id })
+      if (convertError) throw convertError
+      const [loadedClients] = await Promise.all([loadClients(workspaceId), loadLeads(workspaceId)])
+      const client = loadedClients.find((item) => item.id === clientId)
+      if (client) setSelectedClient(client)
+      setNotice("Lead converted to a client record.")
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Could not convert this lead.")
+    } finally { setSaving(false) }
   }
 
   async function saveContact(event: FormEvent<HTMLFormElement>) {
@@ -574,6 +615,14 @@ export function ClientWorkspace() {
               Show archived
             </label>
           </div>
+          {leads.length > 0 && <section className={styles.leadsSection} aria-labelledby="incoming-leads-title">
+            <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Portfolio enquiries</p><Heading as="h2" size="3" id="incoming-leads-title">Incoming leads</Heading></div><Text tone="subtle">{leads.filter((lead) => lead.status !== "converted" && lead.status !== "closed").length} open</Text></div>
+            <div className={styles.clientList}>{leads.map((lead) => <Card key={lead.id} padding="standard" className={styles.clientCard}>
+              <div className={styles.leadHeading}><div><strong>{lead.full_name}</strong><span>{lead.company || "Individual"} · <a href={`mailto:${lead.email}`}>{lead.email}</a></span></div><time dateTime={lead.created_at}>{new Date(lead.created_at).toLocaleDateString()}</time></div>
+              <p className={styles.leadMessage}>{lead.message}</p>
+              <div className={styles.clientCardActions}><label className={styles.leadStatus}>Status<select value={lead.status} disabled={saving || lead.status === "converted"} onChange={(event) => void setLeadStatus(lead, event.target.value as LeadRow["status"])}><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="converted">Converted</option><option value="closed">Closed</option></select></label>{lead.status === "converted" && lead.converted_client_id ? <Button size="compact" variant="quiet" onClick={() => { const client = clients.find((item) => item.id === lead.converted_client_id); if (client) setSelectedClient(client) }}>Open client</Button> : lead.status !== "closed" && <Button size="compact" variant="primary" disabled={saving} onClick={() => void convertLead(lead)}>Convert to client</Button>}</div>
+            </Card>)}</div>
+          </section>}
           {visibleClients.length ? (
             <div className={styles.clientList}>
               {visibleClients.map((client) => (

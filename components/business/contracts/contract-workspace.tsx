@@ -7,6 +7,7 @@ import { RichTextEditor, type JSONContent } from "@/components/business/document
 import { contentToText, downloadDocx, downloadPdf } from "@/components/business/documents/export"
 import { useBusinessWorkspace } from "@/components/business/shared/use-business-workspace"
 import { createPortalToken } from "@/lib/business/portal-token"
+import { sendBusinessEmail } from "@/lib/business/email"
 import { isBusinessCurrency, type BusinessCurrency } from "@/lib/finance/currency"
 import type { Database } from "@/supabase/types/database"
 import styles from "./contract-workspace.module.css"
@@ -48,6 +49,7 @@ export function ContractWorkspace() {
   const [saving, setSaving] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
   const [shareUrl, setShareUrl] = useState<string | null>(null)
+  const [shareToken, setShareToken] = useState<string | null>(null)
 
   const load = useCallback(async (id: string) => {
     const [contractResult, clientResult, projectResult, templateResult] = await Promise.all([
@@ -100,6 +102,7 @@ export function ContractWorkspace() {
     setSelected(null)
     setShowForm(true)
     setShareUrl(null)
+    setShareToken(null)
     setNotice(null)
     setError(null)
   }
@@ -215,6 +218,7 @@ export function ContractWorkspace() {
       }
       const url = `${window.location.origin}/portal?contract=${encodeURIComponent(raw)}`
       setShareUrl(url)
+      setShareToken(raw)
       try { await navigator.clipboard.writeText(url) } catch { /* Link stays available for manual copying. */ }
       setNotice("Secure signing link created. It expires in 90 days.")
     } catch (cause) {
@@ -274,7 +278,7 @@ export function ContractWorkspace() {
           <div className={styles.actionRow}>{selected.status === "draft" && <Button variant="primary" disabled={saving} onClick={() => void makePortalLink(selected)}>Send for signature</Button>}{selected.status === "sent" && <Button variant="primary" disabled={saving} onClick={() => void makePortalLink(selected)}>Create new signing link</Button>}{selected.status === "draft" && <Button onClick={() => void beginEdit(selected)}>Edit draft</Button>}<Button onClick={() => downloadPdf(selected.title, selected.content as unknown as JSONContent)}>Export PDF</Button><Button onClick={() => void downloadDocx(selected.title, selected.content as unknown as JSONContent)}>Export DOCX</Button>
             {selected.status === "signed" && <label className={styles.field}>Contract status<select value={selected.status} disabled={saving} onChange={(event) => void updateContractStatus(selected, event.target.value as Contract["status"])}>{contractStatuses.filter((status) => ["signed", "active", "pending_renewal", "ended", "expired", "cancelled"].includes(status)).map((status) => <option key={status} value={status}>{label(status)}</option>)}</select></label>}
           </div>
-          {shareUrl && <label className={styles.field}>Client signing link<input readOnly value={shareUrl} onFocus={(event) => event.currentTarget.select()} /></label>}
+          {shareUrl && <><label className={styles.field}>Client signing link<input readOnly value={shareUrl} onFocus={(event) => event.currentTarget.select()} /></label><Button disabled={saving} onClick={() => void sendBusinessEmail("contract", selected.id, shareToken!).then((recipient) => setNotice(`Contract link emailed to ${recipient}.`)).catch((cause: unknown) => setError(cause instanceof Error ? cause.message : "Could not email the contract link."))}>Email client</Button></>}
           {signature && <section className={styles.signature}><div><h3>Signed electronically</h3><p>{signature.signer_name} · {signature.signer_email}</p><time>{new Date(signature.signed_at).toLocaleString()}</time></div><img alt={`Signature of ${signature.signer_name}`} src={signature.signature_data} /></section>}
           {!signature && selected.status === "sent" && <p className={styles.muted}>Waiting for the client to sign the agreement.</p>}
         </Card>}</section>

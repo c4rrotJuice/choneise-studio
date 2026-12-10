@@ -1,6 +1,7 @@
 import { Container } from "@/components/layout/Container";
 import { SiteFooter, SiteNav } from "@/components/site/chrome";
 import { getFeaturedProjects } from "@/lib/content/projects-server";
+import { ProjectEnquiryForm } from "@/components/site/project-enquiry-form";
 import { featuredProjects, philosophyPrinciples } from "./site-data";
 import styles from "./page.module.css";
 
@@ -96,7 +97,7 @@ export default async function Home() {
       </Container>
 
       <Container>
-        <section className={styles.contactCta} aria-labelledby="contact-title"><p className={styles.kicker}>Have something in mind?</p><h2 id="contact-title">Let&apos;s make<br /><em>something useful.</em></h2><p>Have a product idea, a business challenge or a system that needs building? Tell us what you&apos;re working on.</p><a className={styles.buttonPrimary} href="mailto:hello@choneise.com?subject=Project%20enquiry">Start a project <span aria-hidden="true">↗</span></a><span className={styles.contactMark} aria-hidden="true">CS.</span></section>
+        <section className={styles.contactCta} aria-labelledby="contact-title"><p className={styles.kicker}>Have something in mind?</p><h2 id="contact-title">Let&apos;s make<br /><em>something useful.</em></h2><p>Have a product idea, a business challenge or a system that needs building? Tell us what you&apos;re working on.</p><ProjectEnquiryForm /><p>Prefer email? <a href="mailto:hello@choneise.com?subject=Project%20enquiry">hello@choneise.com</a></p><span className={styles.contactMark} aria-hidden="true">CS.</span></section>
       </Container>
       <SiteFooter />
     </main>

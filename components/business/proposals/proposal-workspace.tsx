@@ -7,6 +7,7 @@ import { RichTextEditor, type JSONContent } from "@/components/business/document
 import { contentToText, downloadDocx, downloadPdf } from "@/components/business/documents/export"
 import { useBusinessWorkspace } from "@/components/business/shared/use-business-workspace"
 import { createPortalToken } from "@/lib/business/portal-token"
+import { sendBusinessEmail } from "@/lib/business/email"
 import { addMoney, formatMoney, isBusinessCurrency, moneyFromDecimal, moneyToDecimal, multiplyMoneyByQuantity, percentageOfMoney, type BusinessCurrency, type Money } from "@/lib/finance/currency"
 import type { Database } from "@/supabase/types/database"
 import styles from "./proposal-workspace.module.css"
@@ -56,6 +57,7 @@ export function ProposalWorkspace() {
   const [saving, setSaving] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
   const [shareUrl, setShareUrl] = useState<string | null>(null)
+  const [shareToken, setShareToken] = useState<string | null>(null)
 
   const load = useCallback(async (id: string) => {
     const [proposalResult, clientResult, projectResult, templateResult] = await Promise.all([
@@ -116,6 +118,7 @@ export function ProposalWorkspace() {
     setShowForm(true)
     setSelected(null)
     setShareUrl(null)
+    setShareToken(null)
     setNotice(null)
     setError(null)
   }
@@ -250,6 +253,7 @@ export function ProposalWorkspace() {
       }
       const url = `${window.location.origin}/portal?proposal=${encodeURIComponent(rawToken)}`
       setShareUrl(url)
+      setShareToken(rawToken)
       try { await navigator.clipboard.writeText(url) } catch { /* The link remains available for manual copying. */ }
       setNotice("Secure proposal link created. It expires in 30 days.")
     } catch (cause) {
@@ -340,7 +344,7 @@ export function ProposalWorkspace() {
               <Button onClick={() => downloadPdf(selected.title, selected.content as unknown as JSONContent, exactLines)}>Export PDF</Button>
               <Button onClick={() => void downloadDocx(selected.title, selected.content as unknown as JSONContent, exactLines)}>Export DOCX</Button>
             </div>
-            {shareUrl && <label className={styles.field}>Client link<input readOnly value={shareUrl} onFocus={(event) => event.currentTarget.select()} /></label>}
+            {shareUrl && <><label className={styles.field}>Client link<input readOnly value={shareUrl} onFocus={(event) => event.currentTarget.select()} /></label><Button disabled={saving} onClick={() => void sendBusinessEmail("proposal", selected.id, shareToken!).then((recipient) => setNotice(`Proposal link emailed to ${recipient}.`)).catch((cause: unknown) => setError(cause instanceof Error ? cause.message : "Could not email the proposal link."))}>Email client</Button></>}
             <h3>Client responses</h3>
             {responses.length === 0 ? <p className={styles.muted}>No comments or decisions yet.</p> : <ul className={styles.responses}>{responses.map((response) => <li key={response.id}><div><strong>{response.author_name} · {label(response.response_type)}</strong><time>{new Date(response.created_at).toLocaleString()}</time></div><p>{response.message || "Decision recorded."}</p></li>)}</ul>}
           </Card>}

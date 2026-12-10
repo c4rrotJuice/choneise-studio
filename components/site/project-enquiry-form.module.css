@@ -1,0 +1,13 @@
+.form { display: grid; gap: 1rem; max-width: 42rem; margin-top: 2rem; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.fields label { display: grid; gap: .45rem; color: var(--studio-color-text); font-size: .86rem; }
+.fields label span { color: var(--studio-color-text-muted); }
+.fields input, .fields textarea { width: 100%; border: 1px solid var(--studio-color-border); border-radius: .35rem; background: var(--studio-color-bg-panel); color: var(--studio-color-text); font: inherit; padding: .8rem .9rem; }
+.fields textarea { resize: vertical; min-height: 8rem; }
+.message { grid-column: 1 / -1; }
+.trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.submit { display: inline-flex; align-items: center; justify-content: space-between; gap: 2rem; width: fit-content; border: 0; border-radius: .3rem; background: var(--studio-color-accent); color: var(--studio-color-accent-contrast); padding: .9rem 1.1rem; font: inherit; font-weight: 650; cursor: pointer; }
+.submit:disabled { opacity: .65; cursor: wait; }
+.error { color: #d28c83; }
+.success { padding: 1rem 1.2rem; border: 1px solid var(--studio-color-border); color: var(--studio-color-text); }
+@media (max-width: 36rem) { .fields { grid-template-columns: 1fr; } .message { grid-column: auto; } }

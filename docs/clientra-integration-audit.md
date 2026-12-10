@@ -103,8 +103,8 @@ The inspected upstream package declares `AGPL-3.0-only` and the repository inclu
 - [x] Phase A: map current architecture, existing schema/storage, Clientra routes/modules/tables/functions/dependencies, naming conflict, hosting constraints, currency gap and license.
 - [x] Phase B: remote public schema and storage metadata have been inspected without Docker or application data. Additive business schema and generated types are in place. The shared integer-minor-unit currency helper is implemented in `lib/finance/currency.ts`.
 - [x] Phase C: clients/history, separate business projects/milestones, task board, proposals/templates, contracts/signatures, invoices/payments/expenses and recurrence, time tracking, notes/private documents, team permissions and in-app notifications are implemented. The dashboard now includes workspace-scoped live counts and overdue tasks. Existing portfolio projects/assets remain separate.
-- [ ] Phase D: token portal, proposal approvals/comments/change requests, project portal comments/change requests, contract signing, invoice viewing, PDF/DOCX, and manual recurring generation are implemented. Scheduled recurring generation and reminder workflows are installed in Supabase Cron. Email notification delivery and the authenticated send-email function have code in place but are not fully wired or configured; public portfolio lead intake remains outstanding.
-- [ ] Phase E: an earlier lint and finance/build baseline passed before the latest workflow changes. The latest lint, finance test and static export have not been rerun after those changes. Database migration history, catalog counts, focused RLS/authorization, portal abuse/rate-limit behavior and production Cloudflare compatibility need a final verification pass.
+- [ ] Phase D: token portal, proposal approvals/comments/change requests, project portal comments/change requests, contract signing, invoice viewing, PDF/DOCX, and manual recurring generation are implemented. Scheduled recurring generation and reminder workflows are installed in Supabase Cron. The authenticated email sender is now wired to proposal, contract, invoice, project and team-invitation actions, with copy-link/manual-message fallback. Public portfolio lead capture now has an intake form, a private CRM lead inbox, status updates and atomic conversion into a client record. Email delivery still requires Cloudflare secrets, Supabase Vault values and a verified sender; these external settings and a delivery test remain outstanding.
+- [ ] Phase E: `npm run lint`, `npm run test:finance` (5 passing cases) and `npm run build` passed after the latest local code changes; the build generated the static Next export successfully. Remote migration history/catalog/security checks, focused RLS/authorization and portal abuse tests, and production Cloudflare compatibility still need a final verification pass.
 
 ### Current workflow gap
 
@@ -121,20 +121,25 @@ The inspected upstream package declares `AGPL-3.0-only` and the repository inclu
 - Applied migrations `20261210194500` and `20261210195000` to the linked remote database with `db-agent.sh apply-migration` and recorded them with `repair-applied`. The scheduled job creation returned one job. Types were regenerated from live schema metadata. No Docker, `db pull`, full database download or `db-agent.sh push` was used.
 - The authenticated email sender exists at `functions/api/business/email.ts`; it checks the signed-in user, permissions, recipient client record, portal token validity and invitation management before sending through Resend.
 
+### Resume handoff — 2026-12-10
+
+- Fixed the authenticated email sender's per-table record lookup so each document type selects only columns that exist on that table. Portal token validation now uses the server-only service-role client after user/workspace permission checks; it returns only a validity result and never exposes token hashes. The existing deny-SELECT policies on proposal, contract and invoice token tables remain intact.
+- Added explicit email actions for proposal, contract, invoice and project links. Team invitation creation now attempts delivery and retains a copyable manual sign-in message when delivery is unavailable. Provider errors are shown to the workspace user while generated client links remain available.
+- Added `functions/api/business/leads.ts` and a public project-enquiry form on the existing home page. The endpoint validates input and origin, uses the Cloudflare client IP with a service-key-keyed digest, and delegates submission to a service-role-only RPC. The additive migration `supabase/migrations/20261210210000_clientra_public_leads.sql` creates private workspace-scoped leads, a five-per-IP-per-24-hour limit, owner notifications, status tracking and an atomic lead-to-client conversion function. The Clients workspace includes the lead inbox and conversion controls.
+- Extended `supabase/types/database.ts` locally for the new lead table and RPCs. This extension is not yet confirmed against live metadata; regenerate types after applying the migration.
+- Local verification after these changes: `npm run lint` passed; `npm run test:finance` passed all 5 tests; `npm run build` passed and exported the static Next application.
+
 ### Incomplete or needs attention
 
-- The email sender is not wired to proposal, contract, invoice, project or team-invitation UI actions. Team invitations still show a manual message.
-- The email endpoint's resource lookup currently requests a shared set of columns (`title`, `name`, `invoice_number`) across different tables. Those columns do not exist on every table, so the queries need separate typed branches before this endpoint can be relied on. Proposal/contract/invoice portal-token tables also need an authenticated read policy/grant (or a safe validation RPC) for the endpoint's token check; do not broaden access to raw tokens.
+- Migration `20261210210000_clientra_public_leads.sql` has not been applied to the linked Supabase database. `./scripts/db-agent.sh apply-migration 20261210210000_clientra_public_leads.sql` stopped before connecting because the Supabase CLI reported that no access token was provided. No remote schema change was made. After Supabase CLI access is restored, review/apply this migration, record its migration history, regenerate types from linked metadata and inspect the resulting RLS/grants/functions.
 - Email is not configured or delivery-tested. Cloudflare Pages needs `RESEND_API_KEY`, `EMAIL_FROM_ADDRESS`, `APP_URL` and `SUPABASE_SERVICE_ROLE_KEY`; Supabase Vault needs `business_resend_api_key`, `business_email_from_address` and `business_app_url`. The sender address must be verified with Resend.
-- Public portfolio lead capture has not been implemented.
 - Scheduled task reminders currently cover tasks due on the current date; overdue task reminder behavior should be decided. Reminder and email provider responses, retries and failure visibility need review.
-- Rerun `npm run lint`, `npm run test:finance` and `npm run build`; then re-read remote migration history and inspect live tables, policies and storage. Add focused authorization and portal tests for workspace isolation, token expiry/revocation, comment throttling, financial visibility, storage access and scheduled job permissions. Do not claim a current passing result until rerun.
+- Add focused authorization and portal tests for workspace isolation, token expiry/revocation, comment throttling, financial visibility, storage access, lead intake rate limiting and scheduled job permissions. Verify provider response/retry/failure visibility and production Cloudflare Pages behavior.
 - The working tree contains uncommitted edits and untracked integration files. No integration commit has been created.
 
 ### Suggested resume order
 
-1. Fix the email endpoint's table-specific reads and token validation permissions.
-2. Wire email actions into share/invitation UI and report provider/configuration errors while retaining copy-link fallback.
-3. Configure Cloudflare secrets and Vault values, then verify a test delivery and scheduled workflow.
-4. Implement public lead capture in the existing public-site/contact experience.
-5. Run lint, finance tests and the export build; refresh remote migration/catalog audits; finish focused RLS and portal security validation.
+1. Restore linked Supabase CLI access, then apply and record the reviewed public-leads migration; regenerate types and inspect live migration history, tables, RLS, grants, functions and storage.
+2. Configure Cloudflare secrets and Supabase Vault values, verify the Resend sender, then test the invitation/document email and scheduled workflows.
+3. Run focused RLS and portal security checks for workspace isolation, token expiry/revocation, comment throttling, financial visibility, private storage, public lead rate limiting and scheduled-job permissions.
+4. Review overdue task reminder behavior, provider retries/failure visibility, then verify the production Cloudflare Pages deployment.

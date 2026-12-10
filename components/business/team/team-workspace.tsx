@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react
 import { Button } from "@/components/ui/Button"
 import { Card } from "@/components/ui/Card"
 import { useBusinessWorkspace } from "@/components/business/shared/use-business-workspace"
+import { sendBusinessEmail } from "@/lib/business/email"
 import type { Database } from "@/supabase/types/database"
 import styles from "./team-workspace.module.css"
 
@@ -109,9 +110,16 @@ export function TeamWorkspace() {
       }
       await load(workspaceId)
       const workspaceName = workspaces.find((workspace) => workspace.id === workspaceId)?.name ?? "Choneise Studio"
-      setInviteMessage(`You have been invited to ${workspaceName}. Sign in at ${window.location.origin}/login using ${inviteEmail.trim().toLowerCase()}. The invitation activates after you sign in with that confirmed email address.`)
+      const manualMessage = `You have been invited to ${workspaceName}. Sign in at ${window.location.origin}/login using ${inviteEmail.trim().toLowerCase()}. The invitation activates after you sign in with that confirmed email address.`
+      try {
+        const recipient = await sendBusinessEmail("invitation", member.id)
+        setInviteMessage("")
+        setNotice(`Invitation email sent to ${recipient}.`)
+      } catch (emailCause) {
+        setInviteMessage(manualMessage)
+        setNotice(`Invitation saved. Email could not be sent: ${emailCause instanceof Error ? emailCause.message : "delivery is unavailable"}`)
+      }
       setInviteEmail("")
-      setNotice("Invitation saved. Send the message below to the teammate; this workspace has no configured email sender.")
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Could not create this invitation.")
     } finally {

@@ -21,8 +21,8 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
   const { data: auth, error: authError } = await supabase.auth.getUser()
   if (authError || !auth.user) return json({ error: "Sign in before sending workspace email." }, 401)
 
-  if (!env.RESEND_API_KEY || !env.EMAIL_FROM_ADDRESS || !env.APP_URL) {
-    return json({ error: "Email delivery is not configured. Set RESEND_API_KEY, EMAIL_FROM_ADDRESS and APP_URL in Cloudflare Pages secrets." }, 503)
+  if (!env.SUPABASE_SERVICE_ROLE_KEY || !env.RESEND_API_KEY || !env.EMAIL_FROM_ADDRESS || !env.APP_URL) {
+    return json({ error: "Email delivery is not configured. Set SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY, EMAIL_FROM_ADDRESS and APP_URL in Cloudflare Pages secrets." }, 503)
   }
 
   let body: EmailRequest
@@ -48,6 +48,7 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
   let intro: string
   let actionUrl: string
   let workspaceId: string | null = null
+  const admin = createAdminClient(env)
 
   try {
     const appUrl = new URL(env.APP_URL)
@@ -68,7 +69,6 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
       if (permissionError) throw permissionError
       if (!canManage) return withCookies(json({ error: "You cannot manage this workspace invitation." }, 403), responseCookies)
 
-      const admin = createAdminClient(env)
       const { data: authLink, error: linkError } = await admin.auth.admin.generateLink({
         type: "invite",
         email: invite.invited_email,
@@ -82,25 +82,38 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
       actionUrl = authLink.properties.action_link
     } else {
       const tokenHash = await hashToken(body.token!)
-      let table: "business_proposals" | "business_contracts" | "business_invoices" | "business_projects"
-      let tokenTable: "business_proposal_portal_tokens" | "business_contract_portal_tokens" | "business_invoice_portal_tokens" | "business_project_portal_tokens"
-      let relationColumn: "proposal_id" | "contract_id" | "invoice_id" | "project_id"
       let permissionModule: "proposals" | "contracts" | "invoices" | "projects"
+      let record: { id: string; workspace_id: string; client_id: string; status: string; title: string }
       if (body.kind === "proposal") {
-        table = "business_proposals"; tokenTable = "business_proposal_portal_tokens"; relationColumn = "proposal_id"; permissionModule = "proposals"
+        permissionModule = "proposals"
+        const { data, error } = await supabase.from("business_proposals")
+          .select("id, workspace_id, client_id, title, status").eq("id", body.resourceId).maybeSingle()
+        if (error) throw error
+        if (!data) return withCookies(json({ error: "This client document is not available to send." }, 404), responseCookies)
+        record = data
       } else if (body.kind === "contract") {
-        table = "business_contracts"; tokenTable = "business_contract_portal_tokens"; relationColumn = "contract_id"; permissionModule = "contracts"
+        permissionModule = "contracts"
+        const { data, error } = await supabase.from("business_contracts")
+          .select("id, workspace_id, client_id, title, status").eq("id", body.resourceId).maybeSingle()
+        if (error) throw error
+        if (!data) return withCookies(json({ error: "This client document is not available to send." }, 404), responseCookies)
+        record = data
       } else if (body.kind === "invoice") {
-        table = "business_invoices"; tokenTable = "business_invoice_portal_tokens"; relationColumn = "invoice_id"; permissionModule = "invoices"
+        permissionModule = "invoices"
+        const { data, error } = await supabase.from("business_invoices")
+          .select("id, workspace_id, client_id, invoice_number, status").eq("id", body.resourceId).maybeSingle()
+        if (error) throw error
+        if (!data) return withCookies(json({ error: "This client document is not available to send." }, 404), responseCookies)
+        record = { ...data, title: `Invoice ${data.invoice_number}` }
       } else {
-        table = "business_projects"; tokenTable = "business_project_portal_tokens"; relationColumn = "project_id"; permissionModule = "projects"
+        permissionModule = "projects"
+        const { data, error } = await supabase.from("business_projects")
+          .select("id, workspace_id, client_id, name, status").eq("id", body.resourceId).maybeSingle()
+        if (error) throw error
+        if (!data) return withCookies(json({ error: "This client document is not available to send." }, 404), responseCookies)
+        record = { ...data, title: data.name }
       }
-
-      const { data: record, error: recordError } = await supabase.from(table)
-        .select("id, workspace_id, client_id, title, name, invoice_number, status")
-        .eq("id", body.resourceId).maybeSingle()
-      if (recordError) throw recordError
-      if (!record || ["draft", "archived", "cancelled", "void"].includes(record.status)) {
+      if (["draft", "archived", "cancelled", "void"].includes(record.status)) {
         return withCookies(json({ error: "This client document is not available to send." }, 404), responseCookies)
       }
 
@@ -117,16 +130,10 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
         if (!canViewFinancials) return withCookies(json({ error: "Financial visibility is required to share this document." }, 403), responseCookies)
       }
 
-      const { data: portalToken, error: tokenError } = await supabase.from(tokenTable)
-        .select("id")
-        .eq("workspace_id", record.workspace_id)
-        .eq(relationColumn, record.id)
-        .eq("token_hash", tokenHash)
-        .is("revoked_at", null)
-        .gt("expires_at", new Date().toISOString())
-        .maybeSingle()
-      if (tokenError) throw tokenError
-      if (!portalToken) return withCookies(json({ error: "This client link has expired or been revoked." }, 409), responseCookies)
+      // Portal token tables intentionally deny authenticated SELECT. Validate only on the
+      // server after the caller's workspace permissions have been checked; never return the hash.
+      const portalTokenValid = await hasValidPortalToken(admin, body.kind, record.workspace_id, record.id, tokenHash)
+      if (!portalTokenValid) return withCookies(json({ error: "This client link has expired or been revoked." }, 409), responseCookies)
 
       const { data: client, error: clientError } = await supabase.from("business_clients")
         .select("email")
@@ -138,9 +145,7 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
 
       recipient = client.email
       workspaceId = record.workspace_id
-      const resourceTitle = body.kind === "invoice"
-        ? `Invoice ${record.invoice_number}`
-        : body.kind === "project" ? record.name : record.title
+      const resourceTitle = record.title
       subject = body.kind === "proposal"
         ? `Proposal for your review: ${resourceTitle}`
         : body.kind === "contract"
@@ -177,6 +182,25 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
 async function hashToken(value: string): Promise<string> {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value))
   return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("")
+}
+
+async function hasValidPortalToken(
+  admin: ReturnType<typeof createAdminClient>,
+  kind: Exclude<EmailRequest["kind"], "invitation">,
+  workspaceId: string,
+  resourceId: string,
+  tokenHash: string,
+): Promise<boolean> {
+  const expiresAt = new Date().toISOString()
+  const result = kind === "proposal"
+    ? await admin.from("business_proposal_portal_tokens").select("id").eq("workspace_id", workspaceId).eq("proposal_id", resourceId).eq("token_hash", tokenHash).is("revoked_at", null).gt("expires_at", expiresAt).maybeSingle()
+    : kind === "contract"
+      ? await admin.from("business_contract_portal_tokens").select("id").eq("workspace_id", workspaceId).eq("contract_id", resourceId).eq("token_hash", tokenHash).is("revoked_at", null).gt("expires_at", expiresAt).maybeSingle()
+      : kind === "invoice"
+        ? await admin.from("business_invoice_portal_tokens").select("id").eq("workspace_id", workspaceId).eq("invoice_id", resourceId).eq("token_hash", tokenHash).is("revoked_at", null).gt("expires_at", expiresAt).maybeSingle()
+        : await admin.from("business_project_portal_tokens").select("id").eq("workspace_id", workspaceId).eq("project_id", resourceId).eq("token_hash", tokenHash).is("revoked_at", null).gt("expires_at", expiresAt).maybeSingle()
+  if (result.error) throw result.error
+  return Boolean(result.data)
 }
 
 function escapeHtml(value: string): string {

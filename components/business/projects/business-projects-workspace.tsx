@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button"
 import { Card } from "@/components/ui/Card"
 import { useBusinessWorkspace } from "@/components/business/shared/use-business-workspace"
 import { createPortalToken } from "@/lib/business/portal-token"
+import { sendBusinessEmail } from "@/lib/business/email"
 import { isBusinessCurrency, moneyFromDecimal, moneyToDecimal, type BusinessCurrency } from "@/lib/finance/currency"
 import type { Database } from "@/supabase/types/database"
 import styles from "./business-projects-workspace.module.css"
@@ -55,6 +56,7 @@ export function BusinessProjectsWorkspace() {
   const [portalTokens, setPortalTokens] = useState<PortalToken[]>([])
   const [projectComments, setProjectComments] = useState<ProjectComment[]>([])
   const [shareUrl, setShareUrl] = useState<{ projectId: string; url: string } | null>(null)
+  const [shareToken, setShareToken] = useState<{ projectId: string; token: string } | null>(null)
   const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({})
   const [form, setForm] = useState<ProjectForm>(blankProject)
   const [milestoneForm, setMilestoneForm] = useState<MilestoneForm>(blankMilestone)
@@ -209,6 +211,7 @@ export function BusinessProjectsWorkspace() {
     setSaving(true)
     setError(null)
     setShareUrl(null)
+    setShareToken(null)
     try {
       const { raw, hash } = await createPortalToken()
       const { error: tokenError } = await supabase.from("business_project_portal_tokens").insert({
@@ -220,6 +223,7 @@ export function BusinessProjectsWorkspace() {
       if (tokenError) throw tokenError
       const url = `${window.location.origin}/portal?project=${encodeURIComponent(raw)}`
       setShareUrl({ projectId: project.id, url })
+      setShareToken({ projectId: project.id, token: raw })
       try { await navigator.clipboard.writeText(url) } catch { /* The URL remains available for manual copying. */ }
       if (workspaceId) await load(workspaceId)
       setNotice("Secure project link created and copied. It expires in 90 days.")
@@ -359,7 +363,7 @@ export function BusinessProjectsWorkspace() {
                     <section className={styles.portalPanel} aria-label={`Client portal for ${project.name}`}>
                       <div className={styles.sectionTitle}><h3>Client portal</h3><Button size="compact" disabled={saving || !project.client_id} onClick={() => void createProjectPortalLink(project)}>Create client link</Button></div>
                       {!project.client_id && <p className={styles.subtle}>Link a client to enable a client portal.</p>}
-                      {shareUrl?.projectId === project.id && <label className={styles.field}>Project portal link<input readOnly value={shareUrl.url} onFocus={(event) => event.currentTarget.select()} /></label>}
+                      {shareUrl?.projectId === project.id && <><label className={styles.field}>Project portal link<input readOnly value={shareUrl.url} onFocus={(event) => event.currentTarget.select()} /></label><Button size="compact" disabled={saving || shareToken?.projectId !== project.id} onClick={() => void sendBusinessEmail("project", project.id, shareToken?.token).then((recipient) => setNotice(`Project link emailed to ${recipient}.`)).catch((cause: unknown) => setError(cause instanceof Error ? cause.message : "Could not email the project link."))}>Email client</Button></>}
                       {portalTokens.filter((token) => token.project_id === project.id).map((token) => {
                         const expired = new Date(token.expires_at).getTime() <= Date.now()
                         return <div className={styles.portalToken} key={token.id}><span>Created {new Date(token.created_at).toLocaleDateString()} · expires {new Date(token.expires_at).toLocaleDateString()}{token.revoked_at ? " · revoked" : expired ? " · expired" : " · active"}</span>{!token.revoked_at && !expired && <Button size="compact" disabled={saving} onClick={() => void revokeProjectPortalLink(token)}>Revoke</Button>}</div>
