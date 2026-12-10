@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { ConsoleShell } from "@/components/console/shell"
+import { ConsoleWorkspaceInitializer } from "@/components/business/shared/use-business-workspace"
 
 export const metadata: Metadata = {
   title: "Console",
@@ -11,6 +12,10 @@ export default function ConsoleLayout({
 }: {
   children: React.ReactNode
 }) {
-  return <ConsoleShell>{children}</ConsoleShell>
+  return (
+    <ConsoleWorkspaceInitializer>
+      <ConsoleShell>{children}</ConsoleShell>
+    </ConsoleWorkspaceInitializer>
+  )
 }
 

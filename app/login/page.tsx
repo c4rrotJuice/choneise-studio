@@ -4,9 +4,11 @@ import { useState, type FormEvent } from "react"
 import { useRouter } from "next/navigation"
 import { signInWithPassword } from "@/lib/auth/client"
 import { Button } from "@/components/ui/Button"
+import { useBusinessWorkspace } from "@/components/business/shared/use-business-workspace"
 
 export default function LoginPage() {
   const router = useRouter()
+  const { initialize, reset } = useBusinessWorkspace()
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [error, setError] = useState<string | null>(null)
@@ -25,7 +27,9 @@ export default function LoginPage() {
       return
     }
 
-    // On success, navigate to /console. Middleware will confirm the session.
+    // Refresh shared workspace state for the account that just signed in.
+    reset()
+    await initialize()
     router.push("/console")
   }
 

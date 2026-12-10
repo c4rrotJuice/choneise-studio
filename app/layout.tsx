@@ -1,6 +1,7 @@
 import "@/config/env"
 import "@/styles/globals.css"
 import { organizationJsonLd, websiteJsonLd } from "./metadata"
+import { BusinessWorkspaceProvider } from "@/components/business/shared/use-business-workspace"
 
 export { metadata } from "./metadata"
 
@@ -25,7 +26,7 @@ export default function RootLayout({
             __html: JSON.stringify([organizationJsonLd, websiteJsonLd]),
           }}
         />
-        {children}
+        <BusinessWorkspaceProvider>{children}</BusinessWorkspaceProvider>
       </body>
     </html>
   )

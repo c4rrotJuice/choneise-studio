@@ -3,7 +3,6 @@
 import {
   useCallback,
   useEffect,
-  useMemo,
   useState,
   type ChangeEvent,
   type FormEvent,
@@ -13,7 +12,7 @@ import { Button } from "@/components/ui/Button"
 import { Card } from "@/components/ui/Card"
 import { Heading } from "@/components/typography/Heading"
 import { Text } from "@/components/typography/Text"
-import { createAuthClient } from "@/lib/auth/client"
+import { useBusinessWorkspace } from "@/components/business/shared/use-business-workspace"
 import type { Database } from "@/supabase/types/database"
 import styles from "./client-workspace.module.css"
 
@@ -80,8 +79,7 @@ function localDateTimeValue() {
 }
 
 export function ClientWorkspace() {
-  const supabase = useMemo(() => createAuthClient(), [])
-  const [workspaceId, setWorkspaceId] = useState<string | null>(null)
+  const { supabase, workspaceId, loading: workspaceLoading, error, setError } = useBusinessWorkspace()
   const [clients, setClients] = useState<ClientRow[]>([])
   const [leads, setLeads] = useState<LeadRow[]>([])
   const [selectedClient, setSelectedClient] = useState<ClientRow | null>(null)
@@ -96,9 +94,8 @@ export function ClientWorkspace() {
   const [editingClient, setEditingClient] = useState(false)
   const [showArchived, setShowArchived] = useState(false)
   const [search, setSearch] = useState("")
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(false)
   const [saving, setSaving] = useState(false)
-  const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
 
   const loadClients = useCallback(async (id: string) => {
@@ -147,48 +144,14 @@ export function ClientWorkspace() {
     setInteractions(data ?? [])
   }, [supabase])
 
-  const initialize = useCallback(async () => {
+  useEffect(() => {
+    if (!workspaceId) return
     setLoading(true)
     setError(null)
-
-    try {
-      const { data: authData, error: authError } = await supabase.auth.getUser()
-      if (authError) throw authError
-      if (!authData.user) throw new Error("Sign in to manage client records.")
-
-      const { data: membership, error: membershipError } = await supabase
-        .from("business_workspace_members")
-        .select("workspace_id")
-        .eq("user_id", authData.user.id)
-        .eq("status", "active")
-        .limit(1)
-        .maybeSingle()
-
-      if (membershipError) throw membershipError
-
-      let resolvedWorkspaceId = membership?.workspace_id ?? null
-      if (!resolvedWorkspaceId) {
-        const { data, error: workspaceError } = await supabase.rpc(
-          "business_ensure_workspace",
-          { _workspace_name: "Choneise Studio" },
-        )
-        if (workspaceError) throw workspaceError
-        resolvedWorkspaceId = data
-      }
-
-      if (!resolvedWorkspaceId) throw new Error("Could not open a business workspace.")
-      setWorkspaceId(resolvedWorkspaceId)
-      await Promise.all([loadClients(resolvedWorkspaceId), loadLeads(resolvedWorkspaceId)])
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Could not load clients.")
-    } finally {
-      setLoading(false)
-    }
-  }, [loadClients, loadLeads, supabase])
-
-  useEffect(() => {
-    void initialize()
-  }, [initialize])
+    void Promise.all([loadClients(workspaceId), loadLeads(workspaceId)])
+      .catch((cause: unknown) => setError(cause instanceof Error ? cause.message : "Could not load clients."))
+      .finally(() => setLoading(false))
+  }, [loadClients, loadLeads, setError, workspaceId])
 
   useEffect(() => {
     if (!selectedClient) {
@@ -451,7 +414,7 @@ export function ClientWorkspace() {
       {error && <p className={styles.messageError} role="alert">{error}</p>}
       {notice && <p className={styles.messageNotice} role="status">{notice}</p>}
 
-      {loading ? (
+      {workspaceLoading || loading ? (
         <Card padding="editorial"><Text>Loading client workspace…</Text></Card>
       ) : selectedClient ? (
         <div className={styles.detailLayout}>
