@@ -126,20 +126,27 @@ The inspected upstream package declares `AGPL-3.0-only` and the repository inclu
 - Fixed the authenticated email sender's per-table record lookup so each document type selects only columns that exist on that table. Portal token validation now uses the server-only service-role client after user/workspace permission checks; it returns only a validity result and never exposes token hashes. The existing deny-SELECT policies on proposal, contract and invoice token tables remain intact.
 - Added explicit email actions for proposal, contract, invoice and project links. Team invitation creation now attempts delivery and retains a copyable manual sign-in message when delivery is unavailable. Provider errors are shown to the workspace user while generated client links remain available.
 - Added `functions/api/business/leads.ts` and a public project-enquiry form on the existing home page. The endpoint validates input and origin, uses the Cloudflare client IP with a service-key-keyed digest, and delegates submission to a service-role-only RPC. The additive migration `supabase/migrations/20261210210000_clientra_public_leads.sql` creates private workspace-scoped leads, a five-per-IP-per-24-hour limit, owner notifications, status tracking and an atomic lead-to-client conversion function. The Clients workspace includes the lead inbox and conversion controls.
-- Extended `supabase/types/database.ts` locally for the new lead table and RPCs. This extension is not yet confirmed against live metadata; regenerate types after applying the migration.
+- Extended `supabase/types/database.ts` locally for the new lead table and RPCs; the live-linked regeneration is recorded in the verification section below.
 - Local verification after these changes: `npm run lint` passed; `npm run test:finance` passed all 5 tests; `npm run build` passed and exported the static Next application.
 
 ### Incomplete or needs attention
 
-- Migration `20261210210000_clientra_public_leads.sql` has not been applied to the linked Supabase database. `./scripts/db-agent.sh apply-migration 20261210210000_clientra_public_leads.sql` stopped before connecting because the Supabase CLI reported that no access token was provided. No remote schema change was made. After Supabase CLI access is restored, review/apply this migration, record its migration history, regenerate types from linked metadata and inspect the resulting RLS/grants/functions.
+- The public leads migration `20261210210000` and the overdue reminder migration `20261210214100` are now applied and recorded in the linked database. A subsequent security-hardening migration `20261210214900` is also applied and recorded.
 - Email is not configured or delivery-tested. Cloudflare Pages needs `RESEND_API_KEY`, `EMAIL_FROM_ADDRESS`, `APP_URL` and `SUPABASE_SERVICE_ROLE_KEY`; Supabase Vault needs `business_resend_api_key`, `business_email_from_address` and `business_app_url`. The sender address must be verified with Resend.
-- Scheduled task reminders currently cover tasks due on the current date; overdue task reminder behavior should be decided. Reminder and email provider responses, retries and failure visibility need review.
+- Overdue task reminders are set to repeat every seventh day after the due date. Reminder/provider response, retry and failure visibility still need review.
 - Add focused authorization and portal tests for workspace isolation, token expiry/revocation, comment throttling, financial visibility, storage access, lead intake rate limiting and scheduled job permissions. Verify provider response/retry/failure visibility and production Cloudflare Pages behavior.
-- The working tree contains uncommitted edits and untracked integration files. No integration commit has been created.
+- The current working tree contains the new reminder and privilege-hardening migrations, regenerated live database types, and this audit update. No integration commit has been created.
 
 ### Suggested resume order
 
-1. Restore linked Supabase CLI access, then apply and record the reviewed public-leads migration; regenerate types and inspect live migration history, tables, RLS, grants, functions and storage.
-2. Configure Cloudflare secrets and Supabase Vault values, verify the Resend sender, then test the invitation/document email and scheduled workflows.
-3. Run focused RLS and portal security checks for workspace isolation, token expiry/revocation, comment throttling, financial visibility, private storage, public lead rate limiting and scheduled-job permissions.
-4. Review overdue task reminder behavior, provider retries/failure visibility, then verify the production Cloudflare Pages deployment.
+1. Configure Cloudflare secrets and Supabase Vault values, verify the Resend sender, then test invitation/document email and scheduled workflows.
+2. Run focused RLS and portal security tests for workspace isolation, token expiry/revocation, comment throttling, financial visibility, private storage, public lead rate limiting and scheduled-job permissions.
+3. Review provider retries/failure visibility and verify production Cloudflare Pages behavior.
+
+### Resume verification — 2026-12-10
+
+- `npx supabase projects list` authenticated successfully using the CLI token supplied in `.env.local`. `npx supabase migration fetch --linked --yes` fetched migration SQL without Docker or application-data download; remote copies differed only in blank-line formatting, which was restored locally.
+- Applied and recorded `20261210210000_clientra_public_leads.sql`, `20261210214100_clientra_overdue_task_reminders.sql`, and `20261210214900_public_table_privilege_hardening.sql` with direct `npx supabase db query` plus `npx supabase migration repair`; `db-agent push` was not used. `npx supabase migration list --linked` confirms all local migration versions through `20261210214900` match remote history.
+- Live catalog checks confirmed RLS on every public base table; no remaining `TRUNCATE`, `REFERENCES`, `TRIGGER` or `MAINTAIN` grants for `anon`/`authenticated`; no direct anon grants on CRM relations; public leads deny direct authenticated insert and conversion-link updates while allowing workspace-policy-protected reads/status updates; token portal RPCs remain anon-executable `SECURITY DEFINER` functions with empty search paths. The overdue reminder cron job is installed at 05:05 UTC. Private business document buckets and their workspace-bound storage policies remain intact; existing Choneise portfolio table RLS remains enabled.
+- Regenerated `supabase/types/database.ts` from linked public-schema metadata. `npm run lint`, `npm run test:finance` (5/5 passing), `npm run build`, and `git diff --check` passed; the build exported all integrated `/console` routes and `/portal`.
+- Email delivery remains unconfigured: the required three Vault secrets are absent, and Cloudflare secret presence/sender verification/delivery were not confirmed. Focused behavioral RLS/portal abuse tests and production Cloudflare Pages checks also remain outstanding. No secret values should be committed or added to this audit.
