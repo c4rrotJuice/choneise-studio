@@ -8,24 +8,30 @@
 }
 
 .studio-motion-fade {
-  opacity: var(--studio-reveal-opacity-from);
+  opacity: var(--studio-reveal-opacity-to);
   transition: opacity var(--studio-motion-duration) var(--studio-ease-standard) var(--studio-motion-delay);
-  will-change: opacity;
 }
 
 .studio-motion-reveal {
-  opacity: var(--studio-reveal-opacity-from);
-  transform: translate3d(0, var(--studio-reveal-y), 0);
+  opacity: var(--studio-reveal-opacity-to);
+  transform: none;
   transition:
     opacity var(--studio-motion-duration) var(--studio-ease-enter) var(--studio-motion-delay),
     transform var(--studio-motion-duration) var(--studio-ease-enter) var(--studio-motion-delay);
-  will-change: opacity, transform;
+}
+
+:root[data-motion="enabled"] .studio-motion-fade[data-motion-state="idle"] {
+  opacity: var(--studio-reveal-opacity-from);
+}
+
+:root[data-motion="enabled"] .studio-motion-reveal[data-motion-state="idle"] {
+  opacity: var(--studio-reveal-opacity-from);
+  transform: translate3d(0, var(--studio-reveal-y), 0);
 }
 
 .studio-motion-fade[data-motion-state="entered"],
 .studio-motion-reveal[data-motion-state="entered"] {
   opacity: var(--studio-reveal-opacity-to);
-  will-change: auto;
 }
 
 .studio-motion-reveal[data-motion-state="entered"] {
@@ -40,6 +46,5 @@
     opacity: var(--studio-reveal-opacity-to);
     transform: none;
     transition: none;
-    will-change: auto;
   }
 }

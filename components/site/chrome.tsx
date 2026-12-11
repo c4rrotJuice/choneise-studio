@@ -1,6 +1,7 @@
 import { Logo } from "@/components/Logo";
 import { Container } from "@/components/layout/Container";
 import { SiteNavClient } from "./site-nav";
+import { Reveal } from "@/components/motion";
 import styles from "./chrome.module.css";
 
 type SiteNavProps = { active?: string; overlay?: boolean };
@@ -11,7 +12,7 @@ export function SiteNav(props: SiteNavProps) {
 
 export function SiteFooter() {
   return (
-    <footer className={styles.footer}>
+    <Reveal as="footer" className={styles.footer} duration="reveal">
       <Container>
         <div className={styles.footerGrid}>
           <div className={styles.footerManifesto}>
@@ -26,6 +27,6 @@ export function SiteFooter() {
         </div>
         <div className={styles.footerBottom}><p>© {new Date().getFullYear()} Choneise Studio</p><p>Made with purpose in Uganda.</p></div>
       </Container>
-    </footer>
+    </Reveal>
   );
 }

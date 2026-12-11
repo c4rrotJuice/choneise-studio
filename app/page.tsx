@@ -2,6 +2,7 @@ import { Container } from "@/components/layout/Container";
 import { SiteFooter, SiteNav } from "@/components/site/chrome";
 import { getFeaturedProjects } from "@/lib/content/projects-server";
 import { ProjectEnquiryForm } from "@/components/site/project-enquiry-form";
+import { Reveal, Stagger } from "@/components/motion";
 import { featuredProjects, philosophyPrinciples } from "./site-data";
 import styles from "./page.module.css";
 
@@ -44,18 +45,19 @@ export default async function Home() {
             <span className={styles.heroIndex} aria-hidden="true">01 / 04</span>
           </Container>
         </section>
-        <div className={styles.heroBase}><Container><span>Independent by nature</span><span>Thoughtful by design</span><span>Built for the long term</span></Container></div>
+          <Reveal className={styles.heroBase} duration="slow"><Container><span>Independent by nature</span><span>Thoughtful by design</span><span>Built for the long term</span></Container></Reveal>
       </div>
 
       <Container>
         <section id="work" className={styles.workSection} aria-labelledby="work-title">
-          <div className={styles.sectionHeading}>
+          <Reveal className={styles.sectionHeading} duration="reveal">
             <div><p className={styles.kicker}>Selected work / 01</p><h2 id="work-title">A few things<br />we&apos;ve been making.</h2></div>
             <a className={styles.arrowLink} href="/work">Explore our work <span aria-hidden="true">↗</span></a>
-          </div>
+          </Reveal>
           <div className={styles.projectGrid} data-count={projects.length}>
-            {projects.map((project, index) => (
-              <a className={`${styles.project} ${index === 0 ? styles.projectLarge : ""}`} href={project.href ?? "/products"} key={project.title}>
+            <Stagger interval="fast">
+              {projects.map((project, index) => (
+              <Reveal as="a" duration="reveal" className={`${styles.project} ${index === 0 ? styles.projectLarge : ""}`} href={project.href ?? "/products"} key={project.title}>
                 <span
                   className={`${styles.projectVisual} ${styles[`visual${index % 4}`]}`}
                   aria-hidden={project.image ? undefined : "true"}
@@ -77,8 +79,9 @@ export default async function Home() {
                   )}
                 </span>
                 <span className={styles.projectInfo}><span><span className={styles.projectKind}>{project.kind} <b>·</b> {project.status}</span><strong>{project.title}</strong><span className={styles.projectDescription}>{project.description}</span></span><span className={styles.projectArrow} aria-hidden="true">↗</span></span>
-              </a>
-            ))}
+              </Reveal>
+              ))}
+            </Stagger>
           </div>
           <p className={styles.workFootnote}>Our own products, experiments and selected client work — each clearly marked.</p>
         </section>
@@ -86,33 +89,33 @@ export default async function Home() {
 
       <section id="services" className={styles.servicesBand} aria-labelledby="services-title">
         <Container className={styles.servicesLayout}>
-          <div className={styles.servicesIntro}><p className={styles.kicker}>Capabilities / 02</p><h2 id="services-title">Ideas are easy.<br /><em>Making them useful is the work.</em></h2><p>We partner on carefully chosen projects, bringing product thinking and practical engineering from first conversation through launch and beyond.</p><a className={styles.arrowLink} href="mailto:hello@choneise.com?subject=Project%20enquiry">Discuss a project <span aria-hidden="true">↗</span></a></div>
-          <div className={styles.serviceList}>{services.map((service) => <article className={styles.service} key={service.n}><span>{service.n}</span><h3>{service.title}</h3><p>{service.copy}</p><span aria-hidden="true">↗</span></article>)}</div>
+          <Reveal className={styles.servicesIntro} duration="reveal"><p className={styles.kicker}>Capabilities / 02</p><h2 id="services-title">Ideas are easy.<br /><em>Making them useful is the work.</em></h2><p>We partner on carefully chosen projects, bringing product thinking and practical engineering from first conversation through launch and beyond.</p><a className={styles.arrowLink} href="mailto:hello@choneise.com?subject=Project%20enquiry">Discuss a project <span aria-hidden="true">↗</span></a></Reveal>
+          <div className={styles.serviceList}><Stagger interval="fast">{services.map((service) => <Reveal as="article" duration="reveal" className={styles.service} key={service.n}><span>{service.n}</span><h3>{service.title}</h3><p>{service.copy}</p><span aria-hidden="true">↗</span></Reveal>)}</Stagger></div>
         </Container>
       </section>
 
       <Container>
         <section id="products" className={styles.productsSection} aria-labelledby="products-title">
-          <div className={styles.sectionHeading}><div><p className={styles.kicker}>Independently built / 03</p><h2 id="products-title">Building things<br /><em>of our own.</em></h2></div><p className={styles.sectionAside}>A studio is more than its client work. We make and maintain our own products, and use experiments to find what deserves to grow.</p></div>
-          <div className={styles.productStrip}><div className={styles.productGlyph} aria-hidden="true"><span>✳</span></div><div><p className={styles.projectKind}>Studio products</p><h3>Small tools. Real purpose.</h3><p>Explore the independent products taking shape in the studio.</p></div><a className={styles.arrowLink} href="/products">Discover our products <span aria-hidden="true">↗</span></a></div>
+          <Reveal className={styles.sectionHeading} duration="reveal"><div><p className={styles.kicker}>Independently built / 03</p><h2 id="products-title">Building things<br /><em>of our own.</em></h2></div><p className={styles.sectionAside}>A studio is more than its client work. We make and maintain our own products, and use experiments to find what deserves to grow.</p></Reveal>
+          <Reveal className={styles.productStrip} duration="reveal"><div className={styles.productGlyph} aria-hidden="true"><span>✳</span></div><div><p className={styles.projectKind}>Studio products</p><h3>Small tools. Real purpose.</h3><p>Explore the independent products taking shape in the studio.</p></div><a className={styles.arrowLink} href="/products">Discover our products <span aria-hidden="true">↗</span></a></Reveal>
         </section>
       </Container>
 
       <section className={styles.philosophyBand} aria-labelledby="philosophy-title">
         <Container className={styles.philosophyLayout}>
-          <div className={styles.philosophyHead}><p className={styles.kicker}>Our approach / 04</p><h2 id="philosophy-title">Build things<br /><em>worth existing.</em></h2><p>Good software has a reason to exist. It solves something, makes something easier or creates something genuinely useful. We value thoughtful decisions, practical engineering and products built with room to grow.</p></div>
-          <div className={styles.principles}>{philosophyPrinciples.map((item, index) => <article key={item.title}><span>0{index + 1}</span><div><h3>{index === 0 ? "Purpose over noise" : index === 1 ? "Thoughtful engineering" : "Long-term thinking"}</h3><p>{item.copy}</p></div></article>)}</div>
+          <Reveal className={styles.philosophyHead} duration="reveal"><p className={styles.kicker}>Our approach / 04</p><h2 id="philosophy-title">Build things<br /><em>worth existing.</em></h2><p>Good software has a reason to exist. It solves something, makes something easier or creates something genuinely useful. We value thoughtful decisions, practical engineering and products built with room to grow.</p></Reveal>
+          <div className={styles.principles}><Stagger interval="fast">{philosophyPrinciples.map((item, index) => <Reveal as="article" duration="reveal" key={item.title}><span>0{index + 1}</span><div><h3>{index === 0 ? "Purpose over noise" : index === 1 ? "Thoughtful engineering" : "Long-term thinking"}</h3><p>{item.copy}</p></div></Reveal>)}</Stagger></div>
         </Container>
       </section>
 
       <Container>
-        <section className={styles.aboutSection} aria-labelledby="about-title">
+        <Reveal as="section" className={styles.aboutSection} duration="reveal" aria-labelledby="about-title">
           <p className={styles.kicker}>A small studio, by design</p><div><h2 id="about-title">Independent in spirit.<br /><em>Accountable in practice.</em></h2><p>Choneise is founder-led and works with trusted collaborators when a project calls for it. A small studio means direct conversations, deliberate decisions and care that stays close to the work.</p><a className={styles.arrowLink} href="/about">A little more about us <span aria-hidden="true">↗</span></a></div>
-        </section>
+        </Reveal>
       </Container>
 
       <Container>
-        <section className={styles.contactCta} aria-labelledby="contact-title"><p className={styles.kicker}>Have something in mind?</p><h2 id="contact-title">Let&apos;s make<br /><em>something useful.</em></h2><p>Have a product idea, a business challenge or a system that needs building? Tell us what you&apos;re working on.</p><ProjectEnquiryForm /><p>Prefer email? <a href="mailto:hello@choneise.com?subject=Project%20enquiry">hello@choneise.com</a></p><span className={styles.contactMark} aria-hidden="true">CS.</span></section>
+        <Reveal as="section" className={styles.contactCta} duration="reveal" aria-labelledby="contact-title"><p className={styles.kicker}>Have something in mind?</p><h2 id="contact-title">Let&apos;s make<br /><em>something useful.</em></h2><p>Have a product idea, a business challenge or a system that needs building? Tell us what you&apos;re working on.</p><ProjectEnquiryForm /><p>Prefer email? <a href="mailto:hello@choneise.com?subject=Project%20enquiry">hello@choneise.com</a></p><span className={styles.contactMark} aria-hidden="true">CS.</span></Reveal>
       </Container>
       <SiteFooter />
     </main>

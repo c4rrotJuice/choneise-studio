@@ -19,7 +19,8 @@
 .heroArtwork { inset: 0; margin: 0; position: absolute; z-index: 0; }
 .heroArtwork::after { background: linear-gradient(90deg, rgba(23,27,25,.97) 0%, rgba(23,27,25,.88) 27%, rgba(23,27,25,.52) 54%, rgba(23,27,25,.06) 100%), linear-gradient(0deg, rgba(23,27,25,.72) 0%, transparent 38%); content: ""; inset: 0; pointer-events: none; position: absolute; }
 .heroArtwork picture,.heroArtwork img { display: block; block-size: 100%; inline-size: 100%; }
-.heroArtwork img { object-fit: cover; object-position: center 54%; }
+.heroArtwork img { animation: hero-image-enter 1.4s cubic-bezier(.2,.7,.2,1) both; object-fit: cover; object-position: center 54%; transform-origin: center center; }
+.heroCopy { animation: hero-copy-enter .85s cubic-bezier(.2,.7,.2,1) .08s both; }
 .heroArtwork figcaption { bottom: 1.25rem; color: #e7e3d8; display: flex; font: .66rem var(--studio-font-mono); justify-content: space-between; left: 1.35rem; letter-spacing: .08em; position: absolute; right: 1.35rem; text-transform: uppercase; z-index: 1; }
 .artworkIndex { border: 1px solid rgba(231,227,216,.46); color: #e7e3d8; font: .65rem var(--studio-font-mono); inset-block-start: 1rem; inset-inline-end: 1rem; letter-spacing: .12em; padding: .45rem .6rem; position: absolute; z-index: 1; }
 .heroIndex { bottom: 1.4rem; color: rgba(231,227,216,.65); font: .65rem var(--studio-font-mono); inset-inline-end: 2rem; position: absolute; }
@@ -104,6 +105,12 @@
 .contactCta h2 { font-size: clamp(3.4rem,7.5vw,7rem); }
 .contactCta > p:not(.kicker) { color: var(--studio-color-text-muted); line-height: 1.7; margin: 1.4rem 0 1.8rem; max-inline-size: 32rem; }
 .contactMark { color: color-mix(in srgb, var(--studio-color-accent) 10%, transparent); font: 400 clamp(10rem,28vw,28rem)/.8 var(--studio-font-display); inset-block-end: -1rem; inset-inline-end: 1rem; position: absolute; }
+@keyframes hero-image-enter { from { opacity: .72; transform: scale(1.055); } to { opacity: 1; transform: scale(1); } }
+@keyframes hero-copy-enter { from { opacity: 0; translate: 0 1rem; } to { opacity: 1; translate: 0 0; } }
+@keyframes hero-image-parallax { from { translate: 0 0; } to { translate: 0 4vh; } }
+@supports (animation-timeline: view()) and (animation-range: exit 0% exit 100%) {
+ .heroArtwork img { animation-name: hero-image-enter, hero-image-parallax; animation-duration: 1.4s, 1s; animation-delay: .0s, 0s; animation-timing-function: cubic-bezier(.2,.7,.2,1), linear; animation-fill-mode: both, both; animation-timeline: auto, view(); animation-range: normal, exit 0% exit 100%; }
+}
 @media (max-width: 54rem) {
  .hero { min-block-size: 100svh; }
  .heroInner { padding-block: 8rem 5rem; }
@@ -155,4 +162,4 @@
  .contactCta { margin-inline: -1rem; }
  .heroNote { margin-block-start: 2.25rem; }
 }
-@media (prefers-reduced-motion: reduce) { .page * { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+@media (prefers-reduced-motion: reduce) { .page * { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }.heroArtwork img,.heroCopy { animation: none !important; opacity: 1; transform: none; translate: none; } }

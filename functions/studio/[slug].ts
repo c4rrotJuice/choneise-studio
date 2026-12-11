@@ -198,13 +198,14 @@ function detailHtml(project: ProjectRow, screenshots: AssetRow[]): string {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://choneise.com/studio/${escapeHtml(project.slug)}">
 <link rel="stylesheet" href="/studio-runtime.css">
+<script src="/studio-motion.js" defer></script>
 </head>
 <body class="runtimeSite">
 ${SITE_NAV("/studio")}
 <main>
   <div class="pageShell">
     <div class="pageContainer">
-      <header class="pageHero">
+      <header class="pageHero" data-scroll-reveal>
         <p class="pageKicker">${escapeHtml(statusLabel[project.status] ?? project.status)}${kindLabel}</p>
         <h1 class="pageTitle">${safeTitle}</h1>
         ${project.description ? `<p class="pageCopy">${escapeHtml(project.description)}</p>` : ""}
@@ -212,13 +213,13 @@ ${SITE_NAV("/studio")}
     </div>
   </div>
   <div class="pageContainer">
-    <figure class="projectLeadVisual">
+    <figure class="projectLeadVisual" data-scroll-reveal>
       <img class="projectLeadImage" src="${escapeHtml(leadImage.url)}" alt="${escapeHtml(screenshotAlt(project.title, leadImage, 0))}" fetchpriority="high" loading="eager" decoding="async" />
       <figcaption class="projectImageCaption"><span>Project preview</span><span>01 / ${String(galleryImages.length).padStart(2, "0")}</span></figcaption>
     </figure>
   </div>
   <div class="pageContainer">
-    <section class="pageSection">
+    <section class="pageSection" data-scroll-reveal>
       <div class="pageSplit">
         <div>
           ${project.summary ? `<h2 class="pageSectionTitle">Summary</h2><p class="pageCopy pageSpacer">${escapeHtml(project.summary)}</p>` : ""}
@@ -228,7 +229,7 @@ ${SITE_NAV("/studio")}
         <aside>${asideHtml}</aside>
       </div>
     </section>
-    <section class="pageSection pageGallerySection" aria-labelledby="project-gallery-title">
+    <section class="pageSection pageGallerySection" aria-labelledby="project-gallery-title" data-scroll-reveal>
       <header class="pageSectionHeader">
         <p class="pageKicker">Selected views</p>
         <h2 id="project-gallery-title" class="pageSectionTitle">Inside the work</h2>
@@ -236,7 +237,7 @@ ${SITE_NAV("/studio")}
       <div class="galleryGrid" data-count="${supportingImages.length}">
         ${supportingImages.map((asset, index) => {
           const imageIndex = index + 1;
-          return `<figure class="galleryItem"><img class="galleryImage" src="${escapeHtml(asset.url)}" alt="${escapeHtml(screenshotAlt(project.title, asset, imageIndex))}" loading="lazy" decoding="async" /><figcaption class="galleryCaption"><span>Project view</span><span>${String(imageIndex + 1).padStart(2, "0")} / ${String(galleryImages.length).padStart(2, "0")}</span></figcaption></figure>`;
+          return `<figure class="galleryItem" data-scroll-reveal><img class="galleryImage" src="${escapeHtml(asset.url)}" alt="${escapeHtml(screenshotAlt(project.title, asset, imageIndex))}" loading="lazy" decoding="async" /><figcaption class="galleryCaption"><span>Project view</span><span>${String(imageIndex + 1).padStart(2, "0")} / ${String(galleryImages.length).padStart(2, "0")}</span></figcaption></figure>`;
         }).join("")}
       </div>
     </section>

@@ -11,11 +11,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try { const theme = localStorage.getItem("choneise-theme"); if (theme === "light") document.documentElement.dataset.theme = "light"; } catch {}`,
+            __html: `try { const root = document.documentElement; const theme = localStorage.getItem("choneise-theme"); if (theme === "light") root.dataset.theme = "light"; if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) root.dataset.motion = "enabled"; } catch {}`,
           }}
         />
       </head>
