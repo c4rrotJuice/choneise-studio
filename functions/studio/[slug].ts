@@ -204,6 +204,10 @@ function detailHtml(project: ProjectRow, screenshots: AssetRow[]): string {
 ${SITE_NAV("/studio")}
 <main>
   <div class="pageShell">
+    <figure class="pageHeroArtwork" data-scroll-reveal>
+      <img class="pageHeroImage" src="${escapeHtml(leadImage.url)}" alt="${escapeHtml(screenshotAlt(project.title, leadImage, 0))}" fetchpriority="high" loading="eager" decoding="async" />
+      <figcaption class="projectImageCaption"><span>Project preview</span><span>01 / ${String(galleryImages.length).padStart(2, "0")}</span></figcaption>
+    </figure>
     <div class="pageContainer">
       <header class="pageHero" data-scroll-reveal>
         <p class="pageKicker">${escapeHtml(statusLabel[project.status] ?? project.status)}${kindLabel}</p>
@@ -211,12 +215,6 @@ ${SITE_NAV("/studio")}
         ${project.description ? `<p class="pageCopy">${escapeHtml(project.description)}</p>` : ""}
       </header>
     </div>
-  </div>
-  <div class="pageContainer">
-    <figure class="projectLeadVisual" data-scroll-reveal>
-      <img class="projectLeadImage" src="${escapeHtml(leadImage.url)}" alt="${escapeHtml(screenshotAlt(project.title, leadImage, 0))}" fetchpriority="high" loading="eager" decoding="async" />
-      <figcaption class="projectImageCaption"><span>Project preview</span><span>01 / ${String(galleryImages.length).padStart(2, "0")}</span></figcaption>
-    </figure>
   </div>
   <div class="pageContainer">
     <section class="pageSection" data-scroll-reveal>

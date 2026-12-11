@@ -20,7 +20,7 @@
 
   targets.forEach((target, index) => {
     target.classList.add("motion-pending");
-    target.style.setProperty("--runtime-motion-delay", `${(index % 4) * 65}ms`);
+    target.style.setProperty("--runtime-motion-delay", `${(index % 4) * 140}ms`);
     observer.observe(target);
   });
 })();

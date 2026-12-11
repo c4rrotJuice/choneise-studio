@@ -55,7 +55,7 @@ export default async function Home() {
             <a className={styles.arrowLink} href="/work">Explore our work <span aria-hidden="true">↗</span></a>
           </Reveal>
           <div className={styles.projectGrid} data-count={projects.length}>
-            <Stagger interval="fast">
+            <Stagger interval="base">
               {projects.map((project, index) => (
               <Reveal as="a" duration="reveal" className={`${styles.project} ${index === 0 ? styles.projectLarge : ""}`} href={project.href ?? "/products"} key={project.title}>
                 <span
@@ -90,7 +90,7 @@ export default async function Home() {
       <section id="services" className={styles.servicesBand} aria-labelledby="services-title">
         <Container className={styles.servicesLayout}>
           <Reveal className={styles.servicesIntro} duration="reveal"><p className={styles.kicker}>Capabilities / 02</p><h2 id="services-title">Ideas are easy.<br /><em>Making them useful is the work.</em></h2><p>We partner on carefully chosen projects, bringing product thinking and practical engineering from first conversation through launch and beyond.</p><a className={styles.arrowLink} href="mailto:hello@choneise.com?subject=Project%20enquiry">Discuss a project <span aria-hidden="true">↗</span></a></Reveal>
-          <div className={styles.serviceList}><Stagger interval="fast">{services.map((service) => <Reveal as="article" duration="reveal" className={styles.service} key={service.n}><span>{service.n}</span><h3>{service.title}</h3><p>{service.copy}</p><span aria-hidden="true">↗</span></Reveal>)}</Stagger></div>
+          <div className={styles.serviceList}><Stagger interval="base">{services.map((service) => <Reveal as="article" duration="reveal" className={styles.service} key={service.n}><span>{service.n}</span><h3>{service.title}</h3><p>{service.copy}</p><span aria-hidden="true">↗</span></Reveal>)}</Stagger></div>
         </Container>
       </section>
 
@@ -104,7 +104,7 @@ export default async function Home() {
       <section className={styles.philosophyBand} aria-labelledby="philosophy-title">
         <Container className={styles.philosophyLayout}>
           <Reveal className={styles.philosophyHead} duration="reveal"><p className={styles.kicker}>Our approach / 04</p><h2 id="philosophy-title">Build things<br /><em>worth existing.</em></h2><p>Good software has a reason to exist. It solves something, makes something easier or creates something genuinely useful. We value thoughtful decisions, practical engineering and products built with room to grow.</p></Reveal>
-          <div className={styles.principles}><Stagger interval="fast">{philosophyPrinciples.map((item, index) => <Reveal as="article" duration="reveal" key={item.title}><span>0{index + 1}</span><div><h3>{index === 0 ? "Purpose over noise" : index === 1 ? "Thoughtful engineering" : "Long-term thinking"}</h3><p>{item.copy}</p></div></Reveal>)}</Stagger></div>
+          <div className={styles.principles}><Stagger interval="base">{philosophyPrinciples.map((item, index) => <Reveal as="article" duration="reveal" key={item.title}><span>0{index + 1}</span><div><h3>{index === 0 ? "Purpose over noise" : index === 1 ? "Thoughtful engineering" : "Long-term thinking"}</h3><p>{item.copy}</p></div></Reveal>)}</Stagger></div>
         </Container>
       </section>
 

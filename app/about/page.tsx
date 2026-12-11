@@ -68,7 +68,7 @@ export default function AboutPage() {
             </h2>
           </Reveal>
           <div className={styles.grid}>
-            <Stagger interval="fast">
+            <Stagger interval="base">
               {philosophyPrinciples.map((principle) => (
                 <Reveal as="article" className={styles.card} duration="reveal" key={principle.title}>
                   <h3 className={styles.cardTitle}>{principle.title}</h3>

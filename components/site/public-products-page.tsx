@@ -49,7 +49,7 @@ export async function PublicProjectListing({
           </Reveal>
           {projects.length ? (
             <div className={styles.publicProjectGrid} data-count={projects.length}>
-              <Stagger interval="fast">
+              <Stagger interval="base">
                 {projects.map((project) => (
                   <Reveal as="a" duration="reveal" className={styles.publicProjectCard} href={`/studio/${project.slug}`} key={project.slug}>
                     <div className={styles.projectCardVisual}>

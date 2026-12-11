@@ -23,10 +23,11 @@
 
 .publicProjectGrid { display: grid; gap: clamp(1.25rem,2.2vw,2rem); grid-template-columns: repeat(12,minmax(0,1fr)); }
 .publicProjectCard { color: inherit; display: grid; gap: 1rem; grid-column: span 6; min-inline-size: 0; text-decoration: none; }
-.projectCardVisual { aspect-ratio: 1.5; background: var(--studio-color-bg-subtle); display: block; min-block-size: 0; overflow: hidden; position: relative; }
-.projectCardVisual::after { background: linear-gradient(0deg,rgba(15,18,16,.45),transparent 38%); content: ""; inset: 0; pointer-events: none; position: absolute; }
-.projectCardImage { block-size: 100%; display: block; inline-size: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
-.publicProjectCard:hover .projectCardImage { transform: scale(1.025); }
+.projectCardVisual { aspect-ratio: 1.5; background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--studio-color-bg-panel) 84%, var(--studio-color-accent) 16%), var(--studio-color-bg-subtle) 76%); display: block; min-block-size: 0; overflow: hidden; position: relative; }
+.projectCardVisual::before { border: 1px solid var(--studio-color-border); content: ""; inset: .7rem; pointer-events: none; position: absolute; z-index: 1; }
+.projectCardVisual::after { background: linear-gradient(0deg,rgba(15,18,16,.42),transparent 38%); content: ""; inset: 0; pointer-events: none; position: absolute; z-index: 2; }
+.projectCardImage { block-size: 100%; display: block; inline-size: 100%; object-fit: contain; padding: clamp(.75rem,1.6vw,1.5rem); position: relative; transition: filter .35s cubic-bezier(.2,.7,.2,1); z-index: 1; }
+.publicProjectCard:hover .projectCardImage { filter: brightness(1.06); }
 .publicProjectCard:focus-visible { outline: 2px solid var(--studio-color-focus); outline-offset: 5px; }
 .projectCardVisualLabel,.projectCardVisualIndex { color: #f1eee5; font: .63rem var(--studio-font-mono); inset-block-end: 1rem; letter-spacing: .1em; position: absolute; text-transform: uppercase; z-index: 1; }
 .projectCardVisualLabel { inset-inline-start: 1rem; }

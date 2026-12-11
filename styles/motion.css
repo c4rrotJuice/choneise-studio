@@ -1,10 +1,11 @@
 :root {
   --studio-reveal-opacity-from: 0;
   --studio-reveal-opacity-to: 1;
-  --studio-reveal-y: 0.5rem;
+  --studio-reveal-y: 0.75rem;
   --studio-motion-delay: 0ms;
   --studio-motion-duration: var(--studio-duration-base);
   --studio-motion-stagger-step: var(--studio-duration-instant);
+  --studio-motion-ease-enter: cubic-bezier(.4, 0, .2, 1);
 }
 
 .studio-motion-fade {
@@ -16,8 +17,8 @@
   opacity: var(--studio-reveal-opacity-to);
   transform: none;
   transition:
-    opacity var(--studio-motion-duration) var(--studio-ease-enter) var(--studio-motion-delay),
-    transform var(--studio-motion-duration) var(--studio-ease-enter) var(--studio-motion-delay);
+    opacity var(--studio-motion-duration) var(--studio-motion-ease-enter) var(--studio-motion-delay),
+    transform var(--studio-motion-duration) var(--studio-motion-ease-enter) var(--studio-motion-delay);
 }
 
 :root[data-motion="enabled"] .studio-motion-fade[data-motion-state="idle"] {

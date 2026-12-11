@@ -91,8 +91,8 @@
   --studio-duration-instant: 80ms;
   --studio-duration-fast: 160ms;
   --studio-duration-base: 240ms;
-  --studio-duration-slow: 420ms;
-  --studio-duration-reveal: 700ms;
+  --studio-duration-slow: 600ms;
+  --studio-duration-reveal: 1000ms;
   --studio-ease-standard: cubic-bezier(.2, 0, 0, 1);
   --studio-ease-enter: cubic-bezier(.16, 1, .3, 1);
   --studio-ease-exit: cubic-bezier(.7, 0, .84, 0);

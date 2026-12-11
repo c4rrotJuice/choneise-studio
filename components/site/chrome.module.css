@@ -1,4 +1,4 @@
-.header { animation: site-header-enter .6s cubic-bezier(.2,.7,.2,1) both; background: color-mix(in srgb, var(--studio-color-bg) 92%, transparent); border-block-end: 1px solid var(--studio-color-border); inset-block-start: 0; position: sticky; z-index: var(--studio-layer-nav); backdrop-filter: blur(12px); }
+.header { animation: site-header-enter .85s cubic-bezier(.4,0,.2,1) both; background: color-mix(in srgb, var(--studio-color-bg) 92%, transparent); border-block-end: 1px solid var(--studio-color-border); inset-block-start: 0; position: sticky; z-index: var(--studio-layer-nav); backdrop-filter: blur(12px); }
 .headerOverlay { background: transparent; border-block-end-color: transparent; inset-inline: 0; position: absolute; transition: background-color .2s ease, border-color .2s ease, backdrop-filter .2s ease; }
 .headerOverlay .wordmark,.headerOverlay .navLink,.headerOverlay .navLinkActive,.headerOverlay .themeToggle { color: #e7e3d8; }
 .headerOverlay .wordmark { color: #e7e3d8 !important; }
