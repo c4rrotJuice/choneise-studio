@@ -262,6 +262,15 @@ export function ProjectForm({ project, onSaved }: ProjectFormProps) {
   const handleSubmit = useCallback(
     async (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault();
+
+      if (isPublic && !screenshotsLoading && screenshots.length < 2) {
+        setFieldErrors({
+          screenshots: ["At least 2 screenshots are required while a project is public."],
+        });
+        setSaveState("error");
+        return;
+      }
+
       setSaveState("saving");
       setFieldErrors({});
 
@@ -286,7 +295,7 @@ export function ProjectForm({ project, onSaved }: ProjectFormProps) {
         setFieldErrors((result as ApiError).errors ?? {});
       }
     },
-    [buildPayload, isEditing, project, onSaved],
+    [buildPayload, isEditing, project, onSaved, isPublic, screenshots.length, screenshotsLoading],
   );
 
   // ── Validation helpers ──

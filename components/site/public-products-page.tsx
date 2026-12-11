@@ -47,15 +47,35 @@ export async function PublicProjectListing({
             <h2 id="studio-projects-title" className={styles.sectionTitle}>{sectionTitle}</h2>
           </div>
           {projects.length ? (
-            <div className={styles.grid}>
+            <div className={styles.publicProjectGrid} data-count={projects.length}>
               {projects.map((project) => (
-                <a className={styles.card} href={`/studio/${project.slug}`} key={project.slug}>
-                  <p className={styles.meta}>{project.kind || "Project"} · {project.status}</p>
-                  <h3 className={styles.cardTitle}>{project.title}</h3>
-                  <p className={styles.cardCopy}>
-                    {project.summary || project.description || "A project from Choneise Studio."}
-                  </p>
-                  {project.version && <span className={styles.meta}>{project.version}</span>}
+                <a className={styles.publicProjectCard} href={`/studio/${project.slug}`} key={project.slug}>
+                  <div className={styles.projectCardVisual}>
+                    <img
+                      className={styles.projectCardImage}
+                      src={project.screenshots[0].src}
+                      alt={project.screenshots[0].alt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span className={styles.projectCardVisualLabel} aria-hidden="true">
+                      {project.kind || "Project"}
+                    </span>
+                    <span className={styles.projectCardVisualIndex} aria-hidden="true">
+                      01 / {String(project.screenshots.length).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <div className={styles.publicProjectBody}>
+                    <div className={styles.publicProjectHeading}>
+                      <p className={styles.cardKicker}>{project.kind || "Project"} · {project.status}</p>
+                      {project.version && <span className={styles.publicProjectVersion}>{project.version}</span>}
+                    </div>
+                    <h3 className={styles.cardTitle}>{project.title}</h3>
+                    <p className={styles.cardCopy}>
+                      {project.summary || project.description || "A project from Choneise Studio."}
+                    </p>
+                    <span className={styles.projectCardLink}>View project <span aria-hidden="true">↗</span></span>
+                  </div>
                 </a>
               ))}
             </div>

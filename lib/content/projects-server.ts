@@ -2,6 +2,55 @@ import { createClient } from "@/lib/supabase/server";
 import type { ProjectCardProps } from "@/components/project/project-card";
 import type { PortfolioCategory } from "@/lib/api/projects";
 
+type PublicProjectImage = NonNullable<ProjectCardProps["image"]>;
+
+type ProjectImageOwner = { id: string; title: string };
+
+/** Fetch a small set of real project screenshots for public portfolio views. */
+async function getProjectImages(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  projects: readonly ProjectImageOwner[],
+): Promise<Map<string, PublicProjectImage[]>> {
+  const imagesByProject = new Map<string, PublicProjectImage[]>();
+  if (projects.length === 0) return imagesByProject;
+
+  const titleById = new Map(projects.map((project) => [project.id, project.title]));
+  const { data, error } = await supabase
+    .from("assets")
+    .select("project_id, url, meta")
+    .in("project_id", projects.map((project) => project.id))
+    .eq("type", "image")
+    .order("created_at", { ascending: true });
+
+  if (error || !data) {
+    console.warn("getProjectImages: asset query failed", error?.message);
+    return imagesByProject;
+  }
+
+  for (const asset of data) {
+    if (!asset.project_id) continue;
+
+    const projectImages = imagesByProject.get(asset.project_id) ?? [];
+    if (projectImages.length >= 4) continue;
+
+    const metadata =
+      asset.meta && typeof asset.meta === "object" && !Array.isArray(asset.meta)
+        ? (asset.meta as Record<string, unknown>)
+        : {};
+    const explicitAlt = typeof metadata.alt === "string" ? metadata.alt.trim() : "";
+    const fileName = typeof metadata.file_name === "string" ? metadata.file_name.trim() : "";
+    const projectTitle = titleById.get(asset.project_id) ?? "Project";
+
+    projectImages.push({
+      src: asset.url,
+      alt: explicitAlt || (fileName ? `${projectTitle}: ${fileName}` : `${projectTitle} project view ${projectImages.length + 1}`),
+    });
+    imagesByProject.set(asset.project_id, projectImages);
+  }
+
+  return imagesByProject;
+}
+
 /**
  * Public project cards link to the matching detail route under /studio.
  */
@@ -20,7 +69,7 @@ export async function getFeaturedProjects(): Promise<ProjectCardProps[]> {
 
     const { data, error } = await supabase
       .from("projects")
-      .select("slug, title, description, status, kind, version")
+      .select("id, slug, title, description, status, kind, version")
       .eq("public", true)
       .in("status", ["Live", "Building", "Experiment", "Dormant"])
       .order("created_at", { ascending: false });
@@ -33,14 +82,22 @@ export async function getFeaturedProjects(): Promise<ProjectCardProps[]> {
       return [];
     }
 
-    return data.map((row) => ({
-      description: row.description ?? "",
-      href: projectHref(row.slug),
-      kind: row.kind ?? "",
-      status: row.status as ProjectCardProps["status"],
-      title: row.title,
-      version: row.version ?? "",
-    }));
+    const imagesByProject = await getProjectImages(supabase, data);
+
+    return data.flatMap((row) => {
+      const screenshots = imagesByProject.get(row.id) ?? [];
+      if (screenshots.length < 2) return [];
+
+      return [{
+        description: row.description ?? "",
+        href: projectHref(row.slug),
+        image: screenshots[0],
+        kind: row.kind ?? "",
+        status: row.status as ProjectCardProps["status"],
+        title: row.title,
+        version: row.version ?? "",
+      }];
+    });
   } catch (err) {
     console.warn("getFeaturedProjects: unexpected error", err);
     return [];
@@ -52,6 +109,7 @@ export async function getFeaturedProjects(): Promise<ProjectCardProps[]> {
 // ---------------------------------------------------------------------------
 
 export type PublishedProject = {
+  id: string;
   slug: string;
   title: string;
   description: string | null;
@@ -62,6 +120,7 @@ export type PublishedProject = {
   summary: string | null;
   hosting_stack: Record<string, unknown> | null;
   tech_stack: unknown[] | null;
+  screenshots: PublicProjectImage[];
 };
 
 /**
@@ -79,7 +138,7 @@ export async function getPublishedProjects(
     const { data, error } = await supabase
       .from("projects")
       .select(
-        "slug, title, description, status, kind, portfolio_category, version, summary, hosting_stack, tech_stack",
+        "id, slug, title, description, status, kind, portfolio_category, version, summary, hosting_stack, tech_stack",
       )
       .eq("public", true)
       .eq("portfolio_category", portfolioCategory)
@@ -93,7 +152,14 @@ export async function getPublishedProjects(
       return [];
     }
 
-    return data as PublishedProject[];
+    const imagesByProject = await getProjectImages(supabase, data);
+
+    return data.flatMap((row) => {
+      const screenshots = imagesByProject.get(row.id) ?? [];
+      if (screenshots.length < 2) return [];
+
+      return [{ ...row, screenshots } as PublishedProject];
+    });
   } catch (err) {
     console.warn("getPublishedProjects: unexpected error", err);
     return [];

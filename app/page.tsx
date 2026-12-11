@@ -56,10 +56,25 @@ export default async function Home() {
           <div className={styles.projectGrid} data-count={projects.length}>
             {projects.map((project, index) => (
               <a className={`${styles.project} ${index === 0 ? styles.projectLarge : ""}`} href={project.href ?? "/products"} key={project.title}>
-                <span className={`${styles.projectVisual} ${styles[`visual${index % 4}`]}`} aria-hidden="true">
-                  <span className={styles.visualMark}>{index === 0 ? "01" : `0${index + 1}`}</span>
-                  <span className={styles.visualLines}><i /><i /><i /></span>
-                  <span className={styles.visualStamp}>{project.kind}</span>
+                <span
+                  className={`${styles.projectVisual} ${styles[`visual${index % 4}`]}`}
+                  aria-hidden={project.image ? undefined : "true"}
+                >
+                  {project.image ? (
+                    <img
+                      className={styles.projectImage}
+                      src={project.image.src}
+                      alt={project.image.alt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <>
+                      <span className={styles.visualMark}>{index === 0 ? "01" : `0${index + 1}`}</span>
+                      <span className={styles.visualLines}><i /><i /><i /></span>
+                      <span className={styles.visualStamp}>{project.kind}</span>
+                    </>
+                  )}
                 </span>
                 <span className={styles.projectInfo}><span><span className={styles.projectKind}>{project.kind} <b>·</b> {project.status}</span><strong>{project.title}</strong><span className={styles.projectDescription}>{project.description}</span></span><span className={styles.projectArrow} aria-hidden="true">↗</span></span>
               </a>

@@ -50,7 +50,9 @@
 .projectGrid[data-count="1"] { grid-template-rows: clamp(20rem,30vw,28rem); }
 .projectGrid[data-count="1"] .project:nth-child(1) { grid-column: 1 / 13; grid-row: 1; }
 .projectVisual { align-items: center; aspect-ratio: auto; background: var(--studio-color-bg-panel); display: flex; height: 100%; justify-content: center; overflow: hidden; position: relative; }
-.projectVisual::after { background: linear-gradient(0deg, rgba(17,20,18,.96) 0%, rgba(17,20,18,.82) 26%, rgba(17,20,18,.22) 72%, rgba(17,20,18,.04) 100%); content: ""; inset: 0; pointer-events: none; position: absolute; z-index: 1; }
+.projectVisual::after { background: linear-gradient(0deg, rgba(17,20,18,.86) 0%, rgba(17,20,18,.64) 26%, rgba(17,20,18,.18) 72%, rgba(17,20,18,.02) 100%); content: ""; inset: 0; pointer-events: none; position: absolute; z-index: 1; }
+.projectImage { block-size: 100%; display: block; inline-size: 100%; object-fit: cover; position: absolute; inset: 0; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.project:hover .projectImage { transform: scale(1.025); }
 .projectLarge .projectVisual { aspect-ratio: auto; }
 .visual0 { background: #3a4038; }.visual1 { background: #43352d; }.visual2 { background: #303833; }.visual3 { background: #34342d; }
 .visualMark { color: rgba(231,227,216,.74); font: 400 clamp(4rem, 12vw, 10rem)/1 var(--studio-font-display); letter-spacing: -.06em; position: relative; transition: transform .35s ease; z-index: 1; }

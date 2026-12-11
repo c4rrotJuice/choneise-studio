@@ -23,6 +23,7 @@ interface AssetRow {
   id: string;
   url: string;
   type: string;
+  meta: Record<string, unknown> | null;
 }
 
 interface Env {
@@ -96,6 +97,32 @@ const SITE_FOOTER = `
 // Detail page
 // ---------------------------------------------------------------------------
 
+function escapeHtml(value: string): string {
+  const entities: Record<string, string> = {
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  };
+  return value.replace(/[&<>"']/g, (character) => entities[character]);
+}
+
+function safeHttpUrl(value: string): string | null {
+  try {
+    const url = new URL(value);
+    return url.protocol === "http:" || url.protocol === "https:" ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+function screenshotAlt(projectTitle: string, asset: AssetRow, index: number): string {
+  const explicitAlt = typeof asset.meta?.alt === "string" ? asset.meta.alt.trim() : "";
+  const fileName = typeof asset.meta?.file_name === "string" ? asset.meta.file_name.trim() : "";
+  return explicitAlt || (fileName ? `${projectTitle}: ${fileName}` : `${projectTitle} project view ${index + 1}`);
+}
+
 function detailHtml(project: ProjectRow, screenshots: AssetRow[]): string {
   const statusLabel: Record<string, string> = {
     published: "Published",
@@ -107,7 +134,11 @@ function detailHtml(project: ProjectRow, screenshots: AssetRow[]): string {
     archived: "Archived",
   };
 
-  const kindLabel = project.kind ? ` \u00b7 ${project.kind}` : "";
+  const kindLabel = project.kind ? ` · ${escapeHtml(project.kind)}` : "";
+  const safeTitle = escapeHtml(project.title);
+  const galleryImages = screenshots.slice(0, 4);
+  const leadImage = galleryImages[0];
+  const supportingImages = galleryImages.slice(1);
 
   const hostingEntries: Array<[string, string]> =
     project.hosting_stack &&
@@ -126,44 +157,46 @@ function detailHtml(project: ProjectRow, screenshots: AssetRow[]): string {
 
   const asideHtml = [
     project.version
-      ? `<div class="pageAsideBlock"><p class="pageMetaLabel">Version</p><p class="pageMetaValue">${project.version}</p></div>`
+      ? `<div class="pageAsideBlock"><p class="pageMetaLabel">Version</p><p class="pageMetaValue">${escapeHtml(project.version)}</p></div>`
       : "",
     hostingEntries.length > 0
       ? `<div class="pageAsideBlock"><p class="pageMetaLabel">Hosting</p><ul class="pageList">${hostingEntries
           .map(
             ([key, value]) =>
-              `<li><span style="color:rgba(170,166,154,0.6)">${key}: </span>${
-                value.startsWith("http")
-                  ? `<a href="${value}" target="_blank" rel="noopener noreferrer">${value}</a>`
-                  : `<span style="color:rgba(245,245,243,0.72)">${value}</span>`
+              `<li><span class="pageMetaKey">${escapeHtml(key)}: </span>${
+                safeHttpUrl(value)
+                  ? `<a href="${escapeHtml(safeHttpUrl(value) as string)}" target="_blank" rel="noopener noreferrer">${escapeHtml(value)}</a>`
+                  : `<span class="pageMetaValue">${escapeHtml(value)}</span>`
               }</li>`,
           )
           .join("")}</ul></div>`
       : "",
     techItems.length > 0
       ? `<div class="pageAsideBlock"><p class="pageMetaLabel">Tech Stack</p><ul class="pageList">${techItems
-          .map((item) => `<li>${item}</li>`)
+          .map((item) => `<li>${escapeHtml(item)}</li>`)
           .join("")}</ul></div>`
       : "",
   ]
     .filter(Boolean)
     .join("");
 
-  const description = project.description ?? project.summary ?? "";
+  const description = escapeHtml(project.description ?? project.summary ?? "");
 
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${project.title} | Choneise Studio</title>
+<title>${safeTitle} | Choneise Studio</title>
 <meta name="description" content="${description}">
-<meta property="og:title" content="${project.title} | Choneise Studio">
+<meta property="og:title" content="${safeTitle} | Choneise Studio">
 <meta property="og:description" content="${description}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://choneise.com/studio/${project.slug}">
-<meta property="og:image" content="https://choneise.com/og.png">
-<link rel="canonical" href="https://choneise.com/studio/${project.slug}">
+<meta property="og:url" content="https://choneise.com/studio/${escapeHtml(project.slug)}">
+<meta property="og:image" content="${escapeHtml(leadImage.url)}">
+<meta property="og:image:alt" content="${escapeHtml(screenshotAlt(project.title, leadImage, 0))}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://choneise.com/studio/${escapeHtml(project.slug)}">
 <link rel="stylesheet" href="/studio-runtime.css">
 </head>
 <body class="runtimeSite">
@@ -172,21 +205,39 @@ ${SITE_NAV("/studio")}
   <div class="pageShell">
     <div class="pageContainer">
       <header class="pageHero">
-        <p class="pageKicker">${statusLabel[project.status] ?? project.status}${kindLabel}</p>
-        <h1 class="pageTitle">${project.title}</h1>
-        ${project.description ? `<p class="pageCopy">${project.description}</p>` : ""}
+        <p class="pageKicker">${escapeHtml(statusLabel[project.status] ?? project.status)}${kindLabel}</p>
+        <h1 class="pageTitle">${safeTitle}</h1>
+        ${project.description ? `<p class="pageCopy">${escapeHtml(project.description)}</p>` : ""}
       </header>
     </div>
+  </div>
+  <div class="pageContainer">
+    <figure class="projectLeadVisual">
+      <img class="projectLeadImage" src="${escapeHtml(leadImage.url)}" alt="${escapeHtml(screenshotAlt(project.title, leadImage, 0))}" fetchpriority="high" loading="eager" decoding="async" />
+      <figcaption class="projectImageCaption"><span>Project preview</span><span>01 / ${String(galleryImages.length).padStart(2, "0")}</span></figcaption>
+    </figure>
   </div>
   <div class="pageContainer">
     <section class="pageSection">
       <div class="pageSplit">
         <div>
-          ${project.summary ? `<h2 class="pageSectionTitle">Summary</h2><p class="pageCopy pageSpacer">${project.summary}</p>` : ""}
-          ${project.body ? `<h2 class="pageSectionTitle pageSpacerLg">Details</h2><p class="pageCopy pageSpacer pagePreWrap">${project.body}</p>` : ""}
-          ${project.updates_future_plans ? `<h2 class="pageSectionTitle pageSpacerLg">Updates &amp; Future Plans</h2><p class="pageCopy pageSpacer pagePreWrap">${project.updates_future_plans}</p>` : ""}
+          ${project.summary ? `<h2 class="pageSectionTitle">Summary</h2><p class="pageCopy pageSpacer">${escapeHtml(project.summary)}</p>` : ""}
+          ${project.body ? `<h2 class="pageSectionTitle pageSpacerLg">Details</h2><p class="pageCopy pageSpacer pagePreWrap">${escapeHtml(project.body)}</p>` : ""}
+          ${project.updates_future_plans ? `<h2 class="pageSectionTitle pageSpacerLg">Updates &amp; Future Plans</h2><p class="pageCopy pageSpacer pagePreWrap">${escapeHtml(project.updates_future_plans)}</p>` : ""}
         </div>
-        <aside>${asideHtml}${screenshots.length > 0 ? `<div class="pageAsideBlock"><p class="pageMetaLabel">Screenshots</p><div class="galleryGrid">${screenshots.map((s) => `<a href="${s.url}" target="_blank" rel="noopener noreferrer"><img class="galleryImage" src="${s.url}" alt="Screenshot" loading="lazy" /></a>`).join("")}</div></div>` : ""}</aside>
+        <aside>${asideHtml}</aside>
+      </div>
+    </section>
+    <section class="pageSection pageGallerySection" aria-labelledby="project-gallery-title">
+      <header class="pageSectionHeader">
+        <p class="pageKicker">Selected views</p>
+        <h2 id="project-gallery-title" class="pageSectionTitle">Inside the work</h2>
+      </header>
+      <div class="galleryGrid" data-count="${supportingImages.length}">
+        ${supportingImages.map((asset, index) => {
+          const imageIndex = index + 1;
+          return `<figure class="galleryItem"><img class="galleryImage" src="${escapeHtml(asset.url)}" alt="${escapeHtml(screenshotAlt(project.title, asset, imageIndex))}" loading="lazy" decoding="async" /><figcaption class="galleryCaption"><span>Project view</span><span>${String(imageIndex + 1).padStart(2, "0")} / ${String(galleryImages.length).padStart(2, "0")}</span></figcaption></figure>`;
+        }).join("")}
       </div>
     </section>
   </div>
@@ -266,13 +317,25 @@ export async function onRequestGet(context: {
     try {
       const { data: assets } = await admin
         .from("assets")
-        .select("id, url, type")
+        .select("id, url, type, meta")
         .eq("project_id", project.id)
         .eq("type", "image")
-        .order("created_at", { ascending: true });
-      if (assets) screenshots = assets as AssetRow[];
+        .order("created_at", { ascending: true })
+        .limit(4);
+      if (assets) {
+        screenshots = (assets as AssetRow[])
+          .filter((asset) => safeHttpUrl(asset.url) !== null)
+          .slice(0, 4);
+      }
     } catch {
-      // Screenshots are optional — don't fail the page
+      // The public page below requires at least two usable screenshots.
+    }
+
+    if (screenshots.length < 2) {
+      return new Response(notFoundHtml(slug), {
+        status: 404,
+        headers: { "Content-Type": "text/html; charset=utf-8" },
+      });
     }
 
     return new Response(detailHtml(project, screenshots), {

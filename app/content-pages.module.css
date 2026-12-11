@@ -20,3 +20,44 @@
 .emptyCopy { color: var(--studio-color-text-muted); font-size: .9rem; line-height: 1.7; margin: 0; max-inline-size: 28rem; }
 @media(max-width: 52rem) { .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }.split { grid-template-columns: 1fr; } }
 @media(max-width: 38rem) { .grid,.projectGrid { grid-template-columns: 1fr; }.hero { padding-block: 4rem; }.card { min-block-size: 0; } }
+
+.publicProjectGrid { display: grid; gap: clamp(1.25rem,2.2vw,2rem); grid-template-columns: repeat(12,minmax(0,1fr)); }
+.publicProjectCard { color: inherit; display: grid; gap: 1rem; grid-column: span 6; min-inline-size: 0; text-decoration: none; }
+.projectCardVisual { aspect-ratio: 1.5; background: var(--studio-color-bg-subtle); display: block; min-block-size: 0; overflow: hidden; position: relative; }
+.projectCardVisual::after { background: linear-gradient(0deg,rgba(15,18,16,.45),transparent 38%); content: ""; inset: 0; pointer-events: none; position: absolute; }
+.projectCardImage { block-size: 100%; display: block; inline-size: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.publicProjectCard:hover .projectCardImage { transform: scale(1.025); }
+.publicProjectCard:focus-visible { outline: 2px solid var(--studio-color-focus); outline-offset: 5px; }
+.projectCardVisualLabel,.projectCardVisualIndex { color: #f1eee5; font: .63rem var(--studio-font-mono); inset-block-end: 1rem; letter-spacing: .1em; position: absolute; text-transform: uppercase; z-index: 1; }
+.projectCardVisualLabel { inset-inline-start: 1rem; }
+.projectCardVisualIndex { inset-inline-end: 1rem; }
+.publicProjectBody { display: grid; gap: .7rem; }
+.publicProjectHeading { align-items: center; display: flex; flex-wrap: wrap; gap: .4rem 1rem; justify-content: space-between; }
+.publicProjectVersion { color: var(--studio-color-text-subtle); font: .63rem var(--studio-font-mono); letter-spacing: .08em; }
+.projectCardLink { align-items: center; color: var(--studio-color-accent); display: inline-flex; font-size: .8rem; gap: .7rem; margin-block-start: .4rem; }
+.publicProjectCard:hover .projectCardLink { color: var(--studio-color-accent-strong); }
+.publicProjectGrid[data-count="1"] .publicProjectCard { grid-column: 1 / -1; }
+.publicProjectGrid[data-count="1"] .projectCardVisual { aspect-ratio: 2.2; }
+.publicProjectGrid[data-count="2"] .publicProjectCard:first-child { grid-column: span 7; }
+.publicProjectGrid[data-count="2"] .publicProjectCard:nth-child(2) { grid-column: span 5; }
+.publicProjectGrid[data-count="2"] .publicProjectCard:first-child .projectCardVisual { aspect-ratio: 1.45; }
+.publicProjectGrid[data-count="2"] .publicProjectCard:nth-child(2) .projectCardVisual { aspect-ratio: 1.15; }
+.publicProjectGrid[data-count="3"],.publicProjectGrid[data-count="4"] { grid-template-rows: repeat(2,minmax(18rem,1fr)); }
+.publicProjectGrid[data-count="3"] .publicProjectCard:first-child,.publicProjectGrid[data-count="4"] .publicProjectCard:first-child { grid-column: 1 / 8; grid-row: 1 / 3; }
+.publicProjectGrid[data-count="3"] .publicProjectCard:first-child .projectCardVisual,.publicProjectGrid[data-count="4"] .publicProjectCard:first-child .projectCardVisual { aspect-ratio: auto; min-block-size: 26rem; }
+.publicProjectGrid[data-count="3"] .publicProjectCard:nth-child(2),.publicProjectGrid[data-count="3"] .publicProjectCard:nth-child(3),.publicProjectGrid[data-count="4"] .publicProjectCard:nth-child(2),.publicProjectGrid[data-count="4"] .publicProjectCard:nth-child(3) { grid-column: 8 / -1; }
+.publicProjectGrid[data-count="3"] .publicProjectCard:nth-child(2),.publicProjectGrid[data-count="4"] .publicProjectCard:nth-child(2) { grid-row: 1; }
+.publicProjectGrid[data-count="3"] .publicProjectCard:nth-child(3),.publicProjectGrid[data-count="4"] .publicProjectCard:nth-child(3) { grid-row: 2; }
+.publicProjectGrid[data-count="3"] .publicProjectCard:nth-child(n+2) .projectCardVisual,.publicProjectGrid[data-count="4"] .publicProjectCard:nth-child(n+2):not(:last-child) .projectCardVisual { aspect-ratio: 1.8; }
+.publicProjectGrid[data-count="4"] { grid-template-rows: repeat(2,minmax(18rem,1fr)) minmax(14rem,auto); }
+.publicProjectGrid[data-count="4"] .publicProjectCard:nth-child(4) { grid-column: 1 / -1; grid-row: 3; }
+.publicProjectGrid[data-count="4"] .publicProjectCard:nth-child(4) .projectCardVisual { aspect-ratio: 2.3; }
+.publicProjectGrid:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]) .publicProjectCard:nth-child(5n + 1) { grid-column: span 7; }
+.publicProjectGrid:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]) .publicProjectCard:nth-child(5n + 2) { grid-column: span 5; }
+.publicProjectGrid:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]) .publicProjectCard:nth-child(5n + 3) { grid-column: span 5; }
+.publicProjectGrid:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]) .publicProjectCard:nth-child(5n + 4) { grid-column: span 7; }
+.publicProjectGrid:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]) .publicProjectCard:nth-child(5n) { grid-column: 1 / -1; }
+.publicProjectGrid:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]) .publicProjectCard:nth-child(5n) .projectCardVisual { aspect-ratio: 2.3; }
+@media(max-width: 52rem) { .publicProjectGrid[data-count="3"],.publicProjectGrid[data-count="4"] { grid-template-rows: repeat(2,minmax(15rem,1fr)); }.publicProjectGrid[data-count="3"] .publicProjectCard:first-child,.publicProjectGrid[data-count="4"] .publicProjectCard:first-child { grid-column: 1 / 8; }.publicProjectGrid[data-count="3"] .publicProjectCard:first-child .projectCardVisual,.publicProjectGrid[data-count="4"] .publicProjectCard:first-child .projectCardVisual { min-block-size: 24rem; } }
+@media(max-width: 38rem) { .publicProjectGrid { gap: 2.5rem; grid-template-columns: 1fr; }.publicProjectGrid[data-count] { grid-template-rows: none; }.publicProjectGrid[data-count] .publicProjectCard:nth-child(n) { grid-column: 1 / -1; grid-row: auto; }.publicProjectGrid[data-count] .publicProjectCard:nth-child(n) .projectCardVisual { aspect-ratio: 1.35; min-block-size: 0; }.publicProjectGrid:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]) .publicProjectCard:nth-child(n) { grid-column: 1 / -1; grid-row: auto; }.publicProjectGrid:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]) .publicProjectCard:nth-child(n) .projectCardVisual { aspect-ratio: 1.35; min-block-size: 0; } }
+@media(prefers-reduced-motion: reduce) { .projectCardImage { transition: none; } }

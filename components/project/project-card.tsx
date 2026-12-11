@@ -7,6 +7,7 @@ type ProjectCardProps = {
   deployedUrl?: string;
   hostingStack?: ReadonlyArray<readonly [string, string]>;
   href?: string;
+  image?: { src: string; alt: string };
   kind: string;
   status: ProjectStatus;
   techStack?: readonly string[];
@@ -30,6 +31,7 @@ export function ProjectCard({
   deployedUrl,
   hostingStack,
   href = "/studio",
+  image,
   kind,
   status,
   techStack,
@@ -38,6 +40,20 @@ export function ProjectCard({
 }: ProjectCardProps) {
   return (
     <a className={styles.card} href={href}>
+      {image ? (
+        <span className={styles.visual}>
+          <img
+            className={styles.visualImage}
+            src={image.src}
+            alt={image.alt}
+            loading="lazy"
+            decoding="async"
+          />
+          <span className={styles.visualLabel} aria-hidden="true">
+            {kind}
+          </span>
+        </span>
+      ) : null}
       <span className={styles.cardTop}>
         <span className={styles.status}>
           <span className={cx(styles.statusDot, statusClassNames[status])} />
