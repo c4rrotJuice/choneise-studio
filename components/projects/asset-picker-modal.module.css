@@ -215,3 +215,43 @@
     animation: none;
   }
 }
+
+@media (max-width: 48rem) {
+  .overlay {
+    align-items: stretch;
+    padding: var(--studio-space-2);
+  }
+
+  .modal {
+    border-radius: var(--studio-radius-4);
+    max-block-size: 96dvh;
+  }
+
+  .modalHeader {
+    gap: var(--studio-space-2);
+    padding: var(--studio-space-4);
+  }
+
+  .modalTitle {
+    font-size: var(--studio-text-sm);
+  }
+
+  .modalBody {
+    padding: var(--studio-space-4);
+  }
+
+  .modalFooter {
+    align-items: stretch;
+    flex-direction: column;
+    gap: var(--studio-space-3);
+    padding: var(--studio-space-4);
+  }
+
+  .modalFooterActions {
+    justify-content: flex-end;
+  }
+
+  .pickerGrid {
+    grid-template-columns: repeat(auto-fill, minmax(min(8rem, 42vw), 1fr));
+  }
+}

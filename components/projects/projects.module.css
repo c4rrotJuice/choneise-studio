@@ -757,8 +757,25 @@
 /* ── Responsive ────────────────────────────────────────────────────── */
 
 @media (max-width: 58rem) {
+    .editorToolbar {
+        align-items: stretch;
+        flex-wrap: wrap;
+    }
+
+    .editorToolbar > :last-child {
+        flex: 0 0 auto;
+        margin-inline-start: auto;
+    }
+
     .listItemBody {
         flex-direction: column;
+    }
+
+    .listItemActions,
+    .deleteConfirm,
+    .formActions,
+    .publishActions {
+        flex-wrap: wrap;
     }
 
     .fieldRow3 {
@@ -771,5 +788,33 @@
 
     .techRow {
         grid-template-columns: 1fr;
+    }
+
+    .splitEditor {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .splitEditorPreview {
+        position: static;
+    }
+
+    .previewCard {
+        max-block-size: none;
+    }
+
+    .formSection {
+        padding: var(--studio-space-4);
+    }
+
+    .input,
+    .textarea,
+    .select {
+        font-size: 1rem;
+        max-inline-size: 100%;
+    }
+
+    .select {
+        inline-size: 100%;
+        min-inline-size: 0;
     }
 }

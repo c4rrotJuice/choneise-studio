@@ -269,3 +269,23 @@
     animation: none;
   }
 }
+
+@media (max-width: 48rem) {
+  .dropZone {
+    min-block-size: 8rem;
+    padding: var(--studio-space-5) var(--studio-space-4);
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+  }
+
+  .gridEmpty {
+    padding: var(--studio-space-10) var(--studio-space-4);
+  }
+
+  .cardActions,
+  .deleteConfirm {
+    flex-wrap: wrap;
+  }
+}
