@@ -35,12 +35,25 @@
 * { box-sizing: border-box; }
 html { background: var(--studio-color-bg); scroll-behavior: smooth; }
 body.runtimeSite {
-  background: var(--studio-color-bg);
+  background-color: var(--studio-color-bg);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--studio-color-bg) 86%, transparent), color-mix(in srgb, var(--studio-color-bg) 92%, transparent)),
+    image-set(url("/images/services/business-websites.avif") type("image/avif"), url("/images/services/business-websites.webp") type("image/webp")),
+    image-set(url("/images/services/web-applications.avif") type("image/avif"), url("/images/services/web-applications.webp") type("image/webp")),
+    image-set(url("/images/services/product-development.avif") type("image/avif"), url("/images/services/product-development.webp") type("image/webp")),
+    image-set(url("/images/services/integrations-systems.avif") type("image/avif"), url("/images/services/integrations-systems.webp") type("image/webp"));
+  background-position: center, left -5rem top -8rem, right -6rem top 10rem, left 18% bottom -10rem, right 12% bottom -8rem;
+  background-repeat: no-repeat;
+  background-size: 100% 100%, clamp(18rem, 31vw, 28rem) clamp(18rem, 31vw, 28rem), clamp(16rem, 27vw, 24rem) clamp(16rem, 27vw, 24rem), clamp(18rem, 30vw, 26rem) clamp(18rem, 30vw, 26rem), clamp(16rem, 27vw, 24rem) clamp(16rem, 27vw, 24rem);
+  background-attachment: fixed;
   color: var(--studio-color-text);
   font: 400 1rem/1.55 var(--studio-font-sans);
   margin: 0;
   min-block-size: 100vh;
   text-rendering: optimizeLegibility;
+}
+@media (max-width: 38rem) {
+  body.runtimeSite { background-attachment: scroll; background-position: center, left -7rem top 3rem, right -7rem top 35%, left -7rem bottom 20%, right -7rem bottom -5rem; }
 }
 .runtimeSite a { color: inherit; text-decoration: none; }
 .runtimeSite a:focus-visible { outline: 2px solid var(--studio-color-focus); outline-offset: 3px; }

@@ -1,4 +1,4 @@
-.page { background: var(--studio-color-bg); color: var(--studio-color-text); min-block-size: 100vh; overflow: clip; }
+.page { background-color: var(--studio-color-bg); background-image: linear-gradient(color-mix(in srgb, var(--studio-color-bg) 82%, transparent), color-mix(in srgb, var(--studio-color-bg) 90%, transparent)), var(--studio-page-image-pattern); background-position: center, var(--studio-page-image-positions); background-repeat: no-repeat; background-size: 100% 100%, var(--studio-page-image-sizes); background-attachment: fixed; color: var(--studio-color-text); min-block-size: 100vh; overflow: clip; }
 .shell { background: var(--studio-color-bg-subtle); border-block-end: 1px solid var(--studio-color-border); }
 .hero { display: grid; gap: 1.5rem; max-inline-size: 56rem; padding-block: clamp(5rem,10vw,9rem); }
 .kicker,.cardKicker { color: var(--studio-color-accent); font: .66rem var(--studio-font-mono); letter-spacing: .12em; margin: 0; text-transform: uppercase; }
@@ -19,7 +19,7 @@
 .emptyTitle { color: var(--studio-color-text); font: 400 1.4rem var(--studio-font-display); margin: 0; }
 .emptyCopy { color: var(--studio-color-text-muted); font-size: .9rem; line-height: 1.7; margin: 0; max-inline-size: 28rem; }
 @media(max-width: 52rem) { .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }.split { grid-template-columns: 1fr; } }
-@media(max-width: 38rem) { .grid,.projectGrid { grid-template-columns: 1fr; }.hero { padding-block: 4rem; }.card { min-block-size: 0; } }
+@media(max-width: 38rem) { .page { background-attachment: scroll; background-position: center, left -7rem top 3rem, right -7rem top 35%, left -7rem bottom 20%, right -7rem bottom -5rem; }.grid,.projectGrid { grid-template-columns: 1fr; }.hero { padding-block: 4rem; }.card { min-block-size: 0; } }
 
 .publicProjectGrid { align-items: start; display: grid; gap: clamp(1.25rem,2.2vw,2rem); grid-template-columns: repeat(12,minmax(0,1fr)); }
 .publicProjectCard { color: inherit; display: grid; gap: 1rem; grid-column: span 6; min-inline-size: 0; text-decoration: none; }

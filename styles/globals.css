@@ -9,6 +9,16 @@
   box-sizing: border-box;
 }
 
+:root {
+  --studio-page-image-pattern:
+    image-set(url("/images/services/business-websites.avif") type("image/avif"), url("/images/services/business-websites.webp") type("image/webp")),
+    image-set(url("/images/services/web-applications.avif") type("image/avif"), url("/images/services/web-applications.webp") type("image/webp")),
+    image-set(url("/images/services/product-development.avif") type("image/avif"), url("/images/services/product-development.webp") type("image/webp")),
+    image-set(url("/images/services/integrations-systems.avif") type("image/avif"), url("/images/services/integrations-systems.webp") type("image/webp"));
+  --studio-page-image-positions: left -5rem top -8rem, right -6rem top 10rem, left 18% bottom -10rem, right 12% bottom -8rem;
+  --studio-page-image-sizes: clamp(18rem, 31vw, 28rem) clamp(18rem, 31vw, 28rem), clamp(16rem, 27vw, 24rem) clamp(16rem, 27vw, 24rem), clamp(18rem, 30vw, 26rem) clamp(18rem, 30vw, 26rem), clamp(16rem, 27vw, 24rem) clamp(16rem, 27vw, 24rem);
+}
+
 html {
   background: var(--studio-color-bg);
   color: var(--studio-color-text);

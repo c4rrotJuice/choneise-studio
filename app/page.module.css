@@ -1,4 +1,4 @@
-.page { background: var(--studio-color-bg); color: var(--studio-color-text); min-block-size: 100vh; overflow: clip; }
+.page { background-color: var(--studio-color-bg); background-image: linear-gradient(color-mix(in srgb, var(--studio-color-bg) 82%, transparent), color-mix(in srgb, var(--studio-color-bg) 90%, transparent)), var(--studio-page-image-pattern); background-position: center, var(--studio-page-image-positions); background-repeat: no-repeat; background-size: 100% 100%, var(--studio-page-image-sizes); background-attachment: fixed; color: var(--studio-color-text); min-block-size: 100vh; overflow: clip; }
 .heroShell { background: var(--studio-color-bg); border-block-end: 1px solid var(--studio-color-border); position: relative; }
 .hero { align-items: stretch; display: grid; min-block-size: 100svh; overflow: hidden; position: relative; }
 .heroInner { align-items: center; display: grid; min-block-size: inherit; padding-block: clamp(7.5rem,14vh,10rem) 5rem; position: relative; z-index: 1; }
@@ -139,6 +139,7 @@
  .projectGrid[data-count="1"] .project:nth-child(1) { grid-column: 1 / 7; }
 }
 @media (max-width: 38rem) {
+ .page { background-attachment: scroll; background-position: center, left -7rem top 3rem, right -7rem top 35%, left -7rem bottom 20%, right -7rem bottom -5rem; }
  .hero { min-block-size: 100svh; }
  .heroInner { padding-block: 7.5rem 4.5rem; }
  .heroCopy { max-inline-size: 34rem; }
