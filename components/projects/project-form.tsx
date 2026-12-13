@@ -210,12 +210,18 @@ export function ProjectForm({ project, onSaved }: ProjectFormProps) {
       const orderedExisting = sortScreenshots(screenshots);
 
       // Move existing screenshots back so the new batch keeps its selection order first.
+      const shiftedExisting: AssetRow[] = [];
       for (const [order, asset] of orderedExisting.entries()) {
+        const galleryOrder = selectedIds.length + order;
         await updateAssetProject(
           asset.id,
           project.id,
-          selectedIds.length + order,
+          galleryOrder,
         );
+        shiftedExisting.push({
+          ...asset,
+          meta: { ...(asset.meta ?? {}), gallery_order: galleryOrder },
+        });
       }
 
       const newlyLinked: AssetRow[] = [];
@@ -227,7 +233,7 @@ export function ProjectForm({ project, onSaved }: ProjectFormProps) {
         }
       }
 
-      setScreenshots(sortScreenshots([...newlyLinked, ...orderedExisting]));
+      setScreenshots(sortScreenshots([...newlyLinked, ...shiftedExisting]));
     },
     [project?.id, screenshots],
   );

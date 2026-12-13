@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { createFunctionsClient, type FunctionsEnv } from "../_lib/supabase";
 import { createAdminClient } from "../_lib/admin";
-import type { Json, TablesInsert } from "../../supabase/types/database";
+import type { Json, TablesInsert, TablesUpdate } from "../../supabase/types/database";
 
 // ── Env ─────────────────────────────────────────────────────────────────────
 
@@ -42,6 +42,7 @@ type _ZodInsertKeysValid = keyof z.infer<
 const patchAssetSchema = z.object({
   id: z.string().min(1, "Asset ID is required"),
   project_id: z.string().nullable().optional(),
+  gallery_order: z.number().int().nonnegative().optional(),
 });
 
 const deleteAssetSchema = z.object({
@@ -197,9 +198,25 @@ export async function onRequestPut(context: {
 
   const admin = createAdminClient(env);
 
+  const update: TablesUpdate<"assets"> = {
+    project_id: parsed.data.project_id,
+  };
+
+  if (parsed.data.gallery_order !== undefined) {
+    const { data: current } = await admin
+      .from("assets")
+      .select("meta")
+      .eq("id", parsed.data.id)
+      .single();
+    const meta = current?.meta && typeof current.meta === "object" && !Array.isArray(current.meta)
+      ? current.meta as { [key: string]: Json | undefined }
+      : {};
+    update.meta = { ...meta, gallery_order: parsed.data.gallery_order };
+  }
+
   const { data, error } = await admin
     .from("assets")
-    .update({ project_id: parsed.data.project_id })
+    .update(update)
     .eq("id", parsed.data.id)
     .select("*")
     .single();
