@@ -73,7 +73,7 @@ const SITE_FOOTER = `
       </div>
       <div class="footerColumn">
         <h2 class="footerHeading">Tools</h2>
-        <ul class="footerLinks"><li><a href="/studio/grade-converter">Grade Converter</a></li><li><a href="/studio/fee-calculator">Fee Calculator</a></li></ul>
+        <ul class="footerLinks"><li><a href="/studio/grade-converter">Grade Weigh</a></li><li><a href="/studio/fee-calculator">Fee Calculator</a></li></ul>
       </div>
       <div class="footerColumn">
         <h2 class="footerHeading">About</h2>

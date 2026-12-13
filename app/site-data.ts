@@ -15,7 +15,7 @@ export const featuredProjects: readonly ProjectCardProps[] = [
     href: "/studio/grade-converter",
     kind: "Tool",
     status: "Live",
-    title: "Grade Converter",
+    title: "Grade Weigh",
     version: "v1.0.2",
   },
   {
@@ -97,7 +97,7 @@ export const footerColumns = [
   {
     title: "Tools",
     links: [
-      { label: "Grade Converter", href: "/studio/grade-converter" },
+      { label: "Grade Weigh", href: "/studio/grade-converter" },
       { label: "Fee Calculator", href: "/studio/fee-calculator" },
     ],
   },

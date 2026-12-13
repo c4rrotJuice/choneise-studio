@@ -14,7 +14,7 @@ type ConstellationNode = {
 const CONSTELLATION_NODES: ConstellationNode[] = [
   {
     id: "grade-converter",
-    name: "Grade Converter",
+    name: "Grade Weigh",
     status: "Live",
     is_experiment: false,
   },

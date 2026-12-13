@@ -15,27 +15,50 @@ const services = [
 
 export default async function Home() {
   const dbProjects = await getFeaturedProjects();
-  const projects = (dbProjects.length ? dbProjects : [...featuredProjects])
-    .slice(0, 4)
-    .map((project) =>
-      project.href === "/studio/grade-converter"
-        ? {
-            ...project,
-            image: {
-              src: "https://ipgfkdrncesjnwqwnuyv.supabase.co/storage/v1/object/public/studio-assets/0bb936b3-bf1d-4b99-840b-d908e6528c75/1797168890913-Screenshot_from_2026-12-13_16-32-55.webp",
-              alt: "GradeWeigh grade conversion interface",
-            },
-          }
-        : project.href === "/studio/writior"
-        ? {
-            ...project,
-            image: {
-              src: "https://ipgfkdrncesjnwqwnuyv.supabase.co/storage/v1/object/public/studio-assets/0bb936b3-bf1d-4b99-840b-d908e6528c75/1797137422574-Screenshot_from_2026-12-09_20-30-22.png",
-              alt: "Writior writing editor",
-            },
-          }
-        : project,
-    );
+  const projectSource = dbProjects.length ? dbProjects : [...featuredProjects];
+  const firstFour = projectSource.slice(0, 4);
+  const replacingRunete = firstFour.some((project) => project.href === "/studio/runete-dev");
+  const featured = (replacingRunete
+    ? projectSource.filter((project) => project.href !== "/studio/mizu-japanese-restaurant")
+    : projectSource
+  ).slice(0, 4);
+  const mizuImage = {
+    src: "https://ipgfkdrncesjnwqwnuyv.supabase.co/storage/v1/object/public/studio-assets/0bb936b3-bf1d-4b99-840b-d908e6528c75/1797145880264-Screenshot_from_2026-12-13_09-51-29.webp",
+    alt: "Mizu Japanese Restaurant website preview",
+  };
+  const projects = featured.map((project) => {
+    if (project.href === "/studio/runete-dev" || project.href === "/studio/mizu-japanese-restaurant") {
+      return {
+        ...project,
+        href: "/studio/mizu-japanese-restaurant",
+        title: "Mizu Japanese Restaurant",
+        description: "A concept for the food and catering industry.",
+        kind: "Website",
+        status: "Live" as const,
+        image: mizuImage,
+      };
+    }
+    if (project.href === "/studio/grade-converter") {
+      return {
+        ...project,
+        title: "Grade Weigh",
+        image: {
+          src: "https://ipgfkdrncesjnwqwnuyv.supabase.co/storage/v1/object/public/studio-assets/0bb936b3-bf1d-4b99-840b-d908e6528c75/1797168890913-Screenshot_from_2026-12-13_16-32-55.webp",
+          alt: "GradeWeigh grade conversion interface",
+        },
+      };
+    }
+    if (project.href === "/studio/writior") {
+      return {
+        ...project,
+        image: {
+          src: "https://ipgfkdrncesjnwqwnuyv.supabase.co/storage/v1/object/public/studio-assets/0bb936b3-bf1d-4b99-840b-d908e6528c75/1797137422574-Screenshot_from_2026-12-09_20-30-22.png",
+          alt: "Writior writing editor",
+        },
+      };
+    }
+    return project;
+  });
 
   return (
     <main className={styles.page}>
