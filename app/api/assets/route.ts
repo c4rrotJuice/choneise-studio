@@ -12,7 +12,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import type { Json } from "@/supabase/types/database";
+import type { Json, TablesUpdate } from "@/supabase/types/database";
 
 // ── Route segment config ────────────────────────────────────────────────────
 
@@ -153,13 +153,13 @@ export async function PUT(request: NextRequest) {
 
   const admin = createAdminClient();
 
-  const update: Record<string, unknown> = { project_id: (project_id ?? null) as string | null };
+  const update: TablesUpdate<"assets"> = { project_id: (project_id ?? null) as string | null };
   if (Number.isInteger(gallery_order) && (gallery_order as number) >= 0) {
     const { data: current } = await admin.from("assets").select("meta").eq("id", id).single();
     const meta = current?.meta && typeof current.meta === "object" && !Array.isArray(current.meta)
-      ? current.meta as Record<string, unknown>
+      ? current.meta as { [key: string]: Json | undefined }
       : {};
-    update.meta = { ...meta, gallery_order };
+    update.meta = { ...meta, gallery_order: gallery_order as number };
   }
 
   const { data, error } = await admin

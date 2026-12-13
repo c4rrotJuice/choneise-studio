@@ -24,6 +24,7 @@ interface AssetRow {
   url: string;
   type: string;
   meta: Record<string, unknown> | null;
+  created_at: string;
 }
 
 interface Env {
@@ -317,7 +318,7 @@ export async function onRequestGet(context: {
     try {
       const { data: assets } = await admin
         .from("assets")
-        .select("id, url, type, meta")
+        .select("id, url, type, meta, created_at")
         .eq("project_id", project.id)
         .eq("type", "image")
         .order("created_at", { ascending: true });
