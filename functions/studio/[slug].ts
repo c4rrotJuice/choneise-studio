@@ -199,6 +199,7 @@ function detailHtml(project: ProjectRow, screenshots: AssetRow[]): string {
 <link rel="canonical" href="https://choneise.com/studio/${escapeHtml(project.slug)}">
 <link rel="stylesheet" href="/studio-runtime.css">
 <script src="/studio-motion.js" defer></script>
+<script src="/studio-gallery.js" defer></script>
 </head>
 <body class="runtimeSite">
 ${SITE_NAV("/studio")}
@@ -235,7 +236,7 @@ ${SITE_NAV("/studio")}
       <div class="galleryGrid" data-count="${supportingImages.length}">
         ${supportingImages.map((asset, index) => {
           const imageIndex = index + 1;
-          return `<figure class="galleryItem" data-scroll-reveal><img class="galleryImage" src="${escapeHtml(asset.url)}" alt="${escapeHtml(screenshotAlt(project.title, asset, imageIndex))}" loading="lazy" decoding="async" /><figcaption class="galleryCaption"><span>Project view</span><span>${String(imageIndex + 1).padStart(2, "0")} / ${String(galleryImages.length).padStart(2, "0")}</span></figcaption></figure>`;
+          return `<figure class="galleryItem" data-scroll-reveal><button class="galleryOpen" type="button" aria-label="View full image: ${escapeHtml(screenshotAlt(project.title, asset, imageIndex))}" data-full-image="${escapeHtml(asset.url)}" data-image-alt="${escapeHtml(screenshotAlt(project.title, asset, imageIndex))}"><img class="galleryImage" src="${escapeHtml(asset.url)}" alt="" loading="lazy" decoding="async" /></button><figcaption class="galleryCaption"><span>Project view</span><span>${String(imageIndex + 1).padStart(2, "0")} / ${String(galleryImages.length).padStart(2, "0")}</span></figcaption></figure>`;
         }).join("")}
       </div>
     </section>
@@ -319,8 +320,7 @@ export async function onRequestGet(context: {
         .select("id, url, type, meta")
         .eq("project_id", project.id)
         .eq("type", "image")
-        .order("created_at", { ascending: true })
-        .limit(4);
+        .order("created_at", { ascending: true });
       if (assets) {
         screenshots = (assets as AssetRow[])
           .filter((asset) => safeHttpUrl(asset.url) !== null)
