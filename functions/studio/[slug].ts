@@ -136,7 +136,7 @@ function detailHtml(project: ProjectRow, screenshots: AssetRow[]): string {
 
   const kindLabel = project.kind ? ` · ${escapeHtml(project.kind)}` : "";
   const safeTitle = escapeHtml(project.title);
-  const galleryImages = screenshots.slice(0, 4);
+  const galleryImages = screenshots;
   const leadImage = galleryImages[0];
   const supportingImages = galleryImages.slice(1);
 
@@ -324,7 +324,6 @@ export async function onRequestGet(context: {
       if (assets) {
         screenshots = (assets as AssetRow[])
           .filter((asset) => safeHttpUrl(asset.url) !== null)
-          .slice(0, 4);
       }
     } catch {
       // The public page below requires at least two usable screenshots.
