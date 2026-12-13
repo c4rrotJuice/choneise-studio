@@ -15,7 +15,19 @@ const services = [
 
 export default async function Home() {
   const dbProjects = await getFeaturedProjects();
-  const projects = (dbProjects.length ? dbProjects : [...featuredProjects]).slice(0, 4);
+  const projects = (dbProjects.length ? dbProjects : [...featuredProjects])
+    .slice(0, 4)
+    .map((project) =>
+      project.href === "/studio/writior"
+        ? {
+            ...project,
+            image: {
+              src: "https://ipgfkdrncesjnwqwnuyv.supabase.co/storage/v1/object/public/studio-assets/0bb936b3-bf1d-4b99-840b-d908e6528c75/1797137422574-Screenshot_from_2026-12-09_20-30-22.png",
+              alt: "Writior writing editor",
+            },
+          }
+        : project,
+    );
 
   return (
     <main className={styles.page}>

@@ -91,6 +91,12 @@ export function ProjectList({ projects, onEdit, onDeleted }: ProjectListProps) {
             tone="subtle"
             className={styles.listItem}
           >
+            <button
+              type="button"
+              className={styles.listItemOpen}
+              onClick={() => onEdit(project)}
+              aria-label={`Edit ${project.title}`}
+            />
             <div className={styles.listItemBody}>
               <div className={styles.listItemInfo}>
                 <h3 className={styles.listItemTitle}>{project.title}</h3>

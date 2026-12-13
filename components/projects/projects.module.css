@@ -37,6 +37,30 @@
     display: flex;
     flex-direction: column;
     gap: var(--studio-space-4);
+    position: relative;
+    transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.listItem:hover {
+    background: var(--studio-color-bg-panel);
+    border-color: var(--studio-color-border-strong);
+}
+
+.listItemOpen {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-radius: inherit;
+    cursor: pointer;
+    inset: 0;
+    padding: 0;
+    position: absolute;
+    z-index: 0;
+}
+
+.listItemOpen:focus-visible {
+    outline: 2px solid var(--studio-color-focus);
+    outline-offset: 3px;
 }
 
 .listItemBody {
@@ -44,6 +68,9 @@
     display: flex;
     gap: var(--studio-space-4);
     justify-content: space-between;
+    pointer-events: none;
+    position: relative;
+    z-index: 1;
 }
 
 .listItemInfo {
@@ -126,6 +153,8 @@
     display: flex;
     gap: var(--studio-space-3);
     padding-block-start: var(--studio-space-3);
+    position: relative;
+    z-index: 2;
 }
 
 .deleteButton {
