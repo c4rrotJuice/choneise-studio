@@ -10,6 +10,16 @@
 
   const image = dialog.querySelector("img");
   const close = dialog.querySelector("button");
+  grid.querySelectorAll(".galleryOpen").forEach((trigger) => {
+    const thumbnail = trigger.querySelector("img");
+    const setRatio = () => {
+      if (thumbnail.naturalWidth && thumbnail.naturalHeight) {
+        trigger.style.setProperty("--image-ratio", `${thumbnail.naturalWidth} / ${thumbnail.naturalHeight}`);
+      }
+    };
+    if (thumbnail.complete) setRatio();
+    else thumbnail.addEventListener("load", setRatio, { once: true });
+  });
   grid.addEventListener("click", (event) => {
     const trigger = event.target.closest("[data-full-image]");
     if (!trigger) return;
