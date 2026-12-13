@@ -21,12 +21,12 @@
 @media(max-width: 52rem) { .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }.split { grid-template-columns: 1fr; } }
 @media(max-width: 38rem) { .grid,.projectGrid { grid-template-columns: 1fr; }.hero { padding-block: 4rem; }.card { min-block-size: 0; } }
 
-.publicProjectGrid { display: grid; gap: clamp(1.25rem,2.2vw,2rem); grid-template-columns: repeat(12,minmax(0,1fr)); }
+.publicProjectGrid { align-items: start; display: grid; gap: clamp(1.25rem,2.2vw,2rem); grid-template-columns: repeat(12,minmax(0,1fr)); }
 .publicProjectCard { color: inherit; display: grid; gap: 1rem; grid-column: span 6; min-inline-size: 0; text-decoration: none; }
-.projectCardVisual { aspect-ratio: 1.5; background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--studio-color-bg-panel) 84%, var(--studio-color-accent) 16%), var(--studio-color-bg-subtle) 76%); border-radius: 1.65rem .3rem 1.65rem .3rem; display: block; min-block-size: 0; overflow: hidden; position: relative; }
+.projectCardVisual { background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--studio-color-bg-panel) 84%, var(--studio-color-accent) 16%), var(--studio-color-bg-subtle) 76%); border-radius: 1.65rem .3rem 1.65rem .3rem; display: block; overflow: hidden; position: relative; }
 .projectCardVisual::before { border: 1px solid color-mix(in srgb, var(--studio-color-border) 74%, white 26%); border-radius: 1.05rem .18rem 1.05rem .18rem; content: ""; inset: .7rem; pointer-events: none; position: absolute; z-index: 1; }
 .projectCardVisual::after { background: linear-gradient(0deg,rgba(15,18,16,.48),transparent 42%); border-radius: inherit; content: ""; inset: 0; pointer-events: none; position: absolute; z-index: 2; }
-.projectCardImage { block-size: 100%; display: block; inline-size: 100%; object-fit: contain; position: relative; transition: filter .35s cubic-bezier(.2,.7,.2,1); z-index: 1; }
+.projectCardImage { block-size: auto; display: block; inline-size: 100%; object-fit: contain; position: relative; transition: filter .35s cubic-bezier(.2,.7,.2,1); z-index: 1; }
 .publicProjectCard:nth-child(even) .projectCardVisual { border-radius: .3rem 1.65rem .3rem 1.65rem; }
 .publicProjectCard:nth-child(even) .projectCardVisual::before { border-radius: .18rem 1.05rem .18rem 1.05rem; }
 .publicProjectCard:hover .projectCardImage { filter: brightness(1.06); }
@@ -40,27 +40,16 @@
 .projectCardLink { align-items: center; color: var(--studio-color-accent); display: inline-flex; font-size: .8rem; gap: .7rem; margin-block-start: .4rem; }
 .publicProjectCard:hover .projectCardLink { color: var(--studio-color-accent-strong); }
 .publicProjectGrid[data-count="1"] .publicProjectCard { grid-column: 1 / -1; }
-.publicProjectGrid[data-count="1"] .projectCardVisual { aspect-ratio: 2.2; }
 .publicProjectGrid[data-count="2"] .publicProjectCard:first-child { grid-column: span 7; }
 .publicProjectGrid[data-count="2"] .publicProjectCard:nth-child(2) { grid-column: span 5; }
-.publicProjectGrid[data-count="2"] .publicProjectCard:first-child .projectCardVisual { aspect-ratio: 1.45; }
-.publicProjectGrid[data-count="2"] .publicProjectCard:nth-child(2) .projectCardVisual { aspect-ratio: 1.15; }
-.publicProjectGrid[data-count="3"],.publicProjectGrid[data-count="4"] { grid-template-rows: repeat(2,minmax(18rem,1fr)); }
-.publicProjectGrid[data-count="3"] .publicProjectCard:first-child,.publicProjectGrid[data-count="4"] .publicProjectCard:first-child { grid-column: 1 / 8; grid-row: 1 / 3; }
-.publicProjectGrid[data-count="3"] .publicProjectCard:first-child .projectCardVisual,.publicProjectGrid[data-count="4"] .publicProjectCard:first-child .projectCardVisual { aspect-ratio: auto; min-block-size: 26rem; }
-.publicProjectGrid[data-count="3"] .publicProjectCard:nth-child(2),.publicProjectGrid[data-count="3"] .publicProjectCard:nth-child(3),.publicProjectGrid[data-count="4"] .publicProjectCard:nth-child(2),.publicProjectGrid[data-count="4"] .publicProjectCard:nth-child(3) { grid-column: 8 / -1; }
-.publicProjectGrid[data-count="3"] .publicProjectCard:nth-child(2),.publicProjectGrid[data-count="4"] .publicProjectCard:nth-child(2) { grid-row: 1; }
-.publicProjectGrid[data-count="3"] .publicProjectCard:nth-child(3),.publicProjectGrid[data-count="4"] .publicProjectCard:nth-child(3) { grid-row: 2; }
-.publicProjectGrid[data-count="3"] .publicProjectCard:nth-child(n+2) .projectCardVisual,.publicProjectGrid[data-count="4"] .publicProjectCard:nth-child(n+2):not(:last-child) .projectCardVisual { aspect-ratio: 1.8; }
-.publicProjectGrid[data-count="4"] { grid-template-rows: repeat(2,minmax(18rem,1fr)) minmax(14rem,auto); }
-.publicProjectGrid[data-count="4"] .publicProjectCard:nth-child(4) { grid-column: 1 / -1; grid-row: 3; }
-.publicProjectGrid[data-count="4"] .publicProjectCard:nth-child(4) .projectCardVisual { aspect-ratio: 2.3; }
+.publicProjectGrid[data-count="3"] .publicProjectCard:first-child,.publicProjectGrid[data-count="4"] .publicProjectCard:first-child { grid-column: 1 / 8; }
+.publicProjectGrid[data-count="3"] .publicProjectCard:nth-child(2),.publicProjectGrid[data-count="4"] .publicProjectCard:nth-child(2),.publicProjectGrid[data-count="4"] .publicProjectCard:nth-child(3) { grid-column: 8 / -1; }
+.publicProjectGrid[data-count="3"] .publicProjectCard:nth-child(3) { grid-column: 1 / -1; }
+.publicProjectGrid[data-count="4"] .publicProjectCard:nth-child(4) { grid-column: 1 / 8; }
 .publicProjectGrid:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]) .publicProjectCard:nth-child(5n + 1) { grid-column: span 7; }
 .publicProjectGrid:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]) .publicProjectCard:nth-child(5n + 2) { grid-column: span 5; }
 .publicProjectGrid:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]) .publicProjectCard:nth-child(5n + 3) { grid-column: span 5; }
 .publicProjectGrid:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]) .publicProjectCard:nth-child(5n + 4) { grid-column: span 7; }
 .publicProjectGrid:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]) .publicProjectCard:nth-child(5n) { grid-column: 1 / -1; }
-.publicProjectGrid:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]) .publicProjectCard:nth-child(5n) .projectCardVisual { aspect-ratio: 2.3; }
-@media(max-width: 52rem) { .publicProjectGrid[data-count="3"],.publicProjectGrid[data-count="4"] { grid-template-rows: repeat(2,minmax(15rem,1fr)); }.publicProjectGrid[data-count="3"] .publicProjectCard:first-child,.publicProjectGrid[data-count="4"] .publicProjectCard:first-child { grid-column: 1 / 8; }.publicProjectGrid[data-count="3"] .publicProjectCard:first-child .projectCardVisual,.publicProjectGrid[data-count="4"] .publicProjectCard:first-child .projectCardVisual { min-block-size: 24rem; } }
-@media(max-width: 38rem) { .publicProjectGrid { gap: 2.5rem; grid-template-columns: 1fr; }.publicProjectGrid[data-count] { grid-template-rows: none; }.publicProjectGrid[data-count] .publicProjectCard:nth-child(n) { grid-column: 1 / -1; grid-row: auto; }.publicProjectGrid[data-count] .publicProjectCard:nth-child(n) .projectCardVisual { aspect-ratio: 1.35; min-block-size: 0; }.publicProjectGrid:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]) .publicProjectCard:nth-child(n) { grid-column: 1 / -1; grid-row: auto; }.publicProjectGrid:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]) .publicProjectCard:nth-child(n) .projectCardVisual { aspect-ratio: 1.35; min-block-size: 0; } }
+@media(max-width: 38rem) { .publicProjectGrid { gap: 2.5rem; grid-template-columns: 1fr; }.publicProjectGrid[data-count] .publicProjectCard:nth-child(n) { grid-column: 1 / -1; grid-row: auto; }.publicProjectGrid:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]) .publicProjectCard:nth-child(n) { grid-column: 1 / -1; grid-row: auto; } }
 @media(prefers-reduced-motion: reduce) { .projectCardImage { transition: none; } }

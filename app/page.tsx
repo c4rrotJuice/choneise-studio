@@ -71,7 +71,7 @@ export default async function Home() {
               {projects.map((project, index) => (
               <Reveal as="a" duration="reveal" className={`${styles.project} ${index === 0 ? styles.projectLarge : ""}`} href={project.href ?? "/products"} key={project.title}>
                 <span
-                  className={`${styles.projectVisual} ${styles[`visual${index % 4}`]}`}
+                  className={`${styles.projectVisual} ${styles[`visual${index % 4}`]} ${project.image ? styles.projectVisualWithImage : ""}`}
                   aria-hidden={project.image ? undefined : "true"}
                 >
                   {project.image ? (
