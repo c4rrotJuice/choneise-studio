@@ -57,6 +57,19 @@ export default async function Home() {
         },
       };
     }
+    if (project.href === "/studio/quiet-journal") {
+      return {
+        ...project,
+        title: "Ssegu News/Media",
+        description: "News and media site for Ssegu.",
+        kind: "Website",
+        status: "Live" as const,
+        image: {
+          src: "https://ipgfkdrncesjnwqwnuyv.supabase.co/storage/v1/object/public/studio-assets/0bb936b3-bf1d-4b99-840b-d908e6528c75/1797171203357-Screenshot_from_2026-12-13_17-04-49.webp",
+          alt: "Ssegu News/Media website preview",
+        },
+      };
+    }
     return project;
   });
 
