@@ -113,7 +113,7 @@ body.runtimeSite {
 .runtimeSite .pageList { display: grid; gap: .6rem; list-style: none; margin: 0; padding: 0; overflow-wrap: anywhere; }
 .runtimeSite .pageList a,.runtimeSite .pageBack { color: var(--studio-color-accent); }
 .runtimeSite .galleryGrid { display: grid; gap: .85rem; grid-auto-rows: 10px; grid-template-columns: repeat(12, minmax(0, 1fr)); margin-inline: auto; max-inline-size: 72rem; }
-.runtimeSite .galleryItem { background: var(--studio-color-bg-panel); border: 1px solid var(--studio-color-border); border-radius: 1.25rem; box-shadow: 0 1rem 2.5rem rgba(0,0,0,.14); display: block; grid-column: auto; grid-row: auto; margin: 0; min-inline-size: 0; overflow: hidden; position: relative; }
+.runtimeSite .galleryItem { background-color: var(--studio-color-bg-panel); background-image: radial-gradient(ellipse at 50% 48%, color-mix(in srgb, var(--studio-color-accent) 13%, transparent), transparent 72%), repeating-linear-gradient(135deg, color-mix(in srgb, var(--studio-color-text) 2%, transparent) 0 1px, transparent 1px 7px); border: 1px solid var(--studio-color-border); border-radius: 1.25rem; box-shadow: 0 1rem 2.5rem rgba(0,0,0,.14); display: block; grid-column: auto; grid-row: auto; margin: 0; min-inline-size: 0; overflow: hidden; position: relative; }
 .runtimeSite .galleryOpen { background: transparent; border: 0; cursor: zoom-in; display: block; height: calc(100% - 2.65rem); inset: 0 0 auto; inline-size: 100%; overflow: hidden; padding: 0; position: absolute; }
 .runtimeSite .galleryImage { block-size: 100%; display: block; inline-size: 100%; object-fit: contain; transition: filter .3s ease; }
 .runtimeSite .galleryOpen:hover .galleryImage,.runtimeSite .galleryOpen:focus-visible .galleryImage { filter: brightness(1.06); }
