@@ -70,15 +70,15 @@ body.runtimeSite {
 .runtimeSite .navCta { border: 1px solid var(--studio-color-border-strong); color: var(--studio-color-text); display: inline-flex; font-size: .76rem; gap: .9rem; padding: .7rem .8rem; white-space: nowrap; }
 .runtimeSite .navCta:hover { border-color: var(--studio-color-accent); color: var(--studio-color-accent); }
 
-.runtimeSite .pageShell { background: var(--studio-color-bg-subtle); border-block-end: 1px solid var(--studio-color-border); isolation: isolate; min-block-size: clamp(34rem, 52vw, 48rem); overflow: hidden; position: relative; }
+.runtimeSite .pageShell { background: #171b19; border-block-end: 1px solid var(--studio-color-border); isolation: isolate; min-block-size: clamp(38rem, 82svh, 58rem); overflow: hidden; position: relative; }
 .runtimeSite .pageContainer { margin-inline: auto; max-inline-size: 90rem; padding-inline: 1.5rem; position: relative; z-index: 1; }
-.runtimeSite .pageHeroArtwork { inset: 0 0 0 30%; margin: 0; overflow: hidden; pointer-events: none; position: absolute; z-index: 0; }
-.runtimeSite .pageHeroArtwork::after { background: linear-gradient(90deg, var(--studio-color-bg-subtle), color-mix(in srgb, var(--studio-color-bg-subtle) 78%, transparent) 38%, transparent 78%), linear-gradient(0deg, color-mix(in srgb, var(--studio-color-bg-subtle) 74%, transparent), transparent 30%); content: ""; inset: 0; position: absolute; }
-.runtimeSite .pageHeroImage { animation: runtime-image-enter 1.8s cubic-bezier(.4,0,.2,1) both; block-size: 100%; display: block; inline-size: 100%; object-fit: cover; object-position: right center; }
-.runtimeSite .pageHero { align-content: center; animation: runtime-copy-enter 1.05s cubic-bezier(.4,0,.2,1) both; display: grid; gap: 1.5rem; max-inline-size: 56rem; min-block-size: clamp(34rem, 52vw, 48rem); padding-block: clamp(5rem, 10vw, 9rem); position: relative; z-index: 1; }
+.runtimeSite .pageHeroArtwork { inset: 0; margin: 0; overflow: hidden; pointer-events: none; position: absolute; z-index: 0; }
+.runtimeSite .pageHeroArtwork::after { background: linear-gradient(90deg, rgba(23,27,25,.94) 0%, rgba(23,27,25,.78) 34%, rgba(23,27,25,.34) 72%, rgba(23,27,25,.12) 100%), linear-gradient(0deg, rgba(23,27,25,.72) 0%, transparent 42%); content: ""; inset: 0; position: absolute; }
+.runtimeSite .pageHeroImage { animation: runtime-image-enter 1.8s cubic-bezier(.4,0,.2,1) both; block-size: 100%; display: block; inline-size: 100%; object-fit: cover; object-position: center 54%; }
+.runtimeSite .pageHero { align-content: center; animation: runtime-copy-enter 1.05s cubic-bezier(.4,0,.2,1) both; display: grid; gap: 1.5rem; max-inline-size: 56rem; min-block-size: clamp(38rem, 82svh, 58rem); padding-block: clamp(5rem, 10vw, 9rem); position: relative; z-index: 1; }
 .runtimeSite .pageKicker { color: var(--studio-color-accent); font: 500 .66rem/1.3 var(--studio-font-mono); letter-spacing: .12em; margin: 0; text-transform: uppercase; }
-.runtimeSite .pageTitle { color: var(--studio-color-text); font: 400 clamp(3.3rem, 7vw, 6.6rem)/.93 var(--studio-font-display); letter-spacing: -.04em; margin: 0; max-inline-size: 12ch; }
-.runtimeSite .pageCopy { color: var(--studio-color-text-muted); font-size: 1rem; line-height: 1.75; margin: 0; max-inline-size: 40rem; }
+.runtimeSite .pageTitle { color: #f0ece2; font: 400 clamp(3.3rem, 7vw, 6.6rem)/.93 var(--studio-font-display); letter-spacing: -.04em; margin: 0; max-inline-size: 12ch; }
+.runtimeSite .pageCopy { color: rgba(231,227,216,.84); font-size: 1rem; line-height: 1.75; margin: 0; max-inline-size: 40rem; }
 .runtimeSite .pageSection { border-block-start: 1px solid var(--studio-color-border); margin-inline: auto; max-inline-size: 90rem; padding: clamp(4rem, 8vw, 7rem) 1.5rem; }
 .runtimeSite .pageSectionHeader { display: grid; gap: 1rem; margin-block-end: 2rem; max-inline-size: 45rem; }
 .runtimeSite .pageSectionTitle { color: var(--studio-color-text); font: 400 clamp(2.5rem, 5vw, 4.5rem)/.98 var(--studio-font-display); margin: 0; }
@@ -117,7 +117,7 @@ body.runtimeSite {
 .runtimeSite .galleryItem::before { border: 1px solid color-mix(in srgb, var(--studio-color-border) 74%, white 26%); border-radius: 1.15rem .2rem 1.15rem .2rem; content: ""; inset: .7rem; pointer-events: none; position: absolute; z-index: 1; }
 .runtimeSite .galleryItem:nth-child(even) { border-radius: .35rem 1.8rem .35rem 1.8rem; }
 .runtimeSite .galleryItem:nth-child(even)::before { border-radius: .2rem 1.15rem .2rem 1.15rem; }
-.runtimeSite .galleryImage { block-size: auto; display: block; flex: 1 1 auto; inline-size: 100%; min-block-size: 0; object-fit: cover; }
+.runtimeSite .galleryImage { block-size: auto; display: block; flex: 1 1 auto; inline-size: 100%; min-block-size: 0; object-fit: contain; }
 .runtimeSite .galleryGrid[data-count="1"] .galleryItem { aspect-ratio: 2.15; grid-column: 1 / -1; }
 .runtimeSite .galleryGrid[data-count="2"] .galleryItem:first-child { aspect-ratio: 1.45; grid-column: span 7; }
 .runtimeSite .galleryGrid[data-count="2"] .galleryItem:nth-child(2) { aspect-ratio: 1.05; grid-column: span 5; }
@@ -149,10 +149,8 @@ body.runtimeSite {
   .runtimeSite .navLinks { gap: .8rem; }
   .runtimeSite .pageProjectGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .runtimeSite .pageSplit { grid-template-columns: 1fr; }
-  .runtimeSite .pageHeroArtwork { inset: 0 0 auto; block-size: clamp(20rem, 45vw, 28rem); }
-  .runtimeSite .pageHeroArtwork::after { background: linear-gradient(0deg, var(--studio-color-bg-subtle), transparent 48%); }
-  .runtimeSite .pageHeroImage { object-position: center top; }
-  .runtimeSite .pageHero { align-content: end; max-inline-size: none; min-block-size: clamp(42rem, 70vw, 50rem); padding-block: clamp(22rem, 48vw, 29rem) 4rem; }
+  .runtimeSite .pageHeroImage { object-position: 62% center; }
+  .runtimeSite .pageHero { align-content: end; max-inline-size: none; min-block-size: clamp(38rem, 82svh, 54rem); padding-block: 8rem 4rem; }
 }
 @media (max-width: 48rem) {
   .runtimeSite .siteNav { gap: .8rem; grid-template-columns: 1fr auto; padding-block: .8rem; }
@@ -164,10 +162,8 @@ body.runtimeSite {
 }
 @media (max-width: 38rem) {
   .runtimeSite .pageProjectGrid { grid-template-columns: 1fr; }
-  .runtimeSite .pageHeroArtwork { inset: 0 0 auto; block-size: clamp(17rem, 65vw, 22rem); }
-  .runtimeSite .pageHeroArtwork::after { background: linear-gradient(0deg, var(--studio-color-bg-subtle), transparent 48%); }
-  .runtimeSite .pageHeroImage { object-position: center top; }
-  .runtimeSite .pageHero { align-content: end; min-block-size: clamp(41rem, 130vw, 48rem); padding-block: clamp(19rem, 68vw, 23rem) 3rem; }
+  .runtimeSite .pageHeroImage { object-position: 62% center; }
+  .runtimeSite .pageHero { align-content: end; min-block-size: clamp(38rem, 88svh, 50rem); padding-block: 7rem 3rem; }
   .runtimeSite .footerColumns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .runtimeSite .footerBottom { flex-direction: column; gap: .35rem; }
 }

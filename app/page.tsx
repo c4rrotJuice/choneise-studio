@@ -7,10 +7,10 @@ import { featuredProjects, philosophyPrinciples } from "./site-data";
 import styles from "./page.module.css";
 
 const services = [
-  { n: "01", title: "Business websites", copy: "Clear, considered websites and storefronts that give a business a useful place on the web." },
-  { n: "02", title: "Web applications", copy: "Customer portals, dashboards and focused web tools shaped around real workflows." },
-  { n: "03", title: "Product development", copy: "From early prototype to a dependable first release, with the foundations to keep growing." },
-  { n: "04", title: "Integrations & systems", copy: "APIs, automation and connected software that reduce repetitive work and keep information moving." },
+  { n: "01", title: "Business websites", copy: "Clear, considered websites and storefronts that give a business a useful place on the web.", image: "/images/services/business-websites" },
+  { n: "02", title: "Web applications", copy: "Customer portals, dashboards and focused web tools shaped around real workflows.", image: "/images/services/web-applications" },
+  { n: "03", title: "Product development", copy: "From early prototype to a dependable first release, with the foundations to keep growing.", image: "/images/services/product-development" },
+  { n: "04", title: "Integrations & systems", copy: "APIs, automation and connected software that reduce repetitive work and keep information moving.", image: "/images/services/integrations-systems" },
 ] as const;
 
 export default async function Home() {
@@ -102,7 +102,27 @@ export default async function Home() {
       <section id="services" className={styles.servicesBand} aria-labelledby="services-title">
         <Container className={styles.servicesLayout}>
           <Reveal className={styles.servicesIntro} duration="reveal"><p className={styles.kicker}>Capabilities / 02</p><h2 id="services-title">Ideas are easy.<br /><em>Making them useful is the work.</em></h2><p>We partner on carefully chosen projects, bringing product thinking and practical engineering from first conversation through launch and beyond.</p><a className={styles.arrowLink} href="mailto:hello@choneise.com?subject=Project%20enquiry">Discuss a project <span aria-hidden="true">↗</span></a></Reveal>
-          <div className={styles.serviceList}><Stagger interval="base">{services.map((service) => <Reveal as="article" duration="reveal" className={styles.service} key={service.n}><span>{service.n}</span><h3>{service.title}</h3><p>{service.copy}</p><span aria-hidden="true">↗</span></Reveal>)}</Stagger></div>
+          <div className={styles.serviceList}>
+            <Stagger interval="base">
+              {services.map((service) => (
+                <Reveal as="article" duration="reveal" className={styles.service} key={service.n}>
+                  <picture className={styles.serviceArtwork} aria-hidden="true">
+                    <source srcSet={`${service.image}.avif`} type="image/avif" />
+                    <source srcSet={`${service.image}.webp`} type="image/webp" />
+                    <img src={`${service.image}.webp`} alt="" loading="lazy" decoding="async" />
+                  </picture>
+                  <div className={styles.serviceContent}>
+                    <div className={styles.serviceMeta}>
+                      <span>{service.n}</span>
+                      <span aria-hidden="true">↗</span>
+                    </div>
+                    <h3>{service.title}</h3>
+                    <p>{service.copy}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </Stagger>
+          </div>
         </Container>
       </section>
 

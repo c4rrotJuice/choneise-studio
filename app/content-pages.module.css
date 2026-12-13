@@ -26,10 +26,10 @@
 .projectCardVisual { aspect-ratio: 1.5; background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--studio-color-bg-panel) 84%, var(--studio-color-accent) 16%), var(--studio-color-bg-subtle) 76%); border-radius: 1.65rem .3rem 1.65rem .3rem; display: block; min-block-size: 0; overflow: hidden; position: relative; }
 .projectCardVisual::before { border: 1px solid color-mix(in srgb, var(--studio-color-border) 74%, white 26%); border-radius: 1.05rem .18rem 1.05rem .18rem; content: ""; inset: .7rem; pointer-events: none; position: absolute; z-index: 1; }
 .projectCardVisual::after { background: linear-gradient(0deg,rgba(15,18,16,.48),transparent 42%); border-radius: inherit; content: ""; inset: 0; pointer-events: none; position: absolute; z-index: 2; }
-.projectCardImage { block-size: 100%; display: block; inline-size: 100%; object-fit: cover; position: relative; transition: filter .35s cubic-bezier(.2,.7,.2,1), transform .65s cubic-bezier(.2,.7,.2,1); z-index: 1; }
+.projectCardImage { block-size: 100%; display: block; inline-size: 100%; object-fit: contain; position: relative; transition: filter .35s cubic-bezier(.2,.7,.2,1); z-index: 1; }
 .publicProjectCard:nth-child(even) .projectCardVisual { border-radius: .3rem 1.65rem .3rem 1.65rem; }
 .publicProjectCard:nth-child(even) .projectCardVisual::before { border-radius: .18rem 1.05rem .18rem 1.05rem; }
-.publicProjectCard:hover .projectCardImage { filter: brightness(1.06); transform: scale(1.035); }
+.publicProjectCard:hover .projectCardImage { filter: brightness(1.06); }
 .publicProjectCard:focus-visible { outline: 2px solid var(--studio-color-focus); outline-offset: 5px; }
 .projectCardVisualLabel,.projectCardVisualIndex { color: #f1eee5; font: .63rem var(--studio-font-mono); inset-block-end: 1rem; letter-spacing: .1em; position: absolute; text-transform: uppercase; z-index: 1; }
 .projectCardVisualLabel { inset-inline-start: 1rem; }
