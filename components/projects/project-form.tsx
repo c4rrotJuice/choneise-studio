@@ -102,7 +102,7 @@ export function ProjectForm({ project, onSaved }: ProjectFormProps) {
     let cancelled = false;
     getAssets(project.id).then((data) => {
       if (!cancelled) {
-        setScreenshots(data.filter((a) => a.type === "image"));
+        setScreenshots(sortScreenshots(data.filter((a) => a.type === "image")));
         setScreenshotsLoading(false);
       }
     });
@@ -182,6 +182,20 @@ export function ProjectForm({ project, onSaved }: ProjectFormProps) {
   }
 
   // ── Screenshots helpers ──
+  const screenshotOrder = (asset: AssetRow) => {
+    const order = asset.meta?.gallery_order;
+    return typeof order === "number" && Number.isFinite(order)
+      ? order
+      : Number.MAX_SAFE_INTEGER;
+  };
+
+  const sortScreenshots = (assets: AssetRow[]) =>
+    [...assets].sort(
+      (a, b) =>
+        screenshotOrder(a) - screenshotOrder(b) ||
+        Date.parse(a.created_at) - Date.parse(b.created_at),
+    );
+
   const handleOpenPicker = useCallback(() => {
     setPickerOpen(true);
   }, []);
@@ -193,19 +207,29 @@ export function ProjectForm({ project, onSaved }: ProjectFormProps) {
   const handleSelectScreenshots = useCallback(
     async (selectedIds: string[]) => {
       if (!project?.id) return;
-      // Link each selected asset to this project
-      for (const [order, assetId] of selectedIds.entries()) {
-        const result = await updateAssetProject(assetId, project.id, order);
+      const orderedExisting = sortScreenshots(screenshots);
+
+      // Move existing screenshots back so the new batch keeps its selection order first.
+      for (const [order, asset] of orderedExisting.entries()) {
+        await updateAssetProject(
+          asset.id,
+          project.id,
+          selectedIds.length + order,
+        );
+      }
+
+      const newlyLinked: AssetRow[] = [];
+      // Assign positions from zero in picker click order so the first selected is the hero.
+      for (const [index, assetId] of selectedIds.entries()) {
+        const result = await updateAssetProject(assetId, project.id, index);
         if (result.ok && result.data) {
-          setScreenshots((prev) => {
-            // Don't add duplicates
-            if (prev.some((s) => s.id === assetId)) return prev;
-            return [...prev, result.data];
-          });
+          newlyLinked.push(result.data);
         }
       }
+
+      setScreenshots(sortScreenshots([...newlyLinked, ...orderedExisting]));
     },
-    [project?.id],
+    [project?.id, screenshots],
   );
 
   const removeScreenshot = useCallback(async (assetId: string) => {
