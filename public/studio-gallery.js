@@ -19,15 +19,16 @@
     const gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
     const row = parseFloat(getComputedStyle(grid).gridAutoRows) || 10;
     const rowGap = parseFloat(getComputedStyle(grid).rowGap) || gap;
-    const columnWidth = (grid.clientWidth - gap * (columns - 1)) / columns;
     const tiles = [...grid.querySelectorAll(".galleryItem")];
     const count = tiles.length;
-    const wide = Math.round(columns * 2 / 3);
-    const narrow = columns - wide;
 
     let pattern;
     if (columns === 2) {
-      pattern = Array(count).fill(2);
+      pattern = tiles.map((tile) => {
+        const img = tile.querySelector("img");
+        const ratio = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1;
+        return ratio > 1.2 ? 2 : 1;
+      });
     } else if (count === 1) {
       pattern = [columns];
     } else if (count === 2) {
@@ -38,11 +39,45 @@
       const first = Math.max(1, Math.min(columns - 1, Math.round(columns * ratios[0] / (ratios[0] + ratios[1]))));
       pattern = [first, columns - first];
     } else if (count === 3) {
-      pattern = [wide, narrow, columns];
+      pattern = columns === 12 ? [8, 4, 12] : [5, 3, 8];
+    } else if (columns === 12 && count === 4) {
+      pattern = [8, 4, 6, 6];
+    } else if (columns === 12 && count === 5) {
+      pattern = [8, 4, 4, 4, 4];
     } else if (columns === 12) {
-      pattern = [8, 4, 4, 4, 4, 8, 6, 6];
-    } else {
-      pattern = [5, 3, 3, 3, 5, 3, 4, 4];
+      pattern = [];
+      let remaining = count;
+      while (remaining >= 6) {
+        pattern.push(8, 4, 3, 3, 3, 3);
+        remaining -= 6;
+      }
+      const tails = {
+        1: [12],
+        2: [6, 6],
+        3: [4, 4, 4],
+        4: [3, 3, 3, 3],
+        5: [2, 2, 2, 3, 3],
+      };
+      if (remaining) pattern.push(...tails[remaining]);
+    } else if (columns === 8 && count === 4) {
+      pattern = [5, 3, 4, 4];
+    } else if (columns === 8 && count === 5) {
+      pattern = [5, 3, 3, 3, 2];
+    } else if (columns === 8) {
+      pattern = [];
+      let remaining = count;
+      while (remaining >= 6) {
+        pattern.push(5, 3, 2, 2, 2, 2);
+        remaining -= 6;
+      }
+      const tails = {
+        1: [8],
+        2: [4, 4],
+        3: [3, 3, 2],
+        4: [2, 2, 2, 2],
+        5: [1, 1, 2, 2, 2],
+      };
+      if (remaining) pattern.push(...tails[remaining]);
     }
 
     tiles.forEach((tile, index) => {
@@ -52,14 +87,10 @@
         : 4 / 3;
       let span = pattern[index % pattern.length] ?? columns;
 
-      if (columns > 2 && count > 3) {
-        if (ratio > 1.8) span = Math.max(span, wide);
-        else if (ratio < 0.7) span = Math.min(span, narrow);
-      }
       span = Math.max(1, Math.min(columns, span));
 
-      const width = columnWidth * span + gap * (span - 1);
-      const desiredHeight = width / ratio + 42;
+      const tileHeight = columns === 12 ? 24 * 16 : columns === 8 ? 22 * 16 : ratio > 1.2 ? 16 * 16 : 20 * 16;
+      const desiredHeight = tileHeight + 42;
       const rows = Math.max(6, Math.ceil((desiredHeight + rowGap) / (row + rowGap)));
       tile.style.gridColumn = `span ${span}`;
       tile.style.gridRow = `span ${rows}`;
