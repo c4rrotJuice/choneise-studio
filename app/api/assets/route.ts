@@ -145,7 +145,7 @@ export async function PUT(request: NextRequest) {
     return errors(["Request body must be a JSON object"]);
   }
 
-  const { id, project_id } = body as Record<string, unknown>;
+  const { id, project_id, gallery_order } = body as Record<string, unknown>;
 
   if (!id || typeof id !== "string") {
     return json({ ok: false, errors: { id: ["Asset ID is required"] } }, 422);
@@ -153,9 +153,18 @@ export async function PUT(request: NextRequest) {
 
   const admin = createAdminClient();
 
+  const update: Record<string, unknown> = { project_id: (project_id ?? null) as string | null };
+  if (Number.isInteger(gallery_order) && (gallery_order as number) >= 0) {
+    const { data: current } = await admin.from("assets").select("meta").eq("id", id).single();
+    const meta = current?.meta && typeof current.meta === "object" && !Array.isArray(current.meta)
+      ? current.meta as Record<string, unknown>
+      : {};
+    update.meta = { ...meta, gallery_order };
+  }
+
   const { data, error } = await admin
     .from("assets")
-    .update({ project_id: (project_id ?? null) as string | null })
+    .update(update)
     .eq("id", id)
     .select("*")
     .single();

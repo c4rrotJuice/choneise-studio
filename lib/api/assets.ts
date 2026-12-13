@@ -71,10 +71,11 @@ export async function createAsset(payload: {
 export async function updateAssetProject(
   id: string,
   projectId: string | null,
+  galleryOrder?: number,
 ): Promise<ApiResult<AssetRow>> {
   return apiFetch<AssetRow>({
     method: "PUT",
-    body: JSON.stringify({ id, project_id: projectId }),
+    body: JSON.stringify({ id, project_id: projectId, gallery_order: galleryOrder }),
   });
 }
 

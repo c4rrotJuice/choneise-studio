@@ -324,6 +324,10 @@ export async function onRequestGet(context: {
       if (assets) {
         screenshots = (assets as AssetRow[])
           .filter((asset) => safeHttpUrl(asset.url) !== null)
+          .sort((a, b) => {
+            const order = (asset: AssetRow) => typeof asset.meta?.gallery_order === "number" ? asset.meta.gallery_order : Number.MAX_SAFE_INTEGER;
+            return order(a) - order(b) || Date.parse(a.created_at) - Date.parse(b.created_at);
+          });
       }
     } catch {
       // The public page below requires at least two usable screenshots.

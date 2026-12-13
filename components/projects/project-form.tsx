@@ -194,8 +194,8 @@ export function ProjectForm({ project, onSaved }: ProjectFormProps) {
     async (selectedIds: string[]) => {
       if (!project?.id) return;
       // Link each selected asset to this project
-      for (const assetId of selectedIds) {
-        const result = await updateAssetProject(assetId, project.id);
+      for (const [order, assetId] of selectedIds.entries()) {
+        const result = await updateAssetProject(assetId, project.id, order);
         if (result.ok && result.data) {
           setScreenshots((prev) => {
             // Don't add duplicates
