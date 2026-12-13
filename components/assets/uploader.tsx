@@ -57,6 +57,29 @@ function formatFileSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 }
 
+async function convertImageToWebp(file: File): Promise<File> {
+  if (file.type === "image/webp") return file
+  const bitmap = await createImageBitmap(file)
+  try {
+    // Bound decode dimensions to protect the browser from unusually large uploads.
+    const scale = Math.min(1, 4096 / Math.max(bitmap.width, bitmap.height))
+    const canvas = document.createElement("canvas")
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale))
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale))
+    const context = canvas.getContext("2d", { alpha: true })
+    if (!context) throw new Error("Your browser could not prepare this image.")
+    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+    const blob = await new Promise<Blob>((resolve, reject) =>
+      canvas.toBlob((result) => result ? resolve(result) : reject(new Error("WebP conversion failed.")), "image/webp", 0.82),
+    )
+    if (blob.type !== "image/webp") throw new Error("This browser does not support WebP conversion.")
+    const baseName = file.name.replace(/\.[^.]+$/, "") || "image"
+    return new File([blob], `${baseName}.webp`, { type: "image/webp", lastModified: file.lastModified })
+  } finally {
+    bitmap.close()
+  }
+}
+
 // ── Component ───────────────────────────────────────────────────────────────
 
 export function Uploader({ onUploaded }: UploaderProps) {
@@ -87,6 +110,15 @@ export function Uploader({ onUploaded }: UploaderProps) {
       }
 
       const assetType = getAssetType(file.type)
+      let storedFile = file
+      if (assetType === "image") {
+        try {
+          storedFile = await convertImageToWebp(file)
+        } catch (error) {
+          setUpload({ phase: "error", message: error instanceof Error ? error.message : "Image conversion failed." })
+          return
+        }
+      }
 
       const authClient = createAuthClient()
 
@@ -102,7 +134,7 @@ export function Uploader({ onUploaded }: UploaderProps) {
       }
 
       const timestamp = Date.now()
-      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_")
+      const safeName = storedFile.name.replace(/[^a-zA-Z0-9._-]/g, "_")
       const storagePath = `${userId}/${timestamp}-${safeName}`
 
       setUpload({ phase: "uploading", file: file.name, progress: 0 })
@@ -110,7 +142,8 @@ export function Uploader({ onUploaded }: UploaderProps) {
       // Upload to Supabase Storage
       const { error: uploadError } = await authClient.storage
         .from(BUCKET)
-        .upload(storagePath, file, {
+        .upload(storagePath, storedFile, {
+          contentType: storedFile.type,
           cacheControl: "3600",
           upsert: false,
         })
@@ -138,8 +171,11 @@ export function Uploader({ onUploaded }: UploaderProps) {
         type: assetType,
         meta: {
           file_name: file.name,
-          file_size: file.size,
-          mime_type: file.type,
+          file_size: storedFile.size,
+          mime_type: storedFile.type,
+          original_file_name: file.name,
+          original_file_size: file.size,
+          original_mime_type: file.type,
         },
       })
 
