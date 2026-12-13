@@ -18,7 +18,15 @@ export default async function Home() {
   const projects = (dbProjects.length ? dbProjects : [...featuredProjects])
     .slice(0, 4)
     .map((project) =>
-      project.href === "/studio/writior"
+      project.href === "/studio/grade-converter"
+        ? {
+            ...project,
+            image: {
+              src: "https://ipgfkdrncesjnwqwnuyv.supabase.co/storage/v1/object/public/studio-assets/0bb936b3-bf1d-4b99-840b-d908e6528c75/1797168890913-Screenshot_from_2026-12-13_16-32-55.webp",
+              alt: "GradeWeigh grade conversion interface",
+            },
+          }
+        : project.href === "/studio/writior"
         ? {
             ...project,
             image: {
